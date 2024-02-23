@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="personal.sun.project.hospital.mysqldb.ChildInfoMapper">
+
+    <insert id="insert" parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo"
+            useGeneratedKeys="true" keyProperty="id">
+        insert into `child_info`(`identity`, `name`, `gender`,`nationality`,`domicile`, `registration`, `father_name`,
+        `mother_name`, `home_address`, `phone`)
+        values
+        <foreach collection="children" item="child" separator=",">
+            (#{child.identity}, #{child.name}, #{child.gender}, #{child.nationality}, #{child.domicile},
+            #{child.registration}, #{child.fatherName},
+            #{child.motherName}, #{child.homeAddress}, #{child.phone})
+        </foreach>
+    </insert>
+
+    <select id="select" resultType="personal.sun.project.hospital.mysqldb.entity.ChildInfo"
+            parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+        select * from `child_info`
+        <where>
+            <if test="id != null">and `id` = #{id}</if>
+            <if test="identity != null">and `identity` = #{identity}</if>
+            <if test="name != null">and `name` = #{name}</if>
+            <if test="gender != null">and `gender` = #{gender}</if>
+            <if test="nationality != null">and `nationality` = #{nationality}</if>
+            <if test="domicile != null">and `domicile` = #{domicile}</if>
+            <if test="registration != null">and `registration` = #{registration}</if>
+            <if test="fatherName != null">and `father_name` = #{fatherName}</if>
+            <if test="motherName != null">and `mother_name` = #{motherName}</if>
+            <if test="homeAddress != null">and `home_address` = #{homeAddress}</if>
+            <if test="phone != null">and `phone` = #{phone}</if>
+        </where>
+
+    </select>
+
+    <select id="selectByChildIdentities" resultType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+        select * from `child_info` where `identity` in
+        <foreach collection="childIdentities" item="identity" separator="," open="(" close=")">
+            #{identity}
+        </foreach>
+    </select>
+
+    <select id="selectByChildIds" resultType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+        select * from `child_info` where `id` in
+        <foreach collection="childIds" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <update id="update" parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+        <if test="id != null">
+            update `child_info`
+            <set>
+                <if test="identity != null">`identity` = #{identity},</if>
+                <if test="name != null">`name` = #{name},</if>
+                <if test="gender != null">`gender` = #{gender},</if>
+                <if test="nationality != null">`nationality` = #{nationality},</if>
+                <if test="domicile != null">`domicile` = #{domicile},</if>
+                <if test="registration != null">`registration` = #{registration},</if>
+                <if test="fatherName != null">`father_name` = #{fatherName},</if>
+                <if test="motherName != null">`mother_name` = #{motherName},</if>
+                <if test="homeAddress != null">`home_address` = #{homeAddress},</if>
+                <if test="phone != null">`phone` = #{phone},</if>
+            </set>
+            where `id` = #{id}
+        </if>
+    </update>
+</mapper>

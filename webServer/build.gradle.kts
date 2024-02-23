@@ -6,20 +6,32 @@ plugins {
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter-web:3.1.7")
-    testImplementation("org.springframework.boot:spring-boot-starter-test:3.1.7")
-    implementation("org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3")
-    implementation("com.mysql:mysql-connector-j:8.2.0")
-    implementation("com.google.code.gson:gson:2.10.1")
+    implementation(project(":evaluate"))
+    implementation(project(":utilities"))
+
+    // web
+    implementation("org.springframework.boot:spring-boot-starter-web:2.7.18")
+
+    // Excel utilities
+    implementation("org.apache.poi:poi:5.2.5")
+    implementation("org.apache.poi:poi-ooxml:5.2.5")
+
+    // servlet api
+    compileOnly("jakarta.servlet:jakarta.servlet-api:6.0.0")
+    implementation("com.auth0:java-jwt:4.2.1")
 }
 
 application {
     // Define the main class for the application.
-    mainClass.set("com.emilejones.project.hospital.webserver.MyWebServer")
+    mainClass.set("personal.sun.project.hospital.webserver.MyWebServer")
 }
 
 tasks.named<BootJar>("bootJar") {
     // 配置打包任务
     mainClass = "com.emilejones.project.hospital.webserver.MyWebServer" // 替换为你的主类名
     archiveFileName = "my-application.jar" // 修改为你想要的 JAR 文件名
+}
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8" // 设置编译编码为 UTF-8，这里以 UTF-8 为例
 }

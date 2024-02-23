@@ -1,0 +1,22 @@
+package personal.sun.project.hospital.service;
+
+import java.io.InputStream;
+
+/**
+ * @author sunhongfei
+ */
+public interface IStatisticsService {
+    /**
+     * 获取当年的统计文件
+     *
+     * @return 统计表文件流
+     */
+    InputStream getStatisticsFile();
+
+    /**
+     * 获取当年的患病登记表
+     *
+     * @return 患病登记表文件流
+     */
+    InputStream getPatientBill();
+}

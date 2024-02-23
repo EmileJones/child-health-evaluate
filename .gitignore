@@ -24,8 +24,18 @@ hs_err_pid*
 replay_pid*
 
 # gradle
-build
-.gradle
+build/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
 
 # ui
-child-health-evaluate-ui
+childInfo-health-evaluate-ui/
+
+# idea
+.idea/
+
+# commitizen
+CHANGELOG.md
+node_modules
+package-lock.json
+package.json

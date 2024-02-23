@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: "jdbc:mysql://localhost:3306/hospital"
+    username: "sunhongfei"
+    password: "shzwqsqfSHF123!"
+    driver-class-name: "com.mysql.cj.jdbc.Driver"
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      FAIL_ON_EMPTY_BEANS: false # 序列化时，对象为 null，是否抛异常
+  scan:
+    base-packages:
+      - personal.sun.project.hospital
+  servlet:
+    multipart:
+      max-request-size: 10MB
+      max-file-size: 10MB
+server:
+  port: 3010
+mybatis:
+  mapper-locations: "classpath:mapper/*Mapper.xml"
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

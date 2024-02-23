@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="personal.sun.project.hospital.mysqldb.InspectInfoMapper">
+    <resultMap id="inspectInfoResultMap" type="personal.sun.project.hospital.mysqldb.entity.InspectInfo">
+        <result property="inspectType" column="inspect_type" typeHandler="personal.sun.project.hospital.mysqldb.handler.InspectTypeHandler"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="personal.sun.project.hospital.mysqldb.entity.InspectInfo">
+        insert into `inspect_info`(`child_id`, `age`, `user_id`, `school_name`, `class_name`,
+        `height`,`weight`,`hb`,`spirit`,`tooth_num`,
+        `decayed_tooth_num`,`oral_ills`,`naked_eye_vision_l`,`naked_eye_vision_r`,`sph_l`,
+        `sph_r`,`cyl_l`,`cyl_r`,`axis_l`,`axis_r`,
+        `inspect_time`,`inspect_type`,`is_hrd_l`,`is_hrd_r`,`age_height`,
+        `age_weight`,`height_weight`,`hb_evaluate`,`eyesight`,`refraction`,
+        `child_identity`)
+        values
+        <foreach collection="infos" item="inspect" separator=",">
+            (#{inspect.childId}, #{inspect.age}, #{inspect.userId},#{inspect.schoolName},#{inspect.className},
+            #{inspect.height},#{inspect.weight},#{inspect.hb},#{inspect.spirit},#{inspect.toothNum},
+            #{inspect.decayedToothNum},#{inspect.oralIlls},
+            #{inspect.nakedEyeVisionL},#{inspect.nakedEyeVisionR},#{inspect.sphL},
+            #{inspect.sphR},#{inspect.cylL},#{inspect.cylR},#{inspect.axisL},#{inspect.axisR},
+            #{inspect.inspectTime},#{inspect.inspectType,typeHandler=personal.sun.project.hospital.mysqldb.handler.InspectTypeHandler},
+            #{inspect.isHrdL},#{inspect.isHrdR},#{inspect.ageHeight},
+            #{inspect.ageWeight},#{inspect.heightWeight},#{inspect.hbEvaluate},#{inspect.eyesight},#{inspect.refraction},
+            #{inspect.childIdentity}
+            )
+        </foreach>
+    </insert>
+
+    <select id="select" parameterType="personal.sun.project.hospital.mysqldb.entity.InspectInfo"
+            resultMap="inspectInfoResultMap">
+        select * from `inspect_info`
+        <where>
+            <if test="id != null">and `id` = #{id}</if>
+            <if test="childId != null">and `child_id` = #{childId}</if>
+            <if test="age != null">and `age` = #{age}</if>
+            <if test="userId != null">and `user_id` = #{userId}</if>
+            <if test="schoolName != null">and `school_name` = #{schoolName}</if>
+            <if test="className != null">and `class_name` = #{className}</if>
+            <if test="height != null">and `height` = #{height}</if>
+            <if test="weight != null">and `weight` = #{weight}</if>
+            <if test="hb != null">and `hb` = #{hb}</if>
+            <if test="spirit != null">and `spirit` = #{spirit}</if>
+            <if test="toothNum != null">and `tooth_num` = #{toothNum}</if>
+            <if test="decayedToothNum != null">and `decayedToothNum` = #{decayedToothNum}</if>
+            <if test="oralIlls != null">and `oral_ills` = #{oralIlls}</if>
+            <if test="nakedEyeVisionL != null">and `naked_eye_vision_l` = #{nakedEyeVisionL}</if>
+            <if test="nakedEyeVisionR != null">and `naked_eye_vision_r` = #{nakedEyeVisionR}</if>
+            <if test="sphL != null">and `sph_l` = #{sphL}</if>
+            <if test="sphR != null">and `sph_r` = #{sphR}</if>
+            <if test="cylL != null">and `cyl_l` = #{cylL}</if>
+            <if test="cylR != null">and `cyl_r` = #{cylR}</if>
+            <if test="axisL != null">and `axis_l` = #{axisL}</if>
+            <if test="axisR != null">and `axis_r` = #{axisR}</if>
+            <if test="inspectTime != null">and `inspect_time` = #{inspectTime}</if>
+            <if test="inspectType != null">and `inspect_type` = #{inspectType}</if>
+            <if test="isHrdL != null">and `is_hrd_l` = #{isHrdL}</if>
+            <if test="isHrdR != null">and `is_hrd_r` = #{isHrdR}</if>
+            <if test="ageHeight != null">and `age_height` = #{ageHeight}</if>
+            <if test="ageWeight != null">and `age_weight` = #{ageWeight}</if>
+            <if test="heightWeight != null">and `height_weight` = #{heightWeight}</if>
+            <if test="hbEvaluate != null">and `hb_evaluate` = #{hbEvaluate}</if>
+            <if test="eyesight != null">and `eyesight` = #{eyesight}</if>
+            <if test="refraction != null">and `refraction` = #{refraction}</if>
+        </where>
+    </select>
+
+    <select id="selectByChildrenId" parameterType="java.lang.Long"
+            resultMap="inspectInfoResultMap">
+        select * from `inspect_info` where `child_id` in
+        <foreach collection="childrenId" item="userId" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </select>
+
+
+    <select id="selectByChildIdentityAndInspectTime"
+            parameterType="personal.sun.project.hospital.mysqldb.entity.InspectInfo"
+            resultMap="inspectInfoResultMap">
+        select * from `inspect_info` where (`child_identity`, `inspect_time`) in
+        <foreach collection="conditions" item="condition" open="(" separator="," close=")">
+            (#{condition.childIdentity}, #{condition.inspectTime})
+        </foreach>
+    </select>
+
+    <update id="update" parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+        <if test="id != null">
+            update `inspect_info`
+            <set>
+                <if test="childId != null">`child_id` = #{childId},</if>
+                <if test="age != null">`age` = #{age},</if>
+                <if test="userId != null">`user_id` = #{userId},</if>
+                <if test="schoolName != null">`school_name` = #{schoolName},</if>
+                <if test="className != null">`class_name` = #{className},</if>
+                <if test="height != null">`height` = #{height},</if>
+                <if test="weight != null">`weight` = #{weight},</if>
+                <if test="hb != null">`hb` = #{hb},</if>
+                <if test="spirit != null">`spirit` = #{spirit},</if>
+                <if test="toothNum != null">`tooth_num` = #{toothNum},</if>
+                <if test="decayedToothNum != null">`decayedToothNum` = #{decayedToothNum},</if>
+                <if test="oralIlls != null">`oral_ills` = #{oralIlls},</if>
+                <if test="nakedEyeVisionL != null">`naked_eye_vision_l` = #{nakedEyeVisionL},</if>
+                <if test="nakedEyeVisionR != null">`naked_eye_vision_r` = #{nakedEyeVisionR},</if>
+                <if test="sphL != null">`sph_l` = #{sphL},</if>
+                <if test="sphR != null">`sph_r` = #{sphR},</if>
+                <if test="cylL != null">`cyl_l` = #{cylL},</if>
+                <if test="cylR != null">`cyl_r` = #{cylR},</if>
+                <if test="axisL != null">`axis_l` = #{axisL},</if>
+                <if test="axisR != null">`axis_r` = #{axisR},</if>
+                <if test="inspectTime != null">`inspect_time` = #{inspectTime},</if>
+                <if test="inspectType != null">`inspect_type`=#{inspectType},
+                </if>
+                <if test="isHrdL != null">`is_hrd_l` = #{isHrdL},</if>
+                <if test="isHrdR != null">`is_hrd_r` = #{isHrdR},</if>
+                <if test="ageHeight != null">`age_height` = #{ageHeight},</if>
+                <if test="ageWeight != null">`age_weight` = #{ageWeight},</if>
+                <if test="heightWeight != null">`height_weight` = #{heightWeight},</if>
+                <if test="hbEvaluate != null">`hb_evaluate` = #{hbEvaluate},</if>
+                <if test="eyesight != null">`eyesight` = #{eyesight},</if>
+                <if test="refraction != null">`refraction` = #{refraction},</if>
+            </set>
+            where `id` = #{id}
+        </if>
+    </update>
+
+    <select id="selectInspectInfoByYear" resultMap="inspectInfoResultMap">
+        select *
+        from `inspect_info`
+        where `user_id` = #{userId}
+          and year(`inspect_time`) = #{year}
+        order by `inspect_time` desc
+    </select>
+
+</mapper>

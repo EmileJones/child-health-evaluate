@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="personal.sun.project.hospital.mysqldb.UserDataMapper">
+    <select id="selectUser" resultType="personal.sun.project.hospital.entity.User">
+        select *
+        from user_info
+        where username = #{userName}
+          and password = #{password};
+    </select>
+    <update id="updateUserInfo">
+    update user_info
+    <set>
+        <if test="user.userName!=null and user.userName!='' "> username = #{user.userName}, </if>
+        <if test="user.password != null and user.password != '' "> password = #{user.password}, </if>
+        <if test="user.firm != null and user.firm !='' "> firm = #{user.firm}, </if>
+        where id = #{user.id};
+    </set>
+    </update>
+</mapper>
