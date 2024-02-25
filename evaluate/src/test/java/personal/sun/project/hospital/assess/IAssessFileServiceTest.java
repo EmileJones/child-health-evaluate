@@ -6,13 +6,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
-import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
 import personal.sun.project.hospital.service.IAssessFileService;
 
 import java.io.*;
-import java.net.URL;
-import java.util.List;
 
 @SpringBootTest
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -25,7 +23,7 @@ public class IAssessFileServiceTest {
     public void testInsert() throws IOException {
         InputStream testInputStream = IAssessFileServiceTest.class.getClassLoader().getResourceAsStream("testData.xlsx");
         try {
-            InputStream inputStream = assessFileService.assessFile(testInputStream);
+            InputStream inputStream = assessFileService.assessFile(testInputStream, InspectType.IN_RANGE, 1L);
             FileOutputStream fileOutputStream = new FileOutputStream("result.xlsx");
             inputStream.transferTo(fileOutputStream);
             fileOutputStream.close();

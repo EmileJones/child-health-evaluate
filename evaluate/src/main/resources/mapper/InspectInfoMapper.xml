@@ -12,7 +12,7 @@
         `height`,`weight`,`hb`,`spirit`,`tooth_num`,
         `decayed_tooth_num`,`oral_ills`,`naked_eye_vision_l`,`naked_eye_vision_r`,`sph_l`,
         `sph_r`,`cyl_l`,`cyl_r`,`axis_l`,`axis_r`,
-        `inspect_time`,`inspect_type`,`is_hrd_l`,`is_hrd_r`,`age_height`,
+        `inspect_time`,`inspect_type`,`age_height`,
         `age_weight`,`height_weight`,`hb_evaluate`,`eyesight`,`refraction`,
         `child_identity`)
         values
@@ -23,7 +23,7 @@
             #{inspect.nakedEyeVisionL},#{inspect.nakedEyeVisionR},#{inspect.sphL},
             #{inspect.sphR},#{inspect.cylL},#{inspect.cylR},#{inspect.axisL},#{inspect.axisR},
             #{inspect.inspectTime},#{inspect.inspectType,typeHandler=personal.sun.project.hospital.mysqldb.handler.InspectTypeHandler},
-            #{inspect.isHrdL},#{inspect.isHrdR},#{inspect.ageHeight},
+            #{inspect.ageHeight},
             #{inspect.ageWeight},#{inspect.heightWeight},#{inspect.hbEvaluate},#{inspect.eyesight},#{inspect.refraction},
             #{inspect.childIdentity}
             )
@@ -57,8 +57,6 @@
             <if test="axisR != null">and `axis_r` = #{axisR}</if>
             <if test="inspectTime != null">and `inspect_time` = #{inspectTime}</if>
             <if test="inspectType != null">and `inspect_type` = #{inspectType}</if>
-            <if test="isHrdL != null">and `is_hrd_l` = #{isHrdL}</if>
-            <if test="isHrdR != null">and `is_hrd_r` = #{isHrdR}</if>
             <if test="ageHeight != null">and `age_height` = #{ageHeight}</if>
             <if test="ageWeight != null">and `age_weight` = #{ageWeight}</if>
             <if test="heightWeight != null">and `height_weight` = #{heightWeight}</if>
@@ -111,10 +109,7 @@
                 <if test="axisL != null">`axis_l` = #{axisL},</if>
                 <if test="axisR != null">`axis_r` = #{axisR},</if>
                 <if test="inspectTime != null">`inspect_time` = #{inspectTime},</if>
-                <if test="inspectType != null">`inspect_type`=#{inspectType},
-                </if>
-                <if test="isHrdL != null">`is_hrd_l` = #{isHrdL},</if>
-                <if test="isHrdR != null">`is_hrd_r` = #{isHrdR},</if>
+                <if test="inspectType != null">`inspect_type`=#{inspectType},</if>
                 <if test="ageHeight != null">`age_height` = #{ageHeight},</if>
                 <if test="ageWeight != null">`age_weight` = #{ageWeight},</if>
                 <if test="heightWeight != null">`height_weight` = #{heightWeight},</if>

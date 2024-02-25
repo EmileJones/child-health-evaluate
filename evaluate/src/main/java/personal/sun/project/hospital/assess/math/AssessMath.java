@@ -11,63 +11,85 @@ import java.util.*;
 public class AssessMath {
     public String heightAssess(Integer age, Float height,
                                Map<Integer, List<Float>> heightAssessStandardData) {
-        List<Float> heightList = heightAssessStandardData.get(age);
+        if (Objects.isNull(height) || Objects.isNull(age))
+            return null;
+        List<Float> heightList = null;
+        while (Objects.isNull(heightList)) {
+            heightList = heightAssessStandardData.get(age);
+            age--;
+        }
+        Objects.requireNonNull(heightList);
         if (height < heightList.get(0)) return "重度生长迟缓";
-        else if (height >= heightList.get(0) && height < heightList.get(1)) return "生长迟缓";
-        else if (height >= heightList.get(1) && height < heightList.get(2)) return "中下";
-        else if (height >= heightList.get(2) && height < heightList.get(4)) return "中";
-        else if (height >= heightList.get(4) && height < heightList.get(5)) return "中上";
-        else if (height >= heightList.get(5) && height < heightList.get(6)) return "上";
-        else if (height >= heightList.get(6)) return "超上";
-        return "";
+        if (height >= heightList.get(0) && height < heightList.get(1)) return "生长迟缓";
+        if (height >= heightList.get(1) && height < heightList.get(2)) return "中下";
+        if (height >= heightList.get(2) && height < heightList.get(4)) return "中";
+        if (height >= heightList.get(4) && height < heightList.get(5)) return "中上";
+        if (height >= heightList.get(5) && height < heightList.get(6)) return "上";
+        if (height >= heightList.get(6)) return "超上";
+        return null;
     }
 
     public String weightAssess(Integer age, Float weight,
                                Map<Integer, List<Float>> weightAssessStandardData) {
-        List<Float> weightList = weightAssessStandardData.get(age);
+        if (Objects.isNull(weight) || Objects.isNull(age))
+            return null;
+        List<Float> weightList = null;
+        while (Objects.isNull(weightList)) {
+            weightList = weightAssessStandardData.get(age);
+            age--;
+        }
+        Objects.requireNonNull(weightList);
         if (weight < weightList.get(0)) return "重度低体重";
         else if (weight >= weightList.get(0) && weight < weightList.get(1)) return "低体重";
         else if (weight >= weightList.get(1) && weight < weightList.get(2)) return "中下";
         else if (weight >= weightList.get(2) && weight < weightList.get(4)) return "中";
         else if (weight >= weightList.get(4) && weight < weightList.get(5)) return "中上";
         else if (weight >= weightList.get(5) && weight < weightList.get(6)) return "上";
-        else if (weight >= weightList.get(6)) return "超上";
-        return "";
+        return null;
     }
 
     public String bmiAssess(Float height, Float weight,
                             Map<Float, List<Float>> bmiAssessStandardData) {
-        List<Float> weightList = bmiAssessStandardData.get(height);
-        if (weight < weightList.get(0)) return "重度消瘦";
-        else if (weight >= weightList.get(0) && weight < weightList.get(1)) return "消瘦";
-        else if (weight >= weightList.get(1) && weight < weightList.get(2)) return "中下";
-        else if (weight >= weightList.get(2) && weight < weightList.get(4)) return "中";
-        else if (weight >= weightList.get(4) && weight < weightList.get(5)) return "超重";
-        else if (weight >= weightList.get(5) && weight < weightList.get(6)) return "肥胖";
-        else if (weight >= weightList.get(6)) return "重度肥胖";
-        return null;
+        if (Objects.isNull(height) || Objects.isNull(weight))
+            return null;
+        List<Float> weightList = null;
+        Float tempHeight = (float) Math.ceil(height.doubleValue());
+        while (Objects.isNull(weightList) && tempHeight >= 45) {
+            weightList = bmiAssessStandardData.get(tempHeight);
+            tempHeight--;
+        }
+        return bmiAssess(weight, Objects.requireNonNull(weightList));
     }
 
     public String bmiAssess(Integer age, Float height, Float weight,
                             Map<Integer, List<Float>> bmiAssessStandardData) {
+        if (Objects.isNull(height) || Objects.isNull(weight) || Objects.isNull(age))
+            return null;
         List<Float> sdList = null;
-        while (Objects.isNull(sdList)) {
+        while (Objects.isNull(sdList) && age > 0) {
             sdList = bmiAssessStandardData.get(age);
             age--;
         }
-        Float sd = (float) (Math.round((weight / (height / 100)) * 10.0) / 10.0);
-        if (weight < sdList.get(0)) return "重度消瘦";
-        else if (weight >= sdList.get(0) && weight < sdList.get(1)) return "消瘦";
-        else if (weight >= sdList.get(1) && weight < sdList.get(2)) return "中下";
-        else if (weight >= sdList.get(2) && weight < sdList.get(4)) return "中";
-        else if (weight >= sdList.get(4) && weight < sdList.get(5)) return "超重";
-        else if (weight >= sdList.get(5) && weight < sdList.get(6)) return "肥胖";
-        else if (weight >= sdList.get(6)) return "重度肥胖";
+        Float sd = weight * 10000 / height / height;
+        return bmiAssess(sd, Objects.requireNonNull(sdList));
+    }
+
+    private String bmiAssess(Float number, List<Float> standardData) {
+        if (number < standardData.get(0)) return "重度消瘦";
+        else if (number >= standardData.get(0) && number < standardData.get(1)) return "消瘦";
+        else if (number >= standardData.get(1) && number < standardData.get(2)) return "中下";
+        else if (number >= standardData.get(2) && number < standardData.get(4)) return "中";
+        else if (number >= standardData.get(4) && number < standardData.get(5)) return "超重";
+        else if (number >= standardData.get(5) && number < standardData.get(6)) return "肥胖";
+        else if (number >= standardData.get(6)) return "重度肥胖";
         return null;
     }
 
+
     public String hbAssess(Float hb,
                            List<Integer> hbAssessStandardData) {
+        if (Objects.isNull(hb))
+            return null;
         String evaluation = "未知";
         int hbInt = (int) Double.parseDouble(hb.toString());
         if (hbInt < hbAssessStandardData.get(0)) return "极重度贫血";
@@ -78,52 +100,46 @@ public class AssessMath {
         return evaluation;
     }
 
-    public List<String> eyeSightAssess(Integer age, Float rightEyeSight, Float leftEyeSight,
-                                       Map<Integer, List<String>> eyeSightAssessStandardData) {
+    public List<String> eyeSightAssess(Integer age, Float rightEyeSight, Float leftEyeSight) {
         if (Objects.isNull(rightEyeSight) || Objects.isNull(leftEyeSight))
             return List.of("数据不足");
         ArrayList<String> result = new ArrayList<>();
         if (Math.abs(rightEyeSight - leftEyeSight) >= 2)
             result.add("视力参差");
-        if (age >= 60) {
-            result.add(evaluateEyeSightCondition(eyeSightAssessStandardData.get(60), rightEyeSight, leftEyeSight));
-        } else if (age >= 48) {
-            result.add(evaluateEyeSightCondition(eyeSightAssessStandardData.get(48), rightEyeSight, leftEyeSight));
-        } else if (age >= 36) {
-            result.add(evaluateEyeSightCondition(eyeSightAssessStandardData.get(36), rightEyeSight, leftEyeSight));
+        String s = null;
+        if (age >= 5 * 12) {
+            s = evaluateEyeSightCondition(rightEyeSight, leftEyeSight, 5F);
+        } else if (age >= 4 * 12) {
+            s = evaluateEyeSightCondition(rightEyeSight, leftEyeSight, 4.9F);
+        } else if (age >= 3 * 12) {
+            s = evaluateEyeSightCondition(rightEyeSight, leftEyeSight, 4.8F);
         }
+        if (Objects.nonNull(s))
+            result.add(s);
+
         if (result.isEmpty())
             return null;
+
         return result;
     }
 
-    private String result(Integer value) {
-        return switch (value) {
-            case 0 -> "zc";
-            case 1 -> "左眼视力低常";
-            case 2 -> "右眼视力低常";
-            case 3 -> "双眼视力低常";
-            default -> "";
-        };
-    }
 
-    private String evaluateEyeSightCondition(List<String> conditions, Float rightEyeVision, Float leftEyeVision) {
-        for (String condition : conditions) {
-            String[] split = condition.split("且");
-            String R = split[0];
-            String RValue = R.substring(2);
-            String L = split[1];
-            String LValue = L.substring(2);
-            if (rightEyeVision >= Float.parseFloat(RValue) && leftEyeVision >= Float.parseFloat(LValue)) {
-                return result(0);
-            } else if (rightEyeVision >= Float.parseFloat(RValue) && leftEyeVision < Float.parseFloat(LValue)) {
-                return result(1);
-            } else if (rightEyeVision < Float.parseFloat(RValue) && leftEyeVision >= Float.parseFloat(LValue)) {
-                return result(2);
-            } else if (rightEyeVision < Float.parseFloat(RValue) && leftEyeVision < Float.parseFloat(LValue)) {
-                return result(3);
-            }
-        }
+    private String evaluateEyeSightCondition(Float rightEyeVision, Float leftEyeVision, Float standardNumber) {
+        boolean left = false;
+        boolean right = false;
+
+        if (leftEyeVision < standardNumber)
+            left = true;
+
+        if (rightEyeVision < standardNumber)
+            right = true;
+
+        if (left && right)
+            return "双眼视力低常";
+        else if (left)
+            return "左眼视力低常";
+        else if (right)
+            return "右眼视力低常";
         return null;
     }
 
@@ -145,17 +161,17 @@ public class AssessMath {
         if (Objects.nonNull(anisometropia))
             strings.add(anisometropia);
         String hrd = assessHrd(rightColumnMirror, leftColumnMirror, rightSphericalMirror, leftSphericalMirror);
-        if (Objects.nonNull(hrd) && !strings.contains("双眼近视")) {
+        if (Objects.nonNull(hrd) && !strings.contains("双眼近视") && !strings.contains("双眼远视")) {
             if ("双眼远视储备不足".equals(hrd)) {
-                if (strings.contains("左眼近视"))
+                if (strings.contains("左眼近视") || strings.contains("左眼远视"))
                     strings.add("右眼远视储备不足");
-                else if (strings.contains("右眼近视"))
+                else if (strings.contains("右眼近视") || strings.contains("右眼远视"))
                     strings.add("左眼远视储备不足");
                 else
                     strings.add(hrd);
-            } else if ("左眼远视储备不足".equals(hrd) && !strings.contains("左眼近视"))
+            } else if ("左眼远视储备不足".equals(hrd) && !strings.contains("左眼近视") && !strings.contains("左眼远视"))
                 strings.add(hrd);
-            else if ("右眼远视储备不足".equals(hrd) && !strings.contains("右眼近视"))
+            else if ("右眼远视储备不足".equals(hrd) && !strings.contains("右眼近视") && !strings.contains("右眼远视"))
                 strings.add(hrd);
         }
         if (strings.isEmpty())
@@ -168,20 +184,22 @@ public class AssessMath {
         boolean right = false;
         boolean left = false;
 
+        rightColumnMirror = Math.abs(rightColumnMirror);
+        leftColumnMirror = Math.abs(leftColumnMirror);
         if (age >= 12 * 6) {
-            if (rightColumnMirror > 1)
+            if (rightColumnMirror >= 1)
                 right = true;
-            if (leftColumnMirror > 1)
+            if (leftColumnMirror >= 1)
                 left = true;
         } else if (age >= 12 * 3) {
-            if (rightColumnMirror > 1.5)
+            if (rightColumnMirror >= 1.5)
                 right = true;
-            if (leftColumnMirror > 1.5)
+            if (leftColumnMirror >= 1.5)
                 left = true;
         } else if (age >= 6) {
-            if (rightColumnMirror > 2)
+            if (rightColumnMirror >= 2)
                 right = true;
-            if (leftColumnMirror > 2)
+            if (leftColumnMirror >= 2)
                 left = true;
         }
 
@@ -199,19 +217,19 @@ public class AssessMath {
         boolean right = false;
         boolean left = false;
         if (age >= 12 * 6) {
-            if (rightSphericalMirror > 2)
+            if (rightSphericalMirror >= 2)
                 right = true;
-            if (leftSphericalMirror > 2)
+            if (leftSphericalMirror >= 2)
                 left = true;
         } else if (age >= 12 * 3) {
-            if (rightSphericalMirror > 3)
+            if (rightSphericalMirror >= 3)
                 right = true;
-            if (leftSphericalMirror > 3)
+            if (leftSphericalMirror >= 3)
                 left = true;
         } else if (age >= 6) {
-            if (rightSphericalMirror > 3.5)
+            if (rightSphericalMirror >= 3.5)
                 right = true;
-            if (leftSphericalMirror > 3.5)
+            if (leftSphericalMirror >= 3.5)
                 left = true;
         }
 
@@ -243,11 +261,11 @@ public class AssessMath {
         return null;
     }
 
-    // 视力参差
+    // 屈光参差
     private String assessAnisometropia(Float rightColumnMirror, Float leftColumnMirror,
                                        Float rightSphericalMirror, Float leftSphericalMirror) {
         if (Math.abs(rightSphericalMirror - leftSphericalMirror) >= 2 || Math.abs(rightColumnMirror - leftColumnMirror) >= 1.5)
-            return "视力参差";
+            return "屈光参差";
         return null;
     }
 

@@ -12,7 +12,6 @@ import personal.sun.project.hospital.exception.TestException;
 import personal.sun.project.hospital.mysqldb.db.TestDB;
 import personal.sun.project.hospital.service.IChildrenDBService;
 
-import java.util.Date;
 import java.util.List;
 
 @SpringBootTest
@@ -27,8 +26,8 @@ public class ChildrenMysqlServiceTest {
     @Order(1)
     public void testInsert() {
         List<ChildInformation> childInformations = testDB.getChildInformations();
-        childrenDBService.insertChildren(childInformations, 1);
-        childrenDBService.insertChildren(childInformations, 1);
+        childrenDBService.insertChildren(childInformations, 1L);
+        childrenDBService.insertChildren(childInformations, 1L);
     }
 
     @Test
@@ -39,20 +38,20 @@ public class ChildrenMysqlServiceTest {
         childInformation.setFatherName("孙");
         childInformation.getInspectInfos().get(0).setInspectType(InspectType.IN_RANGE);
         childInformation.getInspectInfos().get(0).setHeight(20F);
-        childrenDBService.insertChildren(childInformations, 1);
+        childrenDBService.insertChildren(childInformations, 1L);
     }
 
     @Test
     @Order(3)
     public void testGetAllDataOfChildrenByIdentity() {
-        List<ChildInformation> allDataOfChildrenByIdentity = childrenDBService.getAllDataOfChildrenByIdentity(List.of("111111111111111111"), 1);
+        List<ChildInformation> allDataOfChildrenByIdentity = childrenDBService.getAllDataOfChildrenByIdentity(List.of("111111111111111111"), 1L);
         System.out.println(allDataOfChildrenByIdentity);
     }
 
     @Test
     @Order(4)
     public void testGetAllDataOfChildrenByName() {
-        List<ChildInformation> allDataOfChildrenByIdentity = childrenDBService.getAllDataOfChildrenByName("wxk", 1);
+        List<ChildInformation> allDataOfChildrenByIdentity = childrenDBService.getAllDataOfChildrenByName("wxk", 1L);
         if (allDataOfChildrenByIdentity.isEmpty())
             throw new TestException("Can not select by name");
         if (allDataOfChildrenByIdentity.get(0).getInspectInfos().isEmpty())
@@ -62,7 +61,7 @@ public class ChildrenMysqlServiceTest {
     @Test
     @Order(5)
     public void testGetAllDataOfChildrenByYear() {
-        List<ChildInformation> allDataOfChildrenByIdentity = childrenDBService.getAllDataOfChildrenByYear(2008, 1);
+        List<ChildInformation> allDataOfChildrenByIdentity = childrenDBService.getAllDataOfChildrenByYear(2008, 1L);
         if (allDataOfChildrenByIdentity.isEmpty())
             throw new TestException("Can not select by year");
         if (allDataOfChildrenByIdentity.get(0).getInspectInfos().isEmpty())

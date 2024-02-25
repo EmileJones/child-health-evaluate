@@ -24,7 +24,7 @@ public class BMIAssessStandardFileReader implements IStandardFileReader {
 
         for (int i = 3; i < 32; i++) {
             Row row = sheet.getRow(i);
-            List<Float> heightFloats = new LinkedList<>();
+            List<Float> heightFloats;
             heightFloats = List.of(Float.parseFloat(row.getCell(1).getStringCellValue()),
                     Float.parseFloat(row.getCell(2).getStringCellValue()),
                     Float.parseFloat(row.getCell(3).getStringCellValue()),

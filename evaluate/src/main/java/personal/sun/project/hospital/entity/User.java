@@ -4,7 +4,7 @@ public class User {
     /**
      * 用户唯一id
      */
-    private Long userId;
+    private Long id;
     /**
      * 用户名
      */
@@ -18,12 +18,12 @@ public class User {
      */
     private String firm;
 
-    public Long getUserId() {
-        return userId;
+    public Long getId() {
+        return id;
     }
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getUserName() {
@@ -53,7 +53,7 @@ public class User {
     @Override
     public String toString() {
         return "User{" +
-                "userId=" + userId +
+                "id=" + id +
                 ", userName='" + userName + '\'' +
                 ", password='" + password + '\'' +
                 ", firm='" + firm + '\'' +

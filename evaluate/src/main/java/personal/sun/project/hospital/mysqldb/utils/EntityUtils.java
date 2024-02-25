@@ -209,6 +209,7 @@ public class EntityUtils {
         ChildInfo childInfo = new ChildInfo();
         childInfo.setId(childInformation.getId());
         childInfo.setIdentity(childInformation.getIdentity());
+        childInfo.setRegistration(childInformation.getRegistration());
         childInfo.setName(childInformation.getName());
         childInfo.setNationality(childInformation.getNationality());
         childInfo.setPhone(childInformation.getPhone());
@@ -248,8 +249,10 @@ public class EntityUtils {
                     inspectInfo.setToothNum(inspectInformation.getToothNum());
                     inspectInfo.setDecayedToothNum(inspectInformation.getDecayedToothNum());
                     inspectInfo.setOralIlls(DatumConverter.oralIllsListToString(inspectInformation.getOralIlls()));
-                    inspectInfo.setSpirit(String.join(",", inspectInformation.getSpirit()));
-                    inspectInfo.setOther(String.join(",", inspectInformation.getOther()));
+                    if (Objects.nonNull(inspectInformation.getSpirit()))
+                        inspectInfo.setSpirit(String.join(",", inspectInformation.getSpirit()));
+                    if (Objects.nonNull(inspectInformation.getOther()))
+                        inspectInfo.setOther(String.join(",", inspectInformation.getOther()));
                     inspectInfo.setInspectType(inspectInformation.getInspectType());
                     AssessResult assessResult = inspectInformation.getAssessResult();
                     if (Objects.nonNull(assessResult)) {
@@ -257,8 +260,10 @@ public class EntityUtils {
                         inspectInfo.setAgeWeight(assessResult.getAgeWeight());
                         inspectInfo.setHeightWeight(assessResult.getHeightWeight());
                         inspectInfo.setHbEvaluate(assessResult.getHb());
-                        inspectInfo.setEyesight(String.join(",", assessResult.getEyesight()));
-                        inspectInfo.setRefraction(String.join(",", assessResult.getRefraction()));
+                        if (Objects.nonNull(assessResult.getEyesight()))
+                            inspectInfo.setEyesight(String.join(",", assessResult.getEyesight()));
+                        if (Objects.nonNull(assessResult.getRefraction()))
+                            inspectInfo.setRefraction(String.join(",", assessResult.getRefraction()));
                     }
                     return inspectInfo;
                 })

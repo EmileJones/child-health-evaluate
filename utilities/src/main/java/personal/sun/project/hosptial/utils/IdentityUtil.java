@@ -19,8 +19,28 @@ public class IdentityUtil {
     }
 
     public static void requireIdentity(String identity) {
+        if (!isIdentity(identity))
+            throw new IllegalArgumentException("The length of identity char sequence not equals 18");
+    }
+
+    public static boolean isIdentity(String identity) {
         Objects.requireNonNull(identity);
         if (identity.length() != 18)
-            throw new IllegalArgumentException("The length of identity char sequence not equals 18");
+            return false;
+        return true;
+    }
+
+    public static boolean nonIdentity(String identity) {
+        return !isIdentity(identity);
+    }
+
+    public static String regulate(String identity) {
+        requireIdentity(identity);
+        char lastChar = identity.charAt(identity.length() - 1);
+        if (lastChar >= '0' && lastChar <= '9')
+            return identity;
+
+        lastChar = Character.toUpperCase(lastChar);
+        return identity.substring(0, identity.length() - 1) + lastChar;
     }
 }

@@ -79,7 +79,7 @@ public class TestDB {
         inspectInfos = new ArrayList<>();
 
         InspectInfo inspectInfo = new InspectInfo();
-        inspectInfo.setUserId(1);
+        inspectInfo.setUserId(1L);
         inspectInfo.setChildId(1L);
         inspectInfo.setChildIdentity("140423200210270054");
         inspectInfo.setSchoolName("太原理工");
@@ -89,7 +89,7 @@ public class TestDB {
         inspectInfos.add(inspectInfo);
 
         inspectInfo = new InspectInfo();
-        inspectInfo.setUserId(1);
+        inspectInfo.setUserId(1L);
         inspectInfo.setChildId(1L);
         inspectInfo.setChildIdentity("140423200210270054");
         inspectInfo.setSchoolName("太原理工");
@@ -99,7 +99,7 @@ public class TestDB {
         inspectInfos.add(inspectInfo);
 
         inspectInfo = new InspectInfo();
-        inspectInfo.setUserId(1);
+        inspectInfo.setUserId(1L);
         inspectInfo.setChildId(2L);
         inspectInfo.setChildIdentity("140423202410250096");
         inspectInfo.setSchoolName("太原理工");

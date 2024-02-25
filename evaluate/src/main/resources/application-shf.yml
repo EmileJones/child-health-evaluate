@@ -1,2 +1,5 @@
 server:
   port: 20001
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

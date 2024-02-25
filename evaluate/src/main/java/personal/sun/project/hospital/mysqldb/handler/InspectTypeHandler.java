@@ -22,14 +22,12 @@ public class InspectTypeHandler extends BaseTypeHandler<InspectType> {
     @Override
     public InspectType getNullableResult(ResultSet rs, String columnName) throws SQLException {
         int value = rs.getInt(columnName);
-        System.out.println(InspectType.values()[value]);
         return InspectType.values()[value];
     }
 
     @Override
     public InspectType getNullableResult(ResultSet rs, int columnIndex) throws SQLException {
         int value = rs.getInt(columnIndex);
-        System.out.println(InspectType.values()[value]);
         return InspectType.values()[value];
     }
 

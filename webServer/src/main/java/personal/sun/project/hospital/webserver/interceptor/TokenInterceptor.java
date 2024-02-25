@@ -38,6 +38,7 @@ public class TokenInterceptor implements HandlerInterceptor {
             response.getOutputStream().write(JsonUtil.toJson(R.nonAuthenticate(e.getMessage())).getBytes(StandardCharsets.UTF_8));
             return false;
         }
+
         AuthenticateContextHolder.getContext().set(user);
         return true;
     }

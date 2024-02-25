@@ -4,16 +4,15 @@ package personal.sun.project.hospital.assess;
 import org.apache.poi.ss.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import personal.sun.project.hospital.assess.rule.AgeRule;
-import personal.sun.project.hospital.assess.rule.CellFormatRule;
-import personal.sun.project.hospital.assess.rule.CorrespondIdentityAndGenderRule;
-import personal.sun.project.hospital.assess.rule.IdentityCanNotRepeatRule;
+import personal.sun.project.hospital.assess.rule.*;
 import personal.sun.project.hospital.entity.AssessResult;
 import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.exception.CanNotBeResolvedException;
 import personal.sun.project.hospital.service.IAssessFileService;
 import personal.sun.project.hospital.service.IAssessService;
+import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.project.hospital.utils.DatumConverter;
 import personal.sun.project.hosptial.utils.ExcelUtil;
 
@@ -33,7 +32,7 @@ public class AssessFileService implements IAssessFileService {
     private IAssessService assessService;
 
     @Override
-    public InputStream assessFile(InputStream excelInputStream) {
+    public InputStream assessFile(InputStream excelInputStream, InspectType type, Long userId) {
         Workbook workbook;
         try {
             workbook = WorkbookFactory.create(excelInputStream);
@@ -41,14 +40,16 @@ public class AssessFileService implements IAssessFileService {
             throw new CanNotBeResolvedException(e);
         }
         ExcelReader excelReader = new ExcelReader(workbook);
-        excelReader.register(new CellFormatRule());
-        excelReader.register(new IdentityCanNotRepeatRule());
-        excelReader.register(new CorrespondIdentityAndGenderRule());
+        excelReader.register(new TitleRule());
+        excelReader.register(new DateRule());
+        excelReader.register(new IdentityRule());
+        excelReader.register(new InspectDataRule());
+        excelReader.register(new PhoneRule());
         excelReader.register(new AgeRule());
         // 得到学生数据
         List<ChildInformation> childrenInfo = excelReader.getAllChildrenInfo();
         // 评估
-        assessService.assessChildren(childrenInfo);
+        childrenInfo = assessService.assessChildren(childrenInfo, type, userId);
         // 写入结果
         writeResultToExcel(workbook, childrenInfo);
         return convertWorkbookToInputStream(workbook);
@@ -85,13 +86,13 @@ public class AssessFileService implements IAssessFileService {
             AssessResult assessResult = inspectInformation.getAssessResult();
             if (Objects.isNull(assessResult))
                 continue;
-            upRow.getCell(2).setCellValue(DatumConverter.ageToString(inspectInformation.getAgeMonth()));
-            upRow.getCell(20).setCellValue(assessResult.getAgeHeight());
-            upRow.getCell(21).setCellValue(assessResult.getAgeWeight());
-            upRow.getCell(22).setCellValue(assessResult.getHeightWeight());
-            upRow.getCell(23).setCellValue(assessResult.getHb());
-            upRow.getCell(29).setCellValue(Objects.nonNull(assessResult.getEyesight()) ? String.join(",", assessResult.getEyesight()) : null);
-            upRow.getCell(30).setCellValue(Objects.nonNull(assessResult.getRefraction()) ? String.join(",", assessResult.getRefraction()) : null);
+            upRow.createCell(2).setCellValue(DatumConverter.ageToString(inspectInformation.getAgeMonth()));
+            upRow.createCell(20).setCellValue(assessResult.getAgeHeight());
+            upRow.createCell(21).setCellValue(assessResult.getAgeWeight());
+            upRow.createCell(22).setCellValue(assessResult.getHeightWeight());
+            upRow.createCell(23).setCellValue(assessResult.getHb());
+            upRow.createCell(29).setCellValue(Objects.nonNull(assessResult.getEyesight()) ? String.join(",", assessResult.getEyesight()) : null);
+            upRow.createCell(30).setCellValue(Objects.nonNull(assessResult.getRefraction()) ? String.join(",", assessResult.getRefraction()) : null);
         }
     }
 }
