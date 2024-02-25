@@ -16,7 +16,7 @@ public interface IChildrenDBService {
      * @param userId 用户id
      * @return 身份证在列表中的儿童体检信息
      */
-    List<ChildInformation> getAllDataOfChildrenByIdentity(List<String> identityList, Integer userId);
+    List<ChildInformation> getAllDataOfChildrenByIdentity(List<String> identityList, Long userId);
 
     /**
      * 根据姓名获取所有的儿童体检数据
@@ -25,7 +25,7 @@ public interface IChildrenDBService {
      * @param userId   用户id
      * @return 名称符合条件的儿童
      */
-    List<ChildInformation> getAllDataOfChildrenByName(String name, Integer userId);
+    List<ChildInformation> getAllDataOfChildrenByName(String name, Long userId);
 
     /**
      * 通过年份获取所有儿童体检数据
@@ -34,7 +34,7 @@ public interface IChildrenDBService {
      * @param userId 用户id
      * @return 所有当年体检的儿童体检信息
      */
-    List<ChildInformation> getAllDataOfChildrenByYear(int year, Integer userId);
+    List<ChildInformation> getAllDataOfChildrenByYear(int year, Long userId);
 
     /**
      * 根据id，更新儿童数据
@@ -51,5 +51,5 @@ public interface IChildrenDBService {
      * @param userId       用户id
      * @return 是否增加成功
      */
-    void insertChildren(List<ChildInformation> childrenList, Integer userId);
+    void insertChildren(List<ChildInformation> childrenList, Long userId);
 }

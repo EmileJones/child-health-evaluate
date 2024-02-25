@@ -25,7 +25,7 @@ public class InspectInfo {
     /**
      * 用户id
      */
-    private Integer userId;
+    private Long userId;
     /**
      * 年龄（月）
      */
@@ -391,20 +391,28 @@ public class InspectInfo {
         this.refraction = refraction;
     }
 
-    public Integer getUserId() {
-        return userId;
-    }
-
-    public void setUserId(Integer userId) {
-        this.userId = userId;
-    }
-
     public String getOther() {
         return other;
     }
 
     public void setOther(String other) {
         this.other = other;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public Boolean getHrdL() {
+        return isHrdL;
+    }
+
+    public Boolean getHrdR() {
+        return isHrdR;
     }
 
     @Override

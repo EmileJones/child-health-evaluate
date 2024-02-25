@@ -11,7 +11,14 @@ import java.util.*;
 public class AssessMath {
     public String heightAssess(Integer age, Float height,
                                Map<Integer, List<Float>> heightAssessStandardData) {
-        List<Float> heightList = heightAssessStandardData.get(age);
+        if (Objects.isNull(height) || Objects.isNull(age))
+            return null;
+
+        List<Float> heightList = null;
+        while (Objects.isNull(heightList)) {
+            heightList = heightAssessStandardData.get(age);
+            age--;
+        }
         if (height < heightList.get(0)) return "重度生长迟缓";
         else if (height >= heightList.get(0) && height < heightList.get(1)) return "生长迟缓";
         else if (height >= heightList.get(1) && height < heightList.get(2)) return "中下";
@@ -22,22 +29,35 @@ public class AssessMath {
         return "";
     }
 
-    public String weightAssess(Integer age, Float weight,
+    public String weightAssess(Integer age, Float weight, Float height,
                                Map<Integer, List<Float>> weightAssessStandardData) {
-        List<Float> weightList = weightAssessStandardData.get(age);
-        if (weight < weightList.get(0)) return "重度低体重";
-        else if (weight >= weightList.get(0) && weight < weightList.get(1)) return "低体重";
-        else if (weight >= weightList.get(1) && weight < weightList.get(2)) return "中下";
-        else if (weight >= weightList.get(2) && weight < weightList.get(4)) return "中";
-        else if (weight >= weightList.get(4) && weight < weightList.get(5)) return "中上";
-        else if (weight >= weightList.get(5) && weight < weightList.get(6)) return "上";
-        else if (weight >= weightList.get(6)) return "超上";
+        if (Objects.isNull(weight) || Objects.isNull(age))
+            return null;
+        List<Float> weightList = null;
+        while (Objects.isNull(weightList)) {
+            weightList = weightAssessStandardData.get(age);
+            age--;
+        }
+        Float a = weight * 10000 / height / height;
+        if (a < weightList.get(0)) return "重度低体重";
+        else if (a >= weightList.get(0) && a < weightList.get(1)) return "低体重";
+        else if (a >= weightList.get(1) && a < weightList.get(2)) return "中下";
+        else if (a >= weightList.get(2) && a < weightList.get(4)) return "中";
+        else if (a >= weightList.get(4) && a < weightList.get(5)) return "中上";
+        else if (a >= weightList.get(5) && a < weightList.get(6)) return "上";
         return "";
     }
 
     public String bmiAssess(Float height, Float weight,
                             Map<Float, List<Float>> bmiAssessStandardData) {
-        List<Float> weightList = bmiAssessStandardData.get(height);
+        if (Objects.isNull(height) || Objects.isNull(weight))
+            return null;
+        List<Float> weightList = null;
+        Float tempHeight = (float) Math.ceil(height.doubleValue());
+        while (Objects.isNull(weightList) && tempHeight >= 45) {
+            weightList = bmiAssessStandardData.get(tempHeight);
+            tempHeight--;
+        }
         if (weight < weightList.get(0)) return "重度消瘦";
         else if (weight >= weightList.get(0) && weight < weightList.get(1)) return "消瘦";
         else if (weight >= weightList.get(1) && weight < weightList.get(2)) return "中下";
@@ -50,8 +70,10 @@ public class AssessMath {
 
     public String bmiAssess(Integer age, Float height, Float weight,
                             Map<Integer, List<Float>> bmiAssessStandardData) {
+        if (Objects.isNull(height) || Objects.isNull(weight) || Objects.isNull(age))
+            return null;
         List<Float> sdList = null;
-        while (Objects.isNull(sdList)) {
+        while (Objects.isNull(sdList) && age > 0) {
             sdList = bmiAssessStandardData.get(age);
             age--;
         }
@@ -68,6 +90,8 @@ public class AssessMath {
 
     public String hbAssess(Float hb,
                            List<Integer> hbAssessStandardData) {
+        if (Objects.isNull(hb))
+            return null;
         String evaluation = "未知";
         int hbInt = (int) Double.parseDouble(hb.toString());
         if (hbInt < hbAssessStandardData.get(0)) return "极重度贫血";
@@ -243,11 +267,11 @@ public class AssessMath {
         return null;
     }
 
-    // 视力参差
+    // 屈光参差
     private String assessAnisometropia(Float rightColumnMirror, Float leftColumnMirror,
                                        Float rightSphericalMirror, Float leftSphericalMirror) {
         if (Math.abs(rightSphericalMirror - leftSphericalMirror) >= 2 || Math.abs(rightColumnMirror - leftColumnMirror) >= 1.5)
-            return "视力参差";
+            return "屈光参差";
         return null;
     }
 

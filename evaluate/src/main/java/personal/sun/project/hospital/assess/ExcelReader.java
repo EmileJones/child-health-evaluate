@@ -37,7 +37,6 @@ public class ExcelReader implements InputExcelReader {
 
         for (int j = 0; j < workbook.getNumberOfSheets(); j++) {
             Sheet sheet = workbook.getSheetAt(j);
-            char[] charArray;
             for (int i = 3; i <= sheet.getPhysicalNumberOfRows(); i += 2) {
                 Row upRow = sheet.getRow(i);
                 Row downRow = sheet.getRow(i + 1);
@@ -46,29 +45,33 @@ public class ExcelReader implements InputExcelReader {
                 ChildInformation childInformation = new ChildInformation();
                 ArrayList<InspectInformation> inspectInformationList = new ArrayList<>();
                 InspectInformation inspectInformation = new InspectInformation();
-                childInformation.setIdentity(upRow.getCell(6).getStringCellValue());
-                childInformation.setName(upRow.getCell(3).getStringCellValue());
-                charArray = upRow.getCell(4).getStringCellValue().toCharArray();
-                childInformation.setGender(charArray[0]);
-                childInformation.setNationality(upRow.getCell(5).getStringCellValue());
-                childInformation.setDomicile(upRow.getCell(7).getStringCellValue());
-                charArray = upRow.getCell(12).getStringCellValue().toCharArray();
-                childInformation.setRegistration(charArray[0]);
-                childInformation.setFatherName(upRow.getCell(9).getStringCellValue());
-                childInformation.setMotherName(upRow.getCell(10).getStringCellValue());
-                childInformation.setHomeAddress(upRow.getCell(8).getStringCellValue());
-                childInformation.setPhone(upRow.getCell(11).getStringCellValue());
-                inspectInformation.setSchoolName(StringExcelUtil.
-                        getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
-                inspectInformation.setClassName(StringExcelUtil.
-                        getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
+                childInformation.setIdentity(ExcelUtil.getString(upRow.getCell(6)));
+                childInformation.setName(ExcelUtil.getString(upRow.getCell(3)));
+                String gender = ExcelUtil.getString(upRow.getCell(4));
+                if (Objects.nonNull(gender))
+                    childInformation.setGender(gender.charAt(0));
+                childInformation.setNationality(ExcelUtil.getString(upRow.getCell(5)));
+                childInformation.setDomicile(ExcelUtil.getString(upRow.getCell(7)));
+                String registration = ExcelUtil.getString(upRow.getCell(12));
+                if (Objects.nonNull(registration))
+                    childInformation.setRegistration(registration.charAt(0));
+                childInformation.setFatherName(ExcelUtil.getString(upRow.getCell(9)));
+                childInformation.setMotherName(ExcelUtil.getString(upRow.getCell(10)));
+                childInformation.setHomeAddress(ExcelUtil.getString(upRow.getCell(8)));
+                childInformation.setPhone(ExcelUtil.getIntegerString(upRow.getCell(11)));
+                if (ExcelUtil.nonEmptyCell(sheet.getRow(0).getCell(3))) {
+                    inspectInformation.setSchoolName(StringExcelUtil.
+                            getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
+                    inspectInformation.setClassName(StringExcelUtil.
+                            getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
+                }
                 inspectInformation.setHeight(ExcelUtil.getFloat(upRow.getCell(13)));
                 inspectInformation.setWeight(ExcelUtil.getFloat(upRow.getCell(14)));
                 inspectInformation.setHb(ExcelUtil.getFloat(upRow.getCell(19)));
                 inspectInformation.setSpirit(readStringList(upRow.getCell(18)));
                 inspectInformation.setToothNum(ExcelUtil.getInteger(upRow.getCell(15)));
                 inspectInformation.setDecayedToothNum(ExcelUtil.getInteger(upRow.getCell(16)));
-                inspectInformation.setOralIlls(StringExcelUtil.spiltString(upRow.getCell(17).getStringCellValue()));
+                inspectInformation.setOralIlls(readStringList(upRow.getCell(17)));
                 inspectInformation.setNakedEyeVisionL(ExcelUtil.getFloat(downRow.getCell(25)));
                 inspectInformation.setNakedEyeVisionR(ExcelUtil.getFloat(upRow.getCell(25)));
                 inspectInformation.setSphL(ExcelUtil.getFloat(downRow.getCell(26)));

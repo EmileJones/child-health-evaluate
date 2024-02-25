@@ -9,11 +9,10 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.service.IAssessFileService;
-import personal.sun.project.hospital.webserver.entity.vo.R;
+import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.Base64;
 
 @RestController
 public class AssessController {
@@ -23,7 +22,7 @@ public class AssessController {
 
     @PostMapping("/assess")
     public ResponseEntity<InputStreamResource> assessChild(MultipartFile file, InspectType type) throws IOException {
-        InputStream inputStream = assessFileService.assessFile(file.getInputStream());
+        InputStream inputStream = assessFileService.assessFile(file.getInputStream(), type, AuthenticateUtil.getUserId());
 
         // 构建ResponseEntity并返回
         return ResponseEntity.ok()

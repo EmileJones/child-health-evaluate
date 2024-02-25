@@ -28,7 +28,7 @@ application {
 
 tasks.named<BootJar>("bootJar") {
     // 配置打包任务
-    mainClass = "com.emilejones.project.hospital.webserver.MyWebServer" // 替换为你的主类名
+    mainClass = "personal.sun.project.hospital.webserver.MyWebServer" // 替换为你的主类名
     archiveFileName = "my-application.jar" // 修改为你想要的 JAR 文件名
 }
 

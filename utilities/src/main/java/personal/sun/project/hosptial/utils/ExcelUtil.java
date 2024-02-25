@@ -29,39 +29,76 @@ public class ExcelUtil {
         return false;
     }
 
+    public static boolean nonEmptyRow(Row row) {
+        return !isEmptyRow(row);
+    }
+
+    public static boolean nonEmptyCell(Cell cell) {
+        return !isEmptyCell(cell);
+    }
+
     public static Float getFloat(Cell cell) {
-        if (CellType.BLANK.equals(cell.getCellType()))
+        if (Objects.isNull(cell))
             return null;
 
         if (CellType.NUMERIC.equals(cell.getCellType()))
             return (float) cell.getNumericCellValue();
 
-        return Float.parseFloat(cell.getStringCellValue());
+        if (CellType.STRING.equals(cell.getCellType()) && !Strings.isBlank(cell.getStringCellValue()))
+            return Float.parseFloat(cell.getStringCellValue());
+
+        return null;
     }
 
     public static Integer getInteger(Cell cell) {
-        if (CellType.BLANK.equals(cell.getCellType()))
+        if (Objects.isNull(cell))
             return null;
+
+        if (CellType.STRING.equals(cell.getCellType()) && !Strings.isBlank(cell.getStringCellValue()))
+            return Integer.parseInt(cell.getStringCellValue());
 
         if (CellType.NUMERIC.equals(cell.getCellType()))
             return (int) cell.getNumericCellValue();
 
-        return Integer.parseInt(cell.getStringCellValue());
+        return null;
     }
 
     public static Date getDate(Cell cell) {
-        if (CellType.BLANK.equals(cell.getCellType()))
+        if (Objects.isNull(cell))
             return null;
+
+        if (CellType.STRING.equals(cell.getCellType()) && !Strings.isBlank(cell.getStringCellValue()))
+            return DateUtil.parse(cell.getStringCellValue());
 
         if (CellType.NUMERIC.equals(cell.getCellType()))
             return cell.getDateCellValue();
 
-        return DateUtil.parse(cell.getStringCellValue());
+        return null;
     }
 
     public static String getString(Cell cell) {
+        if (Objects.isNull(cell))
+            return null;
+
         if (CellType.BLANK.equals(cell.getCellType()))
             return null;
+
+        if (CellType.STRING.equals(cell.getCellType()))
+            return cell.getStringCellValue().strip();
+
+        if (CellType.NUMERIC.equals(cell.getCellType()))
+            return Double.toString(cell.getNumericCellValue()).strip();
+
+        return null;
+    }
+
+    public static String getIntegerString(Cell cell) {
+        if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
+            return null;
+
+        if (CellType.NUMERIC.equals(cell.getCellType()))
+            return Long.toString((long) cell.getNumericCellValue());
+
 
         if (CellType.STRING.equals(cell.getCellType()))
             return cell.getStringCellValue();

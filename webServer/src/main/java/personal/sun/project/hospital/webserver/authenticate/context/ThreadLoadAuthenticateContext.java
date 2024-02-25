@@ -12,7 +12,7 @@ public class ThreadLoadAuthenticateContext implements AuthenticateContext {
 
     @Override
     public Long getUserId() {
-        return data.get().getUserId();
+        return data.get().getId();
     }
 
     @Override

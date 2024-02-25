@@ -9,6 +9,7 @@
         where username = #{userName}
           and password = #{password};
     </select>
+
     <update id="updateUserInfo">
     update user_info
     <set>

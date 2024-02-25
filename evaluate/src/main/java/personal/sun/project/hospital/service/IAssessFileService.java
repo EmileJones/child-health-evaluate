@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.service;
 
+import personal.sun.project.hospital.enumeration.InspectType;
+
 import java.io.InputStream;
 
 /**
@@ -12,5 +14,5 @@ public interface IAssessFileService {
      * @param excelInputStream 体检登记表
      * @return
      */
-    InputStream assessFile(InputStream excelInputStream);
+    InputStream assessFile(InputStream excelInputStream, InspectType type, Long userId);
 }

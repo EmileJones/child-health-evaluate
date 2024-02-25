@@ -53,7 +53,11 @@ public class InspectInfoMapperTest {
     @Order(3)
     public void testSelect() {
         InspectInfo condition = new InspectInfo();
+<<<<<<< HEAD
         condition.setUserId(1);
+=======
+        condition.setUserId(1L);
+>>>>>>> develop
         List<InspectInfo> inspectInfos = inspectInfoMapper.select(condition);
         if (inspectInfos.isEmpty())
             throw new TestException("Can not select inspect info");
