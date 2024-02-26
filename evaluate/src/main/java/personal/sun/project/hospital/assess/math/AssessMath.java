@@ -1,6 +1,7 @@
 package personal.sun.project.hospital.assess.math;
 
 import org.springframework.stereotype.Component;
+import personal.sun.project.hospital.utils.DatumConverter;
 
 import java.util.*;
 
@@ -45,6 +46,7 @@ public class AssessMath {
         else if (weight >= weightList.get(2) && weight < weightList.get(4)) return "中";
         else if (weight >= weightList.get(4) && weight < weightList.get(5)) return "中上";
         else if (weight >= weightList.get(5) && weight < weightList.get(6)) return "上";
+        else if (weight >= weightList.get(6)) return "超上";
         return null;
     }
 
@@ -104,7 +106,7 @@ public class AssessMath {
         if (Objects.isNull(rightEyeSight) || Objects.isNull(leftEyeSight))
             return List.of("数据不足");
         ArrayList<String> result = new ArrayList<>();
-        if (Math.abs(rightEyeSight - leftEyeSight) >= 2)
+        if (Math.abs(rightEyeSight - leftEyeSight) >= 0.2)
             result.add("视力参差");
         String s = null;
         if (age >= 5 * 12) {

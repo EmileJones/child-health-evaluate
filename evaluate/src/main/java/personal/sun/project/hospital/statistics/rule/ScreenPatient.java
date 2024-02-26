@@ -16,8 +16,9 @@ public class ScreenPatient implements ClassificationRule {
         if (DateUtil.getYear(inspectInfo.getInspectTime()) != DateUtil.getYear(new Date()))
             return false;
 
-        if (Objects.nonNull(inspectInfo.getAssessResult()))
+        if (Objects.isNull(inspectInfo.getAssessResult()))
             return false;
+
 
         return true;
     }

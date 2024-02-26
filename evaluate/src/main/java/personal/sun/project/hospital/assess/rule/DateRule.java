@@ -34,12 +34,19 @@ public class DateRule implements ValidRule {
             if (!InspectExcelUtil.haveInspectData(rowUp, rowDown))
                 continue;
 
-            requireDate(rowUp.getCell(0), invalidCells);
+            requireDate(rowUp, invalidCells);
         }
     }
 
-    private boolean requireDate(Cell cell, List<InvalidCoordinate> invalidCells) {
-        if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType())) {
+    private boolean requireDate(Row row, List<InvalidCoordinate> invalidCells) {
+        Cell cell = row.getCell(0);
+        if (Objects.isNull(cell)) {
+            cell = row.createCell(0);
+            invalidCells.add(new InvalidCoordinate(cell, "日期不可以为空"));
+            return false;
+        }
+
+        if (CellType.BLANK.equals(cell.getCellType())) {
             invalidCells.add(new InvalidCoordinate(cell, "日期不可以为空"));
             return false;
         }

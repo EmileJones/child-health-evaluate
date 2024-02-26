@@ -34,10 +34,18 @@ public class IdentityRule implements ValidRule {
         for (int i = 3; i < sheet.getPhysicalNumberOfRows(); i += 2) {
             Row upRow = sheet.getRow(i);
             Row downRow = sheet.getRow(i + 1);
+
             if (!InspectExcelUtil.haveInspectData(upRow, downRow))
                 continue;
+
             Cell cell = upRow.getCell(6);
-            if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType())) {
+            if (Objects.isNull(cell)) {
+                cell = upRow.createCell(6);
+                repeatedIdentities.add(new InvalidCoordinate(cell, String.format("身份证不能为空")));
+                return;
+            }
+
+            if (CellType.BLANK.equals(cell.getCellType())) {
                 repeatedIdentities.add(new InvalidCoordinate(cell, String.format("身份证不能为空")));
                 return;
             }
@@ -60,7 +68,7 @@ public class IdentityRule implements ValidRule {
                 repeatedIdentities.add(new InvalidCoordinate(upRow, "性别与身份证不对应"));
 
             if (identitiesSet.contains(identity))
-                repeatedIdentities.add(new InvalidCoordinate(cell, String.format("身份证[ %s ]重复", identity)));
+                repeatedIdentities.add(new InvalidCoordinate(cell, String.format("身份证[ %s ]已出现过", identity)));
             identitiesSet.add(identity);
         }
     }

@@ -59,6 +59,7 @@ public class InspectDataRule implements ValidRule {
             return true;
         if (CellType.NUMERIC.equals(cell.getCellType()))
             return true;
+
         invalidCells.add(new InvalidCoordinate(cell, "不是文本或数字类型"));
         return false;
     }
