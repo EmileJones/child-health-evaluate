@@ -10,7 +10,7 @@ import java.util.*;
  */
 @Component
 public class AssessMath {
-    public String spiritAssess(List<String> spirit){
+    public String spiritAssess(List<String> spirit) {
         if (Objects.isNull(spirit))
             return null;
         if (spirit.isEmpty())
@@ -112,6 +112,8 @@ public class AssessMath {
     }
 
     public List<String> eyeSightAssess(Integer age, Float rightEyeSight, Float leftEyeSight) {
+        if (Objects.isNull(rightEyeSight) && Objects.isNull(leftEyeSight))
+            return List.of("未查");
         if (Objects.isNull(rightEyeSight) || Objects.isNull(leftEyeSight))
             return List.of("数据不足");
         ArrayList<String> result = new ArrayList<>();
@@ -155,7 +157,14 @@ public class AssessMath {
     }
 
     public List<String> refractiveAssess(Integer age, Float rightSphericalMirror, Float leftSphericalMirror,
-                                         Float rightColumnMirror, Float leftColumnMirror) {
+                                         Float rightColumnMirror, Float leftColumnMirror, List<String> other) {
+        if (Objects.nonNull(other) && !other.isEmpty() && other.contains("不读数")) {
+            other.remove("不读数");
+            return List.of("不读数");
+        }
+
+        if (Objects.isNull(rightSphericalMirror) && Objects.isNull(leftSphericalMirror) && Objects.isNull(rightColumnMirror) && Objects.isNull(leftColumnMirror))
+            return List.of("未查");
         if (Objects.isNull(rightSphericalMirror) || Objects.isNull(leftSphericalMirror) || Objects.isNull(rightColumnMirror) || Objects.isNull(leftColumnMirror))
             return List.of("数据不足");
         ArrayList<String> strings = new ArrayList<>();

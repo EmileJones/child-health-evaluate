@@ -73,7 +73,7 @@ public class AssessService implements IAssessService {
                             inspectInfo.getAssessResult().setHeightWeight(assessMath.bmiAssess(inspectInfo.getAgeMonth(), inspectInfo.getHeight(), inspectInfo.getWeight(), maleBMIUniformityHashMap));
                         inspectInfo.getAssessResult().setHb(assessMath.hbAssess(inspectInfo.getHb(), hbHashMap));
                         inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL()));
-                        inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL()));
+                        inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
                     });
                 } else {
                     inspectInfos.forEach(inspectInfo -> {
@@ -93,7 +93,7 @@ public class AssessService implements IAssessService {
                             inspectInfo.getAssessResult().setHeightWeight(assessMath.bmiAssess(inspectInfo.getAgeMonth(), inspectInfo.getHeight(), inspectInfo.getWeight(), femaleBMIUniformityHashMap));
                         inspectInfo.getAssessResult().setHb(assessMath.hbAssess(inspectInfo.getHb(), hbHashMap));
                         inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL()));
-                        inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL()));
+                        inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
                     });
                 }
             });
@@ -102,7 +102,7 @@ public class AssessService implements IAssessService {
                 childInfo.getInspectInfos().forEach(inspectInfo -> {
                     inspectInfo.setInspectType(type);
                     inspectInfo.getAssessResult().setHb(assessMath.hbAssess(inspectInfo.getHb(), hbHashMap));
-                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL()));
+                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
                 });
             });
         }
