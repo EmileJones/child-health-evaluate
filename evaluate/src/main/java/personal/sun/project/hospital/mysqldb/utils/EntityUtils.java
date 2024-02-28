@@ -15,6 +15,17 @@ import java.util.Objects;
 
 public class EntityUtils {
 
+    public static InspectInfo copyAssessResult(InspectInfo origin, InspectInfo target) {
+        target.setHbEvaluate(origin.getHbEvaluate());
+        target.setAgeWeight(origin.getAgeWeight());
+        target.setAgeHeight(origin.getAgeHeight());
+        target.setHeightWeight(origin.getHeightWeight());
+        target.setRefraction(origin.getRefraction());
+        target.setEyesight(origin.getEyesight());
+        target.setOther(origin.getOther());
+        return target;
+    }
+
     public static ChildInfo extractDiffChildInfoAttributeExceptId(ChildInfo oldDatum, ChildInfo newDatum) {
         ChildInfo childInfo = new ChildInfo();
         childInfo.setId(oldDatum.getId());

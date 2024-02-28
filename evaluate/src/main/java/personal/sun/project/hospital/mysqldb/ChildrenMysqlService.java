@@ -173,7 +173,10 @@ public class ChildrenMysqlService implements IChildrenDBService {
                 inspectInfoMapper.insert(dataThatNotInDB);
             inspectInfoList.stream()
                     .filter(info -> existedData.containsKey(Pair.create(info.getChildIdentity(), info.getInspectTime())))
-                    .map(datum -> EntityUtils.extractNotExistedInspectInfoAttributeInDB(existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime())), datum))
+                    .map(datum -> {
+                        InspectInfo inspectInfo = EntityUtils.extractNotExistedInspectInfoAttributeInDB(existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime())), datum);
+                        return EntityUtils.copyAssessResult(existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime())), datum);
+                    })
                     .filter(datum -> !EntityUtils.isEmptyExceptId(datum))
                     .forEach(inspectInfoMapper::update);
         }
