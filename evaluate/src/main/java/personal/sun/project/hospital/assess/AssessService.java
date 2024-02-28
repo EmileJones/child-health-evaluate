@@ -13,9 +13,7 @@ import personal.sun.project.hospital.service.IAssessService;
 import personal.sun.project.hospital.service.IChildrenDBService;
 
 import javax.annotation.PostConstruct;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class AssessService implements IAssessService {
@@ -60,6 +58,12 @@ public class AssessService implements IAssessService {
                 inspectInfos.forEach(inspectInformation -> inspectInformation.setInspectType(type));
                 if (childInfo.getGender() == '男') {
                     inspectInfos.forEach(inspectInfo -> {
+                        String assessSpirit = assessMath.spiritAssess(inspectInfo.getSpirit());
+                        if (Objects.nonNull(assessSpirit)) {
+                            if (Objects.isNull(inspectInfo.getOther()))
+                                inspectInfo.setOther(new ArrayList<>());
+                            inspectInfo.getOther().add(assessSpirit);
+                        }
                         inspectInfo.setAssessResult(new AssessResult());
                         inspectInfo.getAssessResult().setAgeHeight(assessMath.heightAssess(inspectInfo.getAgeMonth(), inspectInfo.getHeight(), maleHeightHashMap));
                         inspectInfo.getAssessResult().setAgeWeight(assessMath.weightAssess(inspectInfo.getAgeMonth(), inspectInfo.getWeight(), maleWeightHashMap));
@@ -73,6 +77,12 @@ public class AssessService implements IAssessService {
                     });
                 } else {
                     inspectInfos.forEach(inspectInfo -> {
+                        String assessSpirit = assessMath.spiritAssess(inspectInfo.getSpirit());
+                        if (Objects.nonNull(assessSpirit)) {
+                            if (Objects.isNull(inspectInfo.getOther()))
+                                inspectInfo.setOther(new ArrayList<>());
+                            inspectInfo.getOther().add(assessSpirit);
+                        }
                         inspectInfo.setAssessResult(new AssessResult());
                         inspectInfo.getAssessResult().setAgeHeight(assessMath.heightAssess(inspectInfo.getAgeMonth(), inspectInfo.getHeight(), femaleHeightHashMap));
                         inspectInfo.getAssessResult().setAgeWeight(assessMath.weightAssess(inspectInfo.getAgeMonth(), inspectInfo.getWeight(), femaleWeightHashMap));

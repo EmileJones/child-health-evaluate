@@ -10,6 +10,15 @@ import java.util.*;
  */
 @Component
 public class AssessMath {
+    public String spiritAssess(List<String> spirit){
+        if (Objects.isNull(spirit))
+            return null;
+        if (spirit.isEmpty())
+            return null;
+        return "心理发育偏异";
+    }
+
+
     public String heightAssess(Integer age, Float height,
                                Map<Integer, List<Float>> heightAssessStandardData) {
         if (Objects.isNull(height) || Objects.isNull(age))
