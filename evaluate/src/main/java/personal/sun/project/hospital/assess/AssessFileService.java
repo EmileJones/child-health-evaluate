@@ -52,18 +52,9 @@ public class AssessFileService implements IAssessFileService {
         childrenInfo = assessService.assessChildren(childrenInfo, type, userId);
         // 写入结果
         writeResultToExcel(workbook, childrenInfo);
-        return convertWorkbookToInputStream(workbook);
+        return ExcelUtil.workbookToInputstream(workbook);
     }
 
-    private InputStream convertWorkbookToInputStream(Workbook workbook) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            workbook.write(byteArrayOutputStream);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        return new ByteArrayInputStream(byteArrayOutputStream.toByteArray());
-    }
 
     private void writeResultToExcel(Workbook workbook, List<ChildInformation> data) {
         Map<String, ChildInformation> identityMapChildInformation = data.stream()

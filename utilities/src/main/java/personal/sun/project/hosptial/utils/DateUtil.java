@@ -38,4 +38,9 @@ public class DateUtil {
             return DateTimeFormat.forPattern("yyyy.MM.dd").parseDateTime(dateStr).toDate();
         return null;
     }
+
+    public static String format(Date date){
+        DateTime dateTime = new DateTime(Objects.requireNonNull(date));
+        return dateTime.toString("yyyy-MM-dd");
+    }
 }
