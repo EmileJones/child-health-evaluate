@@ -149,16 +149,20 @@ public class EntityUtils {
                     inspectInformation.setToothNum(inspectInfo.getToothNum());
                     inspectInformation.setDecayedToothNum(inspectInfo.getDecayedToothNum());
                     inspectInformation.setOralIlls(DatumConverter.stringToIllsList(inspectInfo.getOralIlls()));
-                    inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).toList());
-                    inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getSpirit()))
+                        inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getOther()))
+                        inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).toList());
                     inspectInformation.setInspectType(inspectInfo.getInspectType());
                     AssessResult assessResult = new AssessResult();
                     assessResult.setAgeHeight(inspectInfo.getAgeHeight());
                     assessResult.setAgeWeight(inspectInfo.getAgeWeight());
                     assessResult.setHeightWeight(inspectInfo.getHeightWeight());
                     assessResult.setHb(inspectInfo.getHbEvaluate());
-                    assessResult.setEyesight(Arrays.stream(inspectInfo.getEyesight().split(",")).toList());
-                    assessResult.setRefraction(Arrays.stream(inspectInfo.getRefraction().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getEyesight()))
+                        assessResult.setEyesight(Arrays.stream(inspectInfo.getEyesight().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getRefraction()))
+                        assessResult.setRefraction(Arrays.stream(inspectInfo.getRefraction().split(",")).toList());
                     inspectInformation.setAssessResult(assessResult);
                     return inspectInformation;
                 }).toList();
