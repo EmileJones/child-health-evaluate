@@ -131,7 +131,7 @@ public class AssessMath {
             result.add(s);
 
         if (result.isEmpty())
-            return null;
+            result.add("zc");
 
         return result;
     }
