@@ -68,6 +68,8 @@ public class ChildrenMysqlService implements IChildrenDBService {
         Map<Long, List<InspectInfo>> inspectInfoMap = inspectInfoMapper.selectInspectInfoByYear(year, userId)
                 .stream()
                 .collect(Collectors.groupingBy(InspectInfo::getChildId, Collectors.toList()));
+        if (inspectInfoMap.isEmpty())
+            return new ArrayList<>();
         List<ChildInfo> childInfos = childInfoMapper.selectByChildIds(inspectInfoMap.keySet().stream().toList());
         return childInfos.stream()
                 .map(childInfo -> EntityUtils.assembleChildInfoAndInspectInfoToChildInformation(childInfo, inspectInfoMap.get(childInfo.getId())))
