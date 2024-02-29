@@ -44,10 +44,10 @@ public class RefractionWriter implements SheetWriter {
         Sheet originSheet = getTemplate();
         ExcelUtil.copySheet(originSheet, targetSheet, targetWorkbook);
         writeTitle(targetSheet, DateUtil.getYear(data.get(0).getInspectInfos().get(0).getInspectTime()), data.get(0).getInspectInfos().get(0).getSchoolName());
-        for (int i = 0; i < data.size(); i += 2) {
+        for (int i = 0, j = 0; i < data.size(); i += 2, j++) {
             Row upRow = targetSheet.createRow(i + 3);
             Row downRow = targetSheet.createRow(i + 4);
-            writeDatumInRow(upRow, downRow, data.get(i), targetSheet);
+            writeDatumInRow(upRow, downRow, data.get(j), targetSheet);
         }
     }
 
