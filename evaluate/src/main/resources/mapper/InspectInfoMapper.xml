@@ -126,7 +126,7 @@
         select *
         from `inspect_info`
         where `user_id` = #{userId}
-          and `inspect_time` between STR_TO_DATE(CONCAT(#{year}, '-01', '-01'), '%Y-%m-%d') and NOW()
+          and `inspect_time` between STR_TO_DATE(CONCAT(#{year}, '-01', '-01'), '%Y-%m-%d') and STR_TO_DATE(CONCAT(#{year}, '-12', '-31'), '%Y-%m-%d')
         order by `inspect_time` desc
     </select>
 

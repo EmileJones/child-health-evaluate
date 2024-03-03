@@ -54,7 +54,7 @@ public class InspectExcelUtil {
         if (title.matches(".*?年.*?幼儿园.*?班儿童体检登记表"))
             return Optional.of(InspectType.IN_RANGE);
 
-        if (title.matches(".*?年.*?幼儿园.*?班儿童体检登记表（非所辖）"))
+        if (title.matches(".*?年.*?幼儿园.*?班儿童体检登记表[(|（]非所辖[)|）]"))
             return Optional.of(InspectType.NOT_IN_RANGE);
 
         if (title.matches(".*?年[春|秋]季儿童入托体检登记表"))

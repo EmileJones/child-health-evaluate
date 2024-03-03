@@ -24,7 +24,6 @@ public class StatisticsController {
     public ResponseEntity<InputStreamResource> getPatients(Integer year) {
         Long userId = AuthenticateUtil.getUserId();
         InputStream patientBill = statisticsService.getPatientBill(Objects.requireNonNull(year), userId);
-
         return ResponseEntity.ok()
                 .header("Content-Disposition", "attachment;filename=result.xlsx")
                 .header("transfer-encoding", "UTF-8")

@@ -120,7 +120,8 @@ public class ExcelReader implements InputExcelReader {
         String s = ExcelUtil.getString(cell);
         if (Objects.isNull(s))
             return null;
-        return StringExcelUtil.spiltString(s);
+        List<String> strings = StringExcelUtil.spiltString(s);
+        return new ArrayList<>(strings);
     }
 
 }

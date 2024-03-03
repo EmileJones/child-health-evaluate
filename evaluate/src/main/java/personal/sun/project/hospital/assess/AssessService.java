@@ -65,11 +65,9 @@ public class AssessService implements IAssessService {
 
     @Override
     public List<ChildInformation> assessChildren(List<ChildInformation> childInfoList, Long userId) {
-
+        if (childInfoList.isEmpty()) return new ArrayList<>();
         Date nowYear = childInfoList.get(0).getInspectInfos().get(0).getInspectTime();
-        Map<String, ChildInformation> lastYearData = childrenDBService.getAllDataOfChildrenByYear(DateUtil.getYear(nowYear) - 1, userId)
-                .stream()
-                .collect(Collectors.toMap(ChildInformation::getIdentity, child -> child));
+        Map<String, ChildInformation> lastYearData = childrenDBService.getAllDataOfChildrenByYear(DateUtil.getYear(nowYear) - 1, userId).stream().collect(Collectors.toMap(ChildInformation::getIdentity, child -> child));
 
         childInfoList.forEach(childInfo -> assess(childInfo, lastYearData.get(childInfo.getIdentity())));
 
@@ -81,8 +79,11 @@ public class AssessService implements IAssessService {
     private void assess(ChildInformation now, ChildInformation lastYear) {
         if (now.getGender() == '男') {
             assessMale(now, lastYear);
-        } else if (now.getGender() == '女') {
+            return;
+        }
+        if (now.getGender() == '女') {
             assessFemale(now, lastYear);
+            return;
         }
         throw new IllegalArgumentException("未知的性别");
     }
@@ -91,8 +92,7 @@ public class AssessService implements IAssessService {
         now.getInspectInfos().forEach(inspectInfo -> {
             inspectInfo.setAssessResult(new AssessResult());
             Float lastYearHeight = null;
-            if (Objects.nonNull(lastYear))
-                lastYearHeight = lastYear.getInspectInfos().get(0).getHeight();
+            if (Objects.nonNull(lastYear)) lastYearHeight = lastYear.getInspectInfos().get(0).getHeight();
 
             switch (inspectInfo.getInspectType()) {
                 case PREVIEW_INSPECT -> {
@@ -123,8 +123,7 @@ public class AssessService implements IAssessService {
         now.getInspectInfos().forEach(inspectInfo -> {
             inspectInfo.setAssessResult(new AssessResult());
             Float lastYearHeight = null;
-            if (Objects.nonNull(lastYear))
-                lastYearHeight = lastYear.getInspectInfos().get(0).getHeight();
+            if (Objects.nonNull(lastYear)) lastYearHeight = lastYear.getInspectInfos().get(0).getHeight();
 
             switch (inspectInfo.getInspectType()) {
                 case PREVIEW_INSPECT -> {

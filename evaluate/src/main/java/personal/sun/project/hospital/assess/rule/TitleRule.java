@@ -36,14 +36,14 @@ public class TitleRule implements ValidRule {
         if (ExcelUtil.getString(titleCell).matches(".*?年.*?幼儿园.*?班儿童体检登记表"))
             return;
 
-        if (ExcelUtil.getString(titleCell).matches(".*?年.*?幼儿园.*?班儿童体检登记表（非所辖）"))
+        if (ExcelUtil.getString(titleCell).matches(".*?年.*?幼儿园.*?班儿童体检登记表[（|(]非所辖[）|)]"))
             return;
 
         if (ExcelUtil.getString(titleCell).matches(".*?年[春|秋]季儿童入托体检登记表"))
             return;
 
 
-        invalidCells.add(new InvalidCoordinate(titleCell, "标题格式错误，应为[__年__幼儿园__班儿童体检登记表]"));
+        invalidCells.add(new InvalidCoordinate(titleCell, "标题格式错误，应为[__年__幼儿园__班儿童体检登记表]或者[___年___季儿童入托体检登记表]或者[__年__幼儿园__班儿童体检登记表(非所辖)]"));
     }
 
 }
