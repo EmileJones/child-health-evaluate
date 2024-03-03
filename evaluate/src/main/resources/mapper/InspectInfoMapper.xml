@@ -14,7 +14,7 @@
         `sph_r`,`cyl_l`,`cyl_r`,`axis_l`,`axis_r`,
         `inspect_time`,`inspect_type`,`age_height`,
         `age_weight`,`height_weight`,`hb_evaluate`,`eyesight`,`refraction`,
-        `child_identity`)
+        `child_identity`, `other`)
         values
         <foreach collection="infos" item="inspect" separator=",">
             (#{inspect.childId}, #{inspect.age}, #{inspect.userId},#{inspect.schoolName},#{inspect.className},
@@ -25,7 +25,8 @@
             #{inspect.inspectTime},#{inspect.inspectType,typeHandler=personal.sun.project.hospital.mysqldb.handler.InspectTypeHandler},
             #{inspect.ageHeight},
             #{inspect.ageWeight},#{inspect.heightWeight},#{inspect.hbEvaluate},#{inspect.eyesight},#{inspect.refraction},
-            #{inspect.childIdentity}
+            #{inspect.childIdentity},
+            #{inspect.other}
             )
         </foreach>
     </insert>
@@ -63,6 +64,7 @@
             <if test="hbEvaluate != null">and `hb_evaluate` = #{hbEvaluate}</if>
             <if test="eyesight != null">and `eyesight` = #{eyesight}</if>
             <if test="refraction != null">and `refraction` = #{refraction}</if>
+            <if test="other != null">and `other` = #{other}</if>
         </where>
     </select>
 
@@ -85,47 +87,46 @@
     </select>
 
     <update id="update" parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
-        <if test="id != null">
-            update `inspect_info`
-            <set>
-                <if test="childId != null">`child_id` = #{childId},</if>
-                <if test="age != null">`age` = #{age},</if>
-                <if test="userId != null">`user_id` = #{userId},</if>
-                <if test="schoolName != null">`school_name` = #{schoolName},</if>
-                <if test="className != null">`class_name` = #{className},</if>
-                <if test="height != null">`height` = #{height},</if>
-                <if test="weight != null">`weight` = #{weight},</if>
-                <if test="hb != null">`hb` = #{hb},</if>
-                <if test="spirit != null">`spirit` = #{spirit},</if>
-                <if test="toothNum != null">`tooth_num` = #{toothNum},</if>
-                <if test="decayedToothNum != null">`decayedToothNum` = #{decayedToothNum},</if>
-                <if test="oralIlls != null">`oral_ills` = #{oralIlls},</if>
-                <if test="nakedEyeVisionL != null">`naked_eye_vision_l` = #{nakedEyeVisionL},</if>
-                <if test="nakedEyeVisionR != null">`naked_eye_vision_r` = #{nakedEyeVisionR},</if>
-                <if test="sphL != null">`sph_l` = #{sphL},</if>
-                <if test="sphR != null">`sph_r` = #{sphR},</if>
-                <if test="cylL != null">`cyl_l` = #{cylL},</if>
-                <if test="cylR != null">`cyl_r` = #{cylR},</if>
-                <if test="axisL != null">`axis_l` = #{axisL},</if>
-                <if test="axisR != null">`axis_r` = #{axisR},</if>
-                <if test="inspectTime != null">`inspect_time` = #{inspectTime},</if>
-                <if test="inspectType != null">`inspect_type`=#{inspectType},</if>
-                <if test="ageHeight != null">`age_height` = #{ageHeight},</if>
-                <if test="ageWeight != null">`age_weight` = #{ageWeight},</if>
-                <if test="heightWeight != null">`height_weight` = #{heightWeight},</if>
-                <if test="hbEvaluate != null">`hb_evaluate` = #{hbEvaluate},</if>
-                <if test="eyesight != null">`eyesight` = #{eyesight},</if>
-                <if test="refraction != null">`refraction` = #{refraction},</if>
-            </set>
-            where `id` = #{id}
-        </if>
+        update `inspect_info`
+        <set>
+            <if test="childId != null">`child_id` = #{childId},</if>
+            <if test="age != null">`age` = #{age},</if>
+            <if test="userId != null">`user_id` = #{userId},</if>
+            <if test="schoolName != null">`school_name` = #{schoolName},</if>
+            <if test="className != null">`class_name` = #{className},</if>
+            <if test="height != null">`height` = #{height},</if>
+            <if test="weight != null">`weight` = #{weight},</if>
+            <if test="hb != null">`hb` = #{hb},</if>
+            <if test="spirit != null">`spirit` = #{spirit},</if>
+            <if test="toothNum != null">`tooth_num` = #{toothNum},</if>
+            <if test="decayedToothNum != null">`decayed_tooth_num` = #{decayedToothNum},</if>
+            <if test="oralIlls != null">`oral_ills` = #{oralIlls},</if>
+            <if test="nakedEyeVisionL != null">`naked_eye_vision_l` = #{nakedEyeVisionL},</if>
+            <if test="nakedEyeVisionR != null">`naked_eye_vision_r` = #{nakedEyeVisionR},</if>
+            <if test="sphL != null">`sph_l` = #{sphL},</if>
+            <if test="sphR != null">`sph_r` = #{sphR},</if>
+            <if test="cylL != null">`cyl_l` = #{cylL},</if>
+            <if test="cylR != null">`cyl_r` = #{cylR},</if>
+            <if test="axisL != null">`axis_l` = #{axisL},</if>
+            <if test="axisR != null">`axis_r` = #{axisR},</if>
+            <if test="inspectTime != null">`inspect_time` = #{inspectTime},</if>
+            <if test="inspectType != null">`inspect_type`=#{inspectType},</if>
+            <if test="other != null">`other`=#{other},</if>
+            <if test="ageHeight != null">`age_height` = #{ageHeight},</if>
+            <if test="ageWeight != null">`age_weight` = #{ageWeight},</if>
+            <if test="heightWeight != null">`height_weight` = #{heightWeight},</if>
+            <if test="hbEvaluate != null">`hb_evaluate` = #{hbEvaluate},</if>
+            <if test="eyesight != null">`eyesight` = #{eyesight},</if>
+            <if test="refraction != null">`refraction` = #{refraction},</if>
+        </set>
+        where `id` = #{id}
     </update>
 
     <select id="selectInspectInfoByYear" resultMap="inspectInfoResultMap">
         select *
         from `inspect_info`
         where `user_id` = #{userId}
-          and year(`inspect_time`) = #{year}
+          and `inspect_time` between STR_TO_DATE(CONCAT(#{year}, '-01', '-01'), '%Y-%m-%d') and NOW()
         order by `inspect_time` desc
     </select>
 

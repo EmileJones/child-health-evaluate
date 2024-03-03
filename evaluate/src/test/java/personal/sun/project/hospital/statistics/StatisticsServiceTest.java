@@ -17,7 +17,7 @@ public class StatisticsServiceTest {
 
     @Test
     public void shouldPatientsBill() {
-        InputStream patientBill = service.getPatientBill(1L);
+        InputStream patientBill = service.getPatientBill(2023, 1L);
         try {
             FileOutputStream fileOutputStream = new FileOutputStream("结果.xlsx");
             patientBill.transferTo(fileOutputStream);

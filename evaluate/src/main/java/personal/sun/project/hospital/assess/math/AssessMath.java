@@ -1,7 +1,6 @@
 package personal.sun.project.hospital.assess.math;
 
 import org.springframework.stereotype.Component;
-import personal.sun.project.hospital.utils.DatumConverter;
 
 import java.util.*;
 
@@ -19,10 +18,14 @@ public class AssessMath {
     }
 
 
-    public String heightAssess(Integer age, Float height,
+    public String heightAssess(Integer age, Float height, Float lastYearHeight,
                                Map<Integer, List<Float>> heightAssessStandardData) {
         if (Objects.isNull(height) || Objects.isNull(age))
             return null;
+        if (Objects.nonNull(lastYearHeight) && height - lastYearHeight < 5)
+            return "一年生长不足5cm";
+
+
         List<Float> heightList = null;
         while (Objects.isNull(heightList)) {
             heightList = heightAssessStandardData.get(age);
@@ -111,10 +114,16 @@ public class AssessMath {
         return evaluation;
     }
 
-    public List<String> eyeSightAssess(Integer age, Float rightEyeSight, Float leftEyeSight) {
-        if (Objects.isNull(rightEyeSight) && Objects.isNull(leftEyeSight))
+    public List<String> eyeSightAssess(Integer age, Float rightEyeSight, Float leftEyeSight, List<String> other) {
+        if (Objects.nonNull(other) && !other.isEmpty() && other.contains("视力未查")) {
+            other.remove("视力未查");
             return List.of("未查");
-        if (Objects.isNull(rightEyeSight) || Objects.isNull(leftEyeSight))
+        }
+
+        if (Objects.isNull(rightEyeSight) && Objects.isNull(leftEyeSight))
+            return null;
+
+        if (Objects.isNull(leftEyeSight) || Objects.isNull(rightEyeSight))
             return List.of("数据不足");
         ArrayList<String> result = new ArrayList<>();
         if (Math.abs(rightEyeSight - leftEyeSight) >= 0.2)
@@ -158,13 +167,19 @@ public class AssessMath {
 
     public List<String> refractiveAssess(Integer age, Float rightSphericalMirror, Float leftSphericalMirror,
                                          Float rightColumnMirror, Float leftColumnMirror, List<String> other) {
-        if (Objects.nonNull(other) && !other.isEmpty() && other.contains("不读数")) {
-            other.remove("不读数");
-            return List.of("不读数");
+        if (Objects.nonNull(other) && !other.isEmpty()) {
+            if (other.contains("不读数")) {
+                other.remove("不读数");
+                return List.of("不读数");
+            }
+            if (other.contains("屈光未查")) {
+                other.remove("屈光未查");
+                return List.of("未查");
+            }
         }
 
         if (Objects.isNull(rightSphericalMirror) && Objects.isNull(leftSphericalMirror) && Objects.isNull(rightColumnMirror) && Objects.isNull(leftColumnMirror))
-            return List.of("未查");
+            return null;
         if (Objects.isNull(rightSphericalMirror) || Objects.isNull(leftSphericalMirror) || Objects.isNull(rightColumnMirror) || Objects.isNull(leftColumnMirror))
             return List.of("数据不足");
         ArrayList<String> strings = new ArrayList<>();

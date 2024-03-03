@@ -1,7 +1,5 @@
 package personal.sun.project.hospital.utils;
 
-import java.time.Year;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Scanner;
@@ -11,7 +9,7 @@ import java.util.regex.Pattern;
 /**
  * @author sunhongfei
  */
-public class DatumConverter {
+public class HosipitalUtil {
     public static String ageToString(Integer month) {
         if (Objects.isNull(month))
             return null;
@@ -66,12 +64,6 @@ public class DatumConverter {
         if (Objects.isNull(oralIlls))
             return null;
         return String.join(",", oralIlls);
-    }
-
-    public static List<String> stringToIllsList(String oralIllString) {
-        if (Objects.isNull(oralIllString))
-            return null;
-        return Arrays.stream(oralIllString.split(",")).toList();
     }
 
     public static Integer getMouth(String year, String mouth) {

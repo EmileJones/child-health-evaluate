@@ -21,33 +21,25 @@ classDiagram
 	评估模块 --> 评估表导入模块
 ```
 
-
-
 ## 数据分析模块
 
 ```mermaid
 classDiagram
-	StatisticsService --> ClaasificationRuleChain
+StatisticsService --> ClassificationRule
 	StatisticsService --> ExcelWritter
-	ClaasificationRuleChain --> ClassificationRule
     ExcelWritter --> SheetWriter
     class StatisticsService {
     	<<interface>>
-    	+getStatisticFile(data)
-    	+getPatientBill(data)
-    }
-    class ClaasificationRuleChain {
-    	-Map result
-    	+classify(datum)
-    	+register(rule)
+    	+getStatisticFile(year, data)
+    	+getPatientBill(year, data)
     }
     class ClassificationRule {
     	<<interface>>
     	+judge(datum)
     }
     class ExcelWritter {
-    	+convertToWorkBook(statistics)
-    	+register(sheetName, sheetWriter)
+    	+convertToWorkBook()
+    	+register(sheetName, sheetWriter, data)
     }
     class SheetWriter {
     	<<interface>>
@@ -62,13 +54,19 @@ classDiagram
         <th>输出</th>
     </tr>
     <tr>
-    	<td rowspan=2>数据统计模块</td>
+    	<td rowspan=4>数据统计模块</td>
         <td>年份</td>
-        <td>患病花名</td>
+        <td rowspan=2>患病花名</td>
+    </tr>
+    <tr>
+        <td>用户id</td>
     </tr>
     <tr>
 		<td>年份</td>
-        <td>统计结果</td>
+        <td rowspan=2>统计结果</td>
+    </tr>
+    <tr>
+        <td>用户id</td>
     </tr>
     <tr>
     	<td>数据分析模块</td>
@@ -87,10 +85,10 @@ classDiagram
 	AssessSerivce --> AssessMath
 	AssessSerivce --> StandardDataDB
 	class AssessFileService{
-		+assessFile(file)
+		+assessFile(file, userId)
 	}
 	class AssessSerivce{
-		+assessChildren(childInfoList)
+		+assessChildren(childInfoList, userId)
 	}
 	class AssessMath{
 		+bmiAssess(bmi, standardData)
@@ -100,12 +98,12 @@ classDiagram
 	}
 	class StandardDataDB{
 		<<interface>>
-		+importData(file)
+		+register(key, sheetName, fileReader)
+		+get(key)
 	}
 	class Excelhander{
 		-requireLegality(file)
 		+getChildrenInfo(file)
-		+writeAssessResult(file)
 	}
 	
 	IllegalExcelFormatException <|-- KnownException
@@ -113,8 +111,6 @@ classDiagram
 	KnownException <|-- IdentityDoNotMatchGenderException
 	KnownException <|-- WrongCellFormatException
 ```
-
-
 
 <table>
     <tr>
@@ -157,7 +153,6 @@ classDiagram
     </tr>
 </table>
 
-
 ## 数据存储模块
 
 ```mermaid
@@ -184,9 +179,6 @@ classDiagram
 	}
 ```
 
-
-
-​	
 
 <table>
     <tr>

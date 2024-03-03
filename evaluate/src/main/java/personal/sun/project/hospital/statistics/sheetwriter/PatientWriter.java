@@ -8,9 +8,9 @@ import personal.sun.project.hospital.entity.AssessResult;
 import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
 import personal.sun.project.hospital.statistics.SheetWriter;
-import personal.sun.project.hospital.utils.DatumConverter;
-import personal.sun.project.hosptial.utils.DateUtil;
-import personal.sun.project.hosptial.utils.ExcelUtil;
+import personal.sun.project.hospital.utils.HosipitalUtil;
+import personal.sun.utils.DateUtil;
+import personal.sun.utils.ExcelUtil;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -56,11 +56,11 @@ public class PatientWriter implements SheetWriter {
     private void writeDatumInRow(Row row, ChildInformation childInformation) {
         InspectInformation inspectInformation = childInformation.getInspectInfos().get(0);
         AssessResult assessResult = inspectInformation.getAssessResult();
-        row.createCell(0).setCellValue(DateUtil.format(inspectInformation.getInspectTime()));
-        row.createCell(2).setCellValue(DatumConverter.ageToString(inspectInformation.getAgeMonth()));
+        row.createCell(0).setCellValue(DateUtil.formatDate(inspectInformation.getInspectTime()));
+        row.createCell(2).setCellValue(HosipitalUtil.ageToString(inspectInformation.getAgeMonth()));
         row.createCell(3).setCellValue(inspectInformation.getClassName());
         row.createCell(4).setCellValue(childInformation.getName());
-        row.createCell(5).setCellValue(childInformation.getGender());
+        row.createCell(5).setCellValue(childInformation.getGender() + "");
         row.createCell(6).setCellValue(childInformation.getNationality());
         row.createCell(7).setCellValue(childInformation.getIdentity());
         row.createCell(8).setCellValue(childInformation.getDomicile());

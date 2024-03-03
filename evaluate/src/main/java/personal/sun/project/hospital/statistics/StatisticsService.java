@@ -10,12 +10,10 @@ import personal.sun.project.hospital.statistics.filter.PatientFilter;
 import personal.sun.project.hospital.statistics.filter.RefractionFilter;
 import personal.sun.project.hospital.statistics.sheetwriter.PatientWriter;
 import personal.sun.project.hospital.statistics.sheetwriter.RefractionWriter;
-import personal.sun.project.hosptial.utils.DateUtil;
+import personal.sun.utils.DateUtil;
 
 import java.io.InputStream;
-import java.util.Date;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -31,25 +29,27 @@ public class StatisticsService implements IStatisticsService {
     private RefractionFilter refractionFilter = new RefractionFilter();
 
     @Override
-    public InputStream getStatisticsFile(Long userId) {
+    public InputStream getStatisticsFile(int year, Long userId) {
         return null;
     }
 
     @Override
-    public InputStream getPatientBill(Long userId) {
+    public InputStream getPatientBill(int year, Long userId) {
         ExcelWriter excelWriter = new ExcelWriter(new XSSFWorkbook());
-        List<ChildInformation> allDataOfChildrenByYear = db.getAllDataOfChildrenByYear(DateUtil.getYear(new Date()), userId);
+        List<ChildInformation> allDataOfChildrenByYear = db.getAllDataOfChildrenByYear(year, userId);
         allDataOfChildrenByYear.stream()
                 .filter(patientFilter::judge)
                 .collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getSchoolName()))
                 .forEach((key, value) -> {
-                    excelWriter.register(key + "患病花名", new PatientWriter(), value);
+                    int y = DateUtil.getYear(value.get(0).getInspectInfos().get(0).getInspectTime());
+                    excelWriter.register(key + "患病花名" + y, new PatientWriter(), value);
                 });
         allDataOfChildrenByYear.stream()
                 .filter(refractionFilter::judge)
                 .collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getSchoolName()))
                 .forEach((key, value) -> {
-                    excelWriter.register(key + "屈光不正花名", new RefractionWriter(), value);
+                    int y = DateUtil.getYear(value.get(0).getInspectInfos().get(0).getInspectTime());
+                    excelWriter.register(key + "屈光不正花名" + y, new RefractionWriter(), value);
                 });
         return excelWriter.convertToExcel();
     }

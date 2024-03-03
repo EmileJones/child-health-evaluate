@@ -1,9 +1,11 @@
 package personal.sun.project.hospital.assess.util;
 
 import org.apache.poi.ss.usermodel.Row;
-import personal.sun.project.hosptial.utils.ExcelUtil;
+import personal.sun.project.hospital.enumeration.InspectType;
+import personal.sun.utils.ExcelUtil;
 
 import java.util.Objects;
+import java.util.Optional;
 
 public class InspectExcelUtil {
     public static boolean haveInspectData(Row upRow, Row downRow) {
@@ -43,5 +45,21 @@ public class InspectExcelUtil {
                 return false;
         }
         return true;
+    }
+
+    public static Optional<InspectType> getInspectType(String title) {
+        if (Objects.isNull(title))
+            return Optional.empty();
+
+        if (title.matches(".*?年.*?幼儿园.*?班儿童体检登记表"))
+            return Optional.of(InspectType.IN_RANGE);
+
+        if (title.matches(".*?年.*?幼儿园.*?班儿童体检登记表（非所辖）"))
+            return Optional.of(InspectType.NOT_IN_RANGE);
+
+        if (title.matches(".*?年[春|秋]季儿童入托体检登记表"))
+            return Optional.of(InspectType.PREVIEW_INSPECT);
+
+        return Optional.empty();
     }
 }

@@ -5,6 +5,7 @@ import personal.sun.project.hospital.assess.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
+import personal.sun.utils.DateUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -55,11 +56,12 @@ public class DateRule implements ValidRule {
             return true;
         if (CellType.STRING.equals(cell.getCellType())) {
             String stringCellValue = cell.getStringCellValue();
-            if (stringCellValue.matches("(\\d{4})/(0[1-9]|1[0-2])/(0[1-9]|[12][0-9]|3[01])") ||
-                    stringCellValue.matches("(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])") ||
-                    stringCellValue.matches("(\\d{4}).(0[1-9]|1[0-2]).(0[1-9]|[12][0-9]|3[01])"))
+            if (DateUtil.isDateStr(stringCellValue)) {
+                cell.setCellValue(DateUtil.parse(stringCellValue));
                 return true;
+            }
         }
+
         invalidCells.add(new InvalidCoordinate(cell, "非法的日期格式（ [2023/09/03] 为正确的日期格式 ）"));
         return false;
     }

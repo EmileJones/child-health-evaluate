@@ -163,11 +163,19 @@ public class ChildrenMysqlService implements IChildrenDBService {
                     .toList();
             Map<Pair<String, Date>, InspectInfo> existedData = inspectInfoMapper.selectByChildIdentityAndInspectTime(conditions)
                     .stream()
+                    .peek(datum -> {
+                        if (datum.getId() == null)
+                            System.out.println(datum);
+                    })
                     .collect(Collectors.toMap(
                                     info -> Pair.create(info.getChildIdentity(), info.getInspectTime())
                                     , info -> info
                             )
                     );
+            existedData.forEach((key, value) -> {
+                if (value.getId() == null)
+                    System.out.println(value);
+            });
             List<InspectInfo> dataThatNotInDB = inspectInfoList.stream()
                     .filter(info -> !existedData.containsKey(Pair.create(info.getChildIdentity(), info.getInspectTime())))
                     .toList();
@@ -176,8 +184,8 @@ public class ChildrenMysqlService implements IChildrenDBService {
             inspectInfoList.stream()
                     .filter(info -> existedData.containsKey(Pair.create(info.getChildIdentity(), info.getInspectTime())))
                     .map(datum -> {
-                        InspectInfo inspectInfo = EntityUtils.extractNotExistedInspectInfoAttributeInDB(existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime())), datum);
-                        return EntityUtils.copyAssessResult(existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime())), datum);
+                        InspectInfo oldDatum = existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime()));
+                        return EntityUtils.extractNotExistedInspectInfoAttributeInDB(oldDatum, datum);
                     })
                     .filter(datum -> !EntityUtils.isEmptyExceptId(datum))
                     .forEach(inspectInfoMapper::update);

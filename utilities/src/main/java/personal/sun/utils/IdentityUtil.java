@@ -1,4 +1,4 @@
-package personal.sun.project.hosptial.utils;
+package personal.sun.utils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -25,9 +25,9 @@ public class IdentityUtil {
 
     public static boolean isIdentity(String identity) {
         Objects.requireNonNull(identity);
-        if (identity.length() != 18)
-            return false;
-        return true;
+        if (identity.matches("\\d{17}[\\d|x|X]|\\d{15}"))
+            return true;
+        return false;
     }
 
     public static boolean nonIdentity(String identity) {

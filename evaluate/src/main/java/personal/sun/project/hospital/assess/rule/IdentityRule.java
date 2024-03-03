@@ -5,8 +5,8 @@ import personal.sun.project.hospital.assess.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
-import personal.sun.project.hosptial.utils.ExcelUtil;
-import personal.sun.project.hosptial.utils.IdentityUtil;
+import personal.sun.utils.ExcelUtil;
+import personal.sun.utils.IdentityUtil;
 
 import java.util.*;
 
@@ -64,12 +64,19 @@ public class IdentityRule implements ValidRule {
 
             char genderNumber = identity.charAt(16);
             String gender = ExcelUtil.getString(upRow.getCell(4));
-            if (genderNumber % 2 != 1 && "男".equals(gender) || genderNumber % 2 != 0 && "女".equals(gender))
+            if (Objects.isNull(gender)) {
+                repeatedIdentities.add(new InvalidCoordinate(upRow, "性别不能为空"));
+                return;
+            }
+
+            if (!("男".equals(gender) && genderNumber % 2 == 1 || "女".equals(gender) && genderNumber % 2 == 0))
                 repeatedIdentities.add(new InvalidCoordinate(upRow, "性别与身份证不对应"));
 
             if (identitiesSet.contains(identity))
                 repeatedIdentities.add(new InvalidCoordinate(cell, String.format("身份证[ %s ]已出现过", identity)));
             identitiesSet.add(identity);
+
+            cell.setCellValue(identity);
         }
     }
 }

@@ -12,12 +12,9 @@ import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.exception.CanNotBeResolvedException;
 import personal.sun.project.hospital.service.IAssessFileService;
 import personal.sun.project.hospital.service.IAssessService;
-import personal.sun.project.hospital.service.IChildrenDBService;
-import personal.sun.project.hospital.utils.DatumConverter;
-import personal.sun.project.hosptial.utils.ExcelUtil;
+import personal.sun.project.hospital.utils.HosipitalUtil;
+import personal.sun.utils.ExcelUtil;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
@@ -32,7 +29,7 @@ public class AssessFileService implements IAssessFileService {
     private IAssessService assessService;
 
     @Override
-    public InputStream assessFile(InputStream excelInputStream, InspectType type, Long userId) {
+    public InputStream assessFile(InputStream excelInputStream, Long userId) {
         Workbook workbook;
         try {
             workbook = WorkbookFactory.create(excelInputStream);
@@ -49,7 +46,7 @@ public class AssessFileService implements IAssessFileService {
         // 得到学生数据
         List<ChildInformation> childrenInfo = excelReader.getAllChildrenInfo();
         // 评估
-        childrenInfo = assessService.assessChildren(childrenInfo, type, userId);
+        childrenInfo = assessService.assessChildren(childrenInfo, userId);
         // 写入结果
         writeResultToExcel(workbook, childrenInfo);
         return ExcelUtil.workbookToInputstream(workbook);
@@ -77,7 +74,7 @@ public class AssessFileService implements IAssessFileService {
             AssessResult assessResult = inspectInformation.getAssessResult();
             if (Objects.isNull(assessResult))
                 continue;
-            upRow.createCell(2).setCellValue(DatumConverter.ageToString(inspectInformation.getAgeMonth()));
+            upRow.createCell(2).setCellValue(HosipitalUtil.ageToString(inspectInformation.getAgeMonth()));
             upRow.createCell(20).setCellValue(assessResult.getAgeHeight());
             upRow.createCell(21).setCellValue(assessResult.getAgeWeight());
             upRow.createCell(22).setCellValue(assessResult.getHeightWeight());

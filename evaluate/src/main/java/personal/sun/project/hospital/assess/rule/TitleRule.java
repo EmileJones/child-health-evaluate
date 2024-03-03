@@ -4,7 +4,7 @@ import org.apache.poi.ss.usermodel.*;
 import personal.sun.project.hospital.assess.ValidRule;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
-import personal.sun.project.hosptial.utils.ExcelUtil;
+import personal.sun.utils.ExcelUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,11 +28,22 @@ public class TitleRule implements ValidRule {
 
     private void checkSheet(Sheet sheet, List<InvalidCoordinate> invalidCells) {
         Cell titleCell = sheet.getRow(0).getCell(3);
-        if (Objects.isNull(titleCell) || CellType.BLANK.equals(titleCell.getCellType()))
+        if (Objects.isNull(titleCell) || !CellType.STRING.equals(titleCell.getCellType())) {
+            invalidCells.add(new InvalidCoordinate(titleCell, "标题不能为空"));
+            return;
+        }
+
+        if (ExcelUtil.getString(titleCell).matches(".*?年.*?幼儿园.*?班儿童体检登记表"))
             return;
 
-        if (CellType.STRING.equals(titleCell.getCellType()) && !ExcelUtil.getString(titleCell).matches(".*?年.*?幼儿园.*?班儿童体检登记表"))
-            invalidCells.add(new InvalidCoordinate(titleCell, "标题格式错误，应为[__年__幼儿园__班儿童体检登记表]"));
+        if (ExcelUtil.getString(titleCell).matches(".*?年.*?幼儿园.*?班儿童体检登记表（非所辖）"))
+            return;
+
+        if (ExcelUtil.getString(titleCell).matches(".*?年[春|秋]季儿童入托体检登记表"))
+            return;
+
+
+        invalidCells.add(new InvalidCoordinate(titleCell, "标题格式错误，应为[__年__幼儿园__班儿童体检登记表]"));
     }
 
 }
