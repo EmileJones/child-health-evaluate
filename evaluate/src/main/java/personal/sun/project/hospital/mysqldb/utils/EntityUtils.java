@@ -6,7 +6,7 @@ import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
 import personal.sun.project.hospital.mysqldb.entity.ChildInfo;
 import personal.sun.project.hospital.mysqldb.entity.InspectInfo;
-import personal.sun.project.hospital.utils.DatumConverter;
+import personal.sun.project.hospital.utils.HosipitalUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -14,6 +14,17 @@ import java.util.List;
 import java.util.Objects;
 
 public class EntityUtils {
+
+    public static InspectInfo copyAssessResult(InspectInfo origin, InspectInfo target) {
+        target.setHbEvaluate(origin.getHbEvaluate());
+        target.setAgeWeight(origin.getAgeWeight());
+        target.setAgeHeight(origin.getAgeHeight());
+        target.setHeightWeight(origin.getHeightWeight());
+        target.setRefraction(origin.getRefraction());
+        target.setEyesight(origin.getEyesight());
+        target.setOther(origin.getOther());
+        return target;
+    }
 
     public static ChildInfo extractDiffChildInfoAttributeExceptId(ChildInfo oldDatum, ChildInfo newDatum) {
         ChildInfo childInfo = new ChildInfo();
@@ -137,17 +148,22 @@ public class EntityUtils {
                     inspectInformation.setNakedEyeVisionR(inspectInfo.getNakedEyeVisionR());
                     inspectInformation.setToothNum(inspectInfo.getToothNum());
                     inspectInformation.setDecayedToothNum(inspectInfo.getDecayedToothNum());
-                    inspectInformation.setOralIlls(DatumConverter.stringToIllsList(inspectInfo.getOralIlls()));
-                    inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).toList());
-                    inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getOralIlls()))
+                        inspectInformation.setOralIlls(Arrays.stream(inspectInfo.getOralIlls().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getSpirit()))
+                        inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getOther()))
+                        inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).toList());
                     inspectInformation.setInspectType(inspectInfo.getInspectType());
                     AssessResult assessResult = new AssessResult();
                     assessResult.setAgeHeight(inspectInfo.getAgeHeight());
                     assessResult.setAgeWeight(inspectInfo.getAgeWeight());
                     assessResult.setHeightWeight(inspectInfo.getHeightWeight());
                     assessResult.setHb(inspectInfo.getHbEvaluate());
-                    assessResult.setEyesight(Arrays.stream(inspectInfo.getEyesight().split(",")).toList());
-                    assessResult.setRefraction(Arrays.stream(inspectInfo.getRefraction().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getEyesight()))
+                        assessResult.setEyesight(Arrays.stream(inspectInfo.getEyesight().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getRefraction()))
+                        assessResult.setRefraction(Arrays.stream(inspectInfo.getRefraction().split(",")).toList());
                     inspectInformation.setAssessResult(assessResult);
                     return inspectInformation;
                 }).toList();
@@ -248,7 +264,8 @@ public class EntityUtils {
                     inspectInfo.setNakedEyeVisionR(inspectInformation.getNakedEyeVisionR());
                     inspectInfo.setToothNum(inspectInformation.getToothNum());
                     inspectInfo.setDecayedToothNum(inspectInformation.getDecayedToothNum());
-                    inspectInfo.setOralIlls(DatumConverter.oralIllsListToString(inspectInformation.getOralIlls()));
+                    if (Objects.nonNull(inspectInformation.getOralIlls()))
+                        inspectInfo.setOralIlls(String.join(",", inspectInformation.getOralIlls()));
                     if (Objects.nonNull(inspectInformation.getSpirit()))
                         inspectInfo.setSpirit(String.join(",", inspectInformation.getSpirit()));
                     if (Objects.nonNull(inspectInformation.getOther()))

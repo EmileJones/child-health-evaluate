@@ -111,14 +111,6 @@ public class InspectInfo {
      */
     private InspectType inspectType;
     /**
-     * 是否远视储备不足（左）
-     */
-    private Boolean isHrdL;
-    /**
-     * 是否远视储备不足（右）
-     */
-    private Boolean isHrdR;
-    /**
      * 身高评估
      */
     private String ageHeight;
@@ -327,22 +319,6 @@ public class InspectInfo {
         this.inspectType = inspectType;
     }
 
-    public Boolean isHrdL() {
-        return isHrdL;
-    }
-
-    public void setHrdL(Boolean hrdL) {
-        isHrdL = hrdL;
-    }
-
-    public Boolean isHrdR() {
-        return isHrdR;
-    }
-
-    public void setHrdR(Boolean hrdR) {
-        isHrdR = hrdR;
-    }
-
     public String getAgeHeight() {
         return ageHeight;
     }
@@ -407,14 +383,6 @@ public class InspectInfo {
         this.userId = userId;
     }
 
-    public Boolean getHrdL() {
-        return isHrdL;
-    }
-
-    public Boolean getHrdR() {
-        return isHrdR;
-    }
-
     @Override
     public String toString() {
         return "InspectInfo{" +
@@ -443,8 +411,6 @@ public class InspectInfo {
                 ", other='" + other + '\'' +
                 ", inspectTime=" + inspectTime +
                 ", inspectType=" + inspectType +
-                ", isHrdL=" + isHrdL +
-                ", isHrdR=" + isHrdR +
                 ", ageHeight='" + ageHeight + '\'' +
                 ", ageWeight='" + ageWeight + '\'' +
                 ", heightWeight='" + heightWeight + '\'' +

@@ -1,11 +1,9 @@
 package personal.sun.project.hospital.entity;
 
 import personal.sun.project.hospital.enumeration.InspectType;
-import personal.sun.project.hosptial.utils.IdentityUtil;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * @author sunhongfei

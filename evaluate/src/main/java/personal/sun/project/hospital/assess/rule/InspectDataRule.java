@@ -5,7 +5,7 @@ import personal.sun.project.hospital.assess.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
-import personal.sun.project.hosptial.utils.NumberUtil;
+import personal.sun.utils.NumberUtil;
 
 import java.util.ArrayList;
 import java.util.List;

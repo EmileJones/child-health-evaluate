@@ -68,6 +68,8 @@ public class ChildrenMysqlService implements IChildrenDBService {
         Map<Long, List<InspectInfo>> inspectInfoMap = inspectInfoMapper.selectInspectInfoByYear(year, userId)
                 .stream()
                 .collect(Collectors.groupingBy(InspectInfo::getChildId, Collectors.toList()));
+        if (inspectInfoMap.isEmpty())
+            return new ArrayList<>();
         List<ChildInfo> childInfos = childInfoMapper.selectByChildIds(inspectInfoMap.keySet().stream().toList());
         return childInfos.stream()
                 .map(childInfo -> EntityUtils.assembleChildInfoAndInspectInfoToChildInformation(childInfo, inspectInfoMap.get(childInfo.getId())))
@@ -161,11 +163,19 @@ public class ChildrenMysqlService implements IChildrenDBService {
                     .toList();
             Map<Pair<String, Date>, InspectInfo> existedData = inspectInfoMapper.selectByChildIdentityAndInspectTime(conditions)
                     .stream()
+                    .peek(datum -> {
+                        if (datum.getId() == null)
+                            System.out.println(datum);
+                    })
                     .collect(Collectors.toMap(
                                     info -> Pair.create(info.getChildIdentity(), info.getInspectTime())
                                     , info -> info
                             )
                     );
+            existedData.forEach((key, value) -> {
+                if (value.getId() == null)
+                    System.out.println(value);
+            });
             List<InspectInfo> dataThatNotInDB = inspectInfoList.stream()
                     .filter(info -> !existedData.containsKey(Pair.create(info.getChildIdentity(), info.getInspectTime())))
                     .toList();
@@ -173,7 +183,10 @@ public class ChildrenMysqlService implements IChildrenDBService {
                 inspectInfoMapper.insert(dataThatNotInDB);
             inspectInfoList.stream()
                     .filter(info -> existedData.containsKey(Pair.create(info.getChildIdentity(), info.getInspectTime())))
-                    .map(datum -> EntityUtils.extractNotExistedInspectInfoAttributeInDB(existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime())), datum))
+                    .map(datum -> {
+                        InspectInfo oldDatum = existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime()));
+                        return EntityUtils.extractNotExistedInspectInfoAttributeInDB(oldDatum, datum);
+                    })
                     .filter(datum -> !EntityUtils.isEmptyExceptId(datum))
                     .forEach(inspectInfoMapper::update);
         }

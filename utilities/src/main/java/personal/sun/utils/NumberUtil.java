@@ -1,4 +1,4 @@
-package personal.sun.project.hosptial.utils;
+package personal.sun.utils;
 
 public class NumberUtil {
     public static boolean isNumber(String str) {

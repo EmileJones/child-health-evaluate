@@ -14,6 +14,9 @@ dependencies {
         implementation("org.apache.commons:commons-text:1.10.0")
     }
 
+    // test
+    testImplementation("org.springframework.boot:spring-boot-starter-test:2.7.18")
+
     // jwt
     implementation("com.auth0:java-jwt:4.2.1")
 

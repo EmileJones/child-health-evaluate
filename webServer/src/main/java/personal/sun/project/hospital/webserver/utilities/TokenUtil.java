@@ -4,7 +4,7 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import personal.sun.project.hospital.entity.User;
-import personal.sun.project.hosptial.utils.JsonUtil;
+import personal.sun.utils.JsonUtil;
 
 import java.util.Date;
 
