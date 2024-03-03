@@ -8,8 +8,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import personal.sun.project.hospital.service.IStatisticsService;
 import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
+import personal.sun.utils.DateUtil;
 
 import java.io.InputStream;
+import java.util.Date;
 
 @RestController
 public class StatisticsController {
@@ -18,9 +20,9 @@ public class StatisticsController {
     private IStatisticsService statisticsService;
 
     @GetMapping("/patients")
-    public ResponseEntity<InputStreamResource> login() {
+    public ResponseEntity<InputStreamResource> getPatients() {
         Long userId = AuthenticateUtil.getUserId();
-        InputStream patientBill = statisticsService.getPatientBill(userId);
+        InputStream patientBill = statisticsService.getPatientBill(DateUtil.getYear(new Date()) - 1, userId);
 
         return ResponseEntity.ok()
                 .header("Content-Disposition", "attachment;filename=result.xlsx")

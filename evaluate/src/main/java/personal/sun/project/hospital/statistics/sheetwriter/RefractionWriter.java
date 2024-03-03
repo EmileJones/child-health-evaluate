@@ -9,9 +9,9 @@ import personal.sun.project.hospital.entity.AssessResult;
 import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
 import personal.sun.project.hospital.statistics.SheetWriter;
-import personal.sun.project.hospital.utils.DatumConverter;
-import personal.sun.project.hosptial.utils.DateUtil;
-import personal.sun.project.hosptial.utils.ExcelUtil;
+import personal.sun.project.hospital.utils.HosipitalUtil;
+import personal.sun.utils.DateUtil;
+import personal.sun.utils.ExcelUtil;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -44,7 +44,7 @@ public class RefractionWriter implements SheetWriter {
         Sheet originSheet = getTemplate();
         ExcelUtil.copySheet(originSheet, targetSheet, targetWorkbook);
         writeTitle(targetSheet, DateUtil.getYear(data.get(0).getInspectInfos().get(0).getInspectTime()), data.get(0).getInspectInfos().get(0).getSchoolName());
-        for (int i = 0, j = 0; i < data.size(); i += 2, j++) {
+        for (int i = 0, j = 0; j < data.size(); i += 2, j++) {
             Row upRow = targetSheet.createRow(i + 3);
             Row downRow = targetSheet.createRow(i + 4);
             writeDatumInRow(upRow, downRow, data.get(j), targetSheet);
@@ -57,12 +57,12 @@ public class RefractionWriter implements SheetWriter {
 
     private void writeDatumInRow(Row upRow, Row downRow, ChildInformation childInformation, Sheet sheet) {
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 0, 0));
-        upRow.createCell(0).setCellValue(DateUtil.format(childInformation.getInspectInfos().get(0).getInspectTime()));
+        upRow.createCell(0).setCellValue(DateUtil.formatDate(childInformation.getInspectInfos().get(0).getInspectTime()));
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 1, 1));
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 2, 2));
-        upRow.createCell(2).setCellValue(DatumConverter.ageToString(childInformation.getInspectInfos().get(0).getAgeMonth()));
+        upRow.createCell(2).setCellValue(HosipitalUtil.ageToString(childInformation.getInspectInfos().get(0).getAgeMonth()));
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 3, 3));
         upRow.createCell(3).setCellValue(childInformation.getInspectInfos().get(0).getClassName());
@@ -71,7 +71,7 @@ public class RefractionWriter implements SheetWriter {
         upRow.createCell(4).setCellValue(childInformation.getName());
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 5, 5));
-        upRow.createCell(5).setCellValue(childInformation.getGender());
+        upRow.createCell(5).setCellValue(childInformation.getGender() + "");
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 6, 6));
         upRow.createCell(6).setCellValue(childInformation.getNationality());
@@ -131,7 +131,7 @@ public class RefractionWriter implements SheetWriter {
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 20, 20));
         if (Objects.nonNull(assessResult.getRefraction()))
-            upRow.createCell(20).setCellValue(String.join(", ", assessResult.getEyesight()));
+            upRow.createCell(20).setCellValue(String.join(", ", assessResult.getRefraction()));
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 21, 21));
         if (Objects.nonNull(inspectInformation.getOther()))

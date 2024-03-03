@@ -5,7 +5,7 @@ import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import personal.sun.project.hospital.assess.standarddata.IStandardFileReader;
-import personal.sun.project.hospital.utils.DatumConverter;
+import personal.sun.project.hospital.utils.HosipitalUtil;
 
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -31,7 +31,7 @@ public class BMIAgeGreaterThanAssessStandardFileReader implements IStandardFileR
                     Float.parseFloat(row.getCell(5).getStringCellValue()),
                     Float.parseFloat(row.getCell(6).getStringCellValue()),
                     Float.parseFloat(row.getCell(7).getStringCellValue()));
-            heightHashMap.put(DatumConverter.stringToAgeFemaleBMI(row.getCell(0).getStringCellValue()), sdFloats);
+            heightHashMap.put(HosipitalUtil.stringToAgeFemaleBMI(row.getCell(0).getStringCellValue()), sdFloats);
             mutableList = new LinkedList<>(sdFloats);
             mutableList.clear();
             if (i <= 17) {
@@ -42,7 +42,7 @@ public class BMIAgeGreaterThanAssessStandardFileReader implements IStandardFileR
                         Float.parseFloat(row.getCell(14).getStringCellValue()),
                         Float.parseFloat(row.getCell(15).getStringCellValue()),
                         Float.parseFloat(row.getCell(16).getStringCellValue()));
-                heightHashMap.put(DatumConverter.stringToAgeFemaleBMI(row.getCell(9).getStringCellValue()), sdFloats);
+                heightHashMap.put(HosipitalUtil.stringToAgeFemaleBMI(row.getCell(9).getStringCellValue()), sdFloats);
             }
         }
         return heightHashMap;

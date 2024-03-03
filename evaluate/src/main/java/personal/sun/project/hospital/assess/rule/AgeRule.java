@@ -10,8 +10,8 @@ import personal.sun.project.hospital.assess.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
-import personal.sun.project.hosptial.utils.ExcelUtil;
-import personal.sun.project.hosptial.utils.IdentityUtil;
+import personal.sun.utils.ExcelUtil;
+import personal.sun.utils.IdentityUtil;
 
 import java.util.ArrayList;
 import java.util.Date;

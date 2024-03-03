@@ -15,5 +15,5 @@ public interface IAssessService {
      * @param childInfoList 儿童体检数据
      * @return
      */
-    List<ChildInformation> assessChildren(List<ChildInformation> childInfoList, InspectType type, Long userId);
+    List<ChildInformation> assessChildren(List<ChildInformation> childInfoList, Long userId);
 }

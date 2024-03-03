@@ -23,7 +23,7 @@ public class IAssessFileServiceTest {
     public void testInsert() throws IOException {
         InputStream testInputStream = IAssessFileServiceTest.class.getClassLoader().getResourceAsStream("testData.xlsx");
         try {
-            InputStream inputStream = assessFileService.assessFile(testInputStream, InspectType.IN_RANGE, 1L);
+            InputStream inputStream = assessFileService.assessFile(testInputStream, 1L);
             FileOutputStream fileOutputStream = new FileOutputStream("result.xlsx");
             inputStream.transferTo(fileOutputStream);
             fileOutputStream.close();

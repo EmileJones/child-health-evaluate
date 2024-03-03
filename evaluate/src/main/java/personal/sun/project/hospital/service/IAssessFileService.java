@@ -14,5 +14,5 @@ public interface IAssessFileService {
      * @param excelInputStream 体检登记表
      * @return
      */
-    InputStream assessFile(InputStream excelInputStream, InspectType type, Long userId);
+    InputStream assessFile(InputStream excelInputStream, Long userId);
 }

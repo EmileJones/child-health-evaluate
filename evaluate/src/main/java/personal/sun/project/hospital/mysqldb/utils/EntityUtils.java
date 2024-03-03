@@ -6,7 +6,7 @@ import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
 import personal.sun.project.hospital.mysqldb.entity.ChildInfo;
 import personal.sun.project.hospital.mysqldb.entity.InspectInfo;
-import personal.sun.project.hospital.utils.DatumConverter;
+import personal.sun.project.hospital.utils.HosipitalUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -148,7 +148,8 @@ public class EntityUtils {
                     inspectInformation.setNakedEyeVisionR(inspectInfo.getNakedEyeVisionR());
                     inspectInformation.setToothNum(inspectInfo.getToothNum());
                     inspectInformation.setDecayedToothNum(inspectInfo.getDecayedToothNum());
-                    inspectInformation.setOralIlls(DatumConverter.stringToIllsList(inspectInfo.getOralIlls()));
+                    if (Objects.nonNull(inspectInfo.getOralIlls()))
+                        inspectInformation.setOralIlls(Arrays.stream(inspectInfo.getOralIlls().split(",")).toList());
                     if (Objects.nonNull(inspectInfo.getSpirit()))
                         inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).toList());
                     if (Objects.nonNull(inspectInfo.getOther()))
@@ -263,7 +264,8 @@ public class EntityUtils {
                     inspectInfo.setNakedEyeVisionR(inspectInformation.getNakedEyeVisionR());
                     inspectInfo.setToothNum(inspectInformation.getToothNum());
                     inspectInfo.setDecayedToothNum(inspectInformation.getDecayedToothNum());
-                    inspectInfo.setOralIlls(DatumConverter.oralIllsListToString(inspectInformation.getOralIlls()));
+                    if (Objects.nonNull(inspectInformation.getOralIlls()))
+                        inspectInfo.setOralIlls(String.join(",", inspectInformation.getOralIlls()));
                     if (Objects.nonNull(inspectInformation.getSpirit()))
                         inspectInfo.setSpirit(String.join(",", inspectInformation.getSpirit()));
                     if (Objects.nonNull(inspectInformation.getOther()))

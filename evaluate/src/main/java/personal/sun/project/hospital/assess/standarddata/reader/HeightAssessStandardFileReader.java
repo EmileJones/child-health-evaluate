@@ -5,7 +5,7 @@ import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import personal.sun.project.hospital.assess.standarddata.IStandardFileReader;
-import personal.sun.project.hospital.utils.DatumConverter;
+import personal.sun.project.hospital.utils.HosipitalUtil;
 
 import java.util.*;
 
@@ -35,7 +35,7 @@ public class HeightAssessStandardFileReader implements IStandardFileReader {
                     Float.parseFloat(row.getCell(6).getStringCellValue()),
                     Float.parseFloat(row.getCell(7).getStringCellValue()),
                     Float.parseFloat(row.getCell(8).getStringCellValue()));
-            heightHashMap.put(DatumConverter.getMouth(year, mouth), heightFloats);
+            heightHashMap.put(HosipitalUtil.getMouth(year, mouth), heightFloats);
         }
         return heightHashMap;
     }

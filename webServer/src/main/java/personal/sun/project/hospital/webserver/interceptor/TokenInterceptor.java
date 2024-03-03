@@ -7,7 +7,7 @@ import personal.sun.project.hospital.entity.User;
 import personal.sun.project.hospital.webserver.authenticate.context.AuthenticateContextHolder;
 import personal.sun.project.hospital.webserver.entity.vo.R;
 import personal.sun.project.hospital.webserver.utilities.TokenUtil;
-import personal.sun.project.hosptial.utils.JsonUtil;
+import personal.sun.utils.JsonUtil;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;

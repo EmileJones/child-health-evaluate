@@ -11,12 +11,12 @@ public interface IStatisticsService {
      *
      * @return 统计表文件流
      */
-    InputStream getStatisticsFile(Long userId);
+    InputStream getStatisticsFile(int year, Long userId);
 
     /**
      * 获取当年的患病登记表
      *
      * @return 患病登记表文件流
      */
-    InputStream getPatientBill(Long userId);
+    InputStream getPatientBill(int year, Long userId);
 }

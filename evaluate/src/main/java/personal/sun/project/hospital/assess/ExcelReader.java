@@ -7,8 +7,9 @@ import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.assess.util.StringExcelUtil;
 import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
-import personal.sun.project.hosptial.utils.ExcelUtil;
-import personal.sun.project.hosptial.utils.IdentityUtil;
+import personal.sun.project.hospital.enumeration.InspectType;
+import personal.sun.utils.ExcelUtil;
+import personal.sun.utils.IdentityUtil;
 
 import java.util.*;
 
@@ -45,7 +46,9 @@ public class ExcelReader implements InputExcelReader {
                 ChildInformation childInformation = new ChildInformation();
                 ArrayList<InspectInformation> inspectInformationList = new ArrayList<>();
                 InspectInformation inspectInformation = new InspectInformation();
-                childInformation.setIdentity(ExcelUtil.getString(upRow.getCell(6)));
+                childInformation.setInspectInfos(inspectInformationList);
+
+                childInformation.setIdentity(IdentityUtil.regulate(ExcelUtil.getString(upRow.getCell(6))));
                 childInformation.setName(ExcelUtil.getString(upRow.getCell(3)));
                 String gender = ExcelUtil.getString(upRow.getCell(4));
                 if (Objects.nonNull(gender))
@@ -59,11 +62,26 @@ public class ExcelReader implements InputExcelReader {
                 childInformation.setMotherName(ExcelUtil.getString(upRow.getCell(10)));
                 childInformation.setHomeAddress(ExcelUtil.getString(upRow.getCell(8)));
                 childInformation.setPhone(ExcelUtil.getIntegerString(upRow.getCell(11)));
-                if (ExcelUtil.nonEmptyCell(sheet.getRow(0).getCell(3))) {
-                    inspectInformation.setSchoolName(StringExcelUtil.
-                            getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
-                    inspectInformation.setClassName(StringExcelUtil.
-                            getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
+                switch (InspectExcelUtil.getInspectType(ExcelUtil.getString(sheet.getRow(0).getCell(3))).orElseThrow()) {
+                    case IN_RANGE -> {
+                        inspectInformation.setSchoolName(StringExcelUtil.
+                                getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
+                        inspectInformation.setClassName(StringExcelUtil.
+                                getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
+                        inspectInformation.setInspectType(InspectType.IN_RANGE);
+                    }
+                    case NOT_IN_RANGE -> {
+                        inspectInformation.setSchoolName(StringExcelUtil.
+                                getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
+                        inspectInformation.setClassName(StringExcelUtil.
+                                getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
+                        inspectInformation.setInspectType(InspectType.NOT_IN_RANGE);
+                    }
+                    case PREVIEW_INSPECT -> {
+                        inspectInformation.setSchoolName("入托");
+                        inspectInformation.setClassName("入托");
+                        inspectInformation.setInspectType(InspectType.PREVIEW_INSPECT);
+                    }
                 }
                 inspectInformation.setHeight(ExcelUtil.getFloat(upRow.getCell(13)));
                 inspectInformation.setWeight(ExcelUtil.getFloat(upRow.getCell(14)));
@@ -83,8 +101,7 @@ public class ExcelReader implements InputExcelReader {
                 inspectInformation.setInspectTime(ExcelUtil.getDate(upRow.getCell(0)));
                 inspectInformation.setOther(readStringList(upRow.getCell(31)));
                 inspectInformationList.add(inspectInformation);
-                childInformation.setInspectInfos(inspectInformationList);
-                calculateAndSetAge(childInformation);
+                inspectInformation.setAgeMonth(getAge(childInformation));
                 childInformationList.add(childInformation);
             }
         }
@@ -92,30 +109,18 @@ public class ExcelReader implements InputExcelReader {
         return childInformationList;
     }
 
-    private void calculateAndSetAge(ChildInformation childInformation) {
+    private int getAge(ChildInformation childInformation) {
         DateTime birthday = new DateTime(IdentityUtil.getBirthday(childInformation.getIdentity()));
-        childInformation.getInspectInfos()
-                .stream()
-                .forEach(inspectInformation -> {
-                    DateTime inspectTime = new DateTime(inspectInformation.getInspectTime());
-                    int months = Months.monthsBetween(birthday, inspectTime).getMonths();
-                    inspectInformation.setAgeMonth(months);
-                });
+        InspectInformation inspectInformation = childInformation.getInspectInfos().get(0);
+        DateTime inspectTime = new DateTime(inspectInformation.getInspectTime());
+        return Months.monthsBetween(birthday, inspectTime).getMonths();
     }
 
     private List<String> readStringList(Cell cell) {
-        if (Objects.isNull(cell))
+        String s = ExcelUtil.getString(cell);
+        if (Objects.isNull(s))
             return null;
-        String s = cell.getStringCellValue();
-        s = s.strip();
-        if (s.contains("、"))
-            return Arrays.stream(s.split("、")).toList();
-        if (s.contains(","))
-            return Arrays.stream(s.split(",")).toList();
-        if (s.contains("，"))
-            return Arrays.stream(s.split("，")).toList();
-        if (s.contains(" "))
-            return Arrays.stream(s.split(" ")).toList();
-        return null;
+        return StringExcelUtil.spiltString(s);
     }
+
 }
