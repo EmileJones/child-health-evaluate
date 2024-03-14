@@ -11,6 +11,6 @@ plugins {
 }
 
 rootProject.name = "child-health-evaluate"
-include("app", "webServer", "utilities", "evaluate")
+include("webServer", "utilities", "evaluate")
 
 
