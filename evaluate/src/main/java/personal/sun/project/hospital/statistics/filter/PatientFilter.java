@@ -3,6 +3,7 @@ package personal.sun.project.hospital.statistics.filter;
 import personal.sun.project.hospital.entity.AssessResult;
 import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.statistics.ClassificationRule;
 
 import java.util.Objects;
@@ -11,6 +12,9 @@ public class PatientFilter implements ClassificationRule {
     @Override
     public boolean judge(ChildInformation datum) {
         InspectInformation inspectInfo = datum.getInspectInfos().get(0);
+
+        if (!InspectType.IN_RANGE.equals(inspectInfo.getInspectType()))
+            return false;
 
         if (Objects.nonNull(inspectInfo.getSpirit()) && !inspectInfo.getSpirit().isEmpty())
             return true;
