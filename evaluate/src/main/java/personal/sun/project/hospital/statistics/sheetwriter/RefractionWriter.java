@@ -71,7 +71,7 @@ public class RefractionWriter implements SheetWriter {
         upRow.createCell(4).setCellValue(childInformation.getName());
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 5, 5));
-        upRow.createCell(5).setCellValue(childInformation.getGender() + "");
+        upRow.createCell(5).setCellValue(childInformation.getGender().toString());
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 6, 6));
         upRow.createCell(6).setCellValue(childInformation.getNationality());
@@ -96,7 +96,7 @@ public class RefractionWriter implements SheetWriter {
 
         sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 13, 13));
         if (Objects.nonNull(childInformation.getRegistration()))
-            upRow.createCell(13).setCellValue(childInformation.getRegistration() + "");
+            upRow.createCell(13).setCellValue(childInformation.getRegistration().toString());
 
 
         upRow.createCell(14).setCellValue("L");
