@@ -60,7 +60,7 @@ public class PatientWriter implements SheetWriter {
         row.createCell(2).setCellValue(HosipitalUtil.ageToString(inspectInformation.getAgeMonth()));
         row.createCell(3).setCellValue(inspectInformation.getClassName());
         row.createCell(4).setCellValue(childInformation.getName());
-        row.createCell(5).setCellValue(childInformation.getGender() + "");
+        row.createCell(5).setCellValue(childInformation.getGender().toString());
         row.createCell(6).setCellValue(childInformation.getNationality());
         row.createCell(7).setCellValue(childInformation.getIdentity());
         row.createCell(8).setCellValue(childInformation.getDomicile());
@@ -69,7 +69,7 @@ public class PatientWriter implements SheetWriter {
         row.createCell(11).setCellValue(childInformation.getMotherName());
         row.createCell(12).setCellValue(childInformation.getPhone());
         if (Objects.nonNull(childInformation.getRegistration()))
-            row.createCell(13).setCellValue(childInformation.getRegistration() + "");
+            row.createCell(13).setCellValue(childInformation.getRegistration().toString());
         if (Objects.nonNull(inspectInformation.getHeight()))
             row.createCell(14).setCellValue(inspectInformation.getHeight());
         if (Objects.nonNull(inspectInformation.getWeight()))

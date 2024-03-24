@@ -54,20 +54,22 @@ public class DateRule implements ValidRule {
             return false;
         }
 
-        if (!CellType.NUMERIC.equals(cell.getCellType()) && !CellType.STRING.equals(cell.getCellType()))
+        if (!CellType.NUMERIC.equals(cell.getCellType()) && !CellType.STRING.equals(cell.getCellType())) {
             invalidCells.add(new InvalidCoordinate(cell, "非法的日期格式"));
-
-        if (CellType.STRING.equals(cell.getCellType())) {
-            String stringCellValue = cell.getStringCellValue();
-            if (!DateUtil.isDateStr(stringCellValue)) {
-                invalidCells.add(new InvalidCoordinate(cell, "非法的日期格式（ [2023/09/03] 为正确的日期格式 ）"));
-                return false;
-            }
-            cell.setCellValue(DateUtil.parse(stringCellValue));
-            cell.getCellStyle().setDataFormat((short) 0);
+            return false;
         }
 
-        Date inspectDate = cell.getDateCellValue();
+        if (CellType.NUMERIC.equals(cell.getCellType())) {
+            Date inspectTime = cell.getDateCellValue();
+            cell.setCellValue(DateUtil.formatDate(inspectTime));
+        }
+
+        if (!DateUtil.isDateStr(cell.getStringCellValue())) {
+            invalidCells.add(new InvalidCoordinate(cell, "非法的日期格式（ [2023/09/03] 为正确的日期格式 ）"));
+            return false;
+        }
+
+        Date inspectDate = DateUtil.parse(cell.getStringCellValue());
 
         if (DateUtil.getYear(inspectDate) != nowYear) {
             invalidCells.add(new InvalidCoordinate(cell, "只能传入" + nowYear + "年的数据"));
