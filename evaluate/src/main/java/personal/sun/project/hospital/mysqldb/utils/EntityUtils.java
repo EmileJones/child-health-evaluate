@@ -8,10 +8,8 @@ import personal.sun.project.hospital.mysqldb.entity.ChildInfo;
 import personal.sun.project.hospital.mysqldb.entity.InspectInfo;
 import personal.sun.project.hospital.utils.HosipitalUtil;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class EntityUtils {
 
@@ -149,11 +147,11 @@ public class EntityUtils {
                     inspectInformation.setToothNum(inspectInfo.getToothNum());
                     inspectInformation.setDecayedToothNum(inspectInfo.getDecayedToothNum());
                     if (Objects.nonNull(inspectInfo.getOralIlls()))
-                        inspectInformation.setOralIlls(Arrays.stream(inspectInfo.getOralIlls().split(",")).toList());
+                        inspectInformation.setOralIlls(Arrays.stream(inspectInfo.getOralIlls().split(",")).collect(Collectors.toSet()));
                     if (Objects.nonNull(inspectInfo.getSpirit()))
-                        inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).toList());
+                        inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).collect(Collectors.toSet()));
                     if (Objects.nonNull(inspectInfo.getOther()))
-                        inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).toList());
+                        inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).collect(Collectors.toSet()));
                     inspectInformation.setInspectType(inspectInfo.getInspectType());
                     AssessResult assessResult = new AssessResult();
                     assessResult.setAgeHeight(inspectInfo.getAgeHeight());
@@ -161,9 +159,9 @@ public class EntityUtils {
                     assessResult.setHeightWeight(inspectInfo.getHeightWeight());
                     assessResult.setHb(inspectInfo.getHbEvaluate());
                     if (Objects.nonNull(inspectInfo.getEyesight()))
-                        assessResult.setEyesight(Arrays.stream(inspectInfo.getEyesight().split(",")).toList());
+                        assessResult.setEyesight(Arrays.stream(inspectInfo.getEyesight().split(",")).collect(Collectors.toSet()));
                     if (Objects.nonNull(inspectInfo.getRefraction()))
-                        assessResult.setRefraction(Arrays.stream(inspectInfo.getRefraction().split(",")).toList());
+                        assessResult.setRefraction(Arrays.stream(inspectInfo.getRefraction().split(",")).collect(Collectors.toSet()));
                     inspectInformation.setAssessResult(assessResult);
                     return inspectInformation;
                 }).toList();

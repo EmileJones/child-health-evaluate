@@ -3,7 +3,7 @@ package personal.sun.project.hospital.entity;
 import personal.sun.project.hospital.enumeration.InspectType;
 
 import java.util.Date;
-import java.util.List;
+import java.util.Collection;
 
 /**
  * @author sunhongfei
@@ -41,7 +41,7 @@ public class InspectInformation {
     /**
      * 心理
      */
-    private List<String> spirit;
+    private Collection<String> spirit;
     /**
      * 牙齿数量
      */
@@ -53,7 +53,7 @@ public class InspectInformation {
     /**
      * 口腔病
      */
-    private List<String> oralIlls;
+    private Collection<String> oralIlls;
     /**
      * 裸眼视力（左）
      */
@@ -97,7 +97,7 @@ public class InspectInformation {
     /**
      * 备注
      */
-    private List<String> other;
+    private Collection<String> other;
     /**
      * 体检结果
      */
@@ -159,11 +159,11 @@ public class InspectInformation {
         this.hb = hb;
     }
 
-    public List<String> getSpirit() {
+    public Collection<String> getSpirit() {
         return spirit;
     }
 
-    public void setSpirit(List<String> spirit) {
+    public void setSpirit(Collection<String> spirit) {
         this.spirit = spirit;
     }
 
@@ -183,11 +183,11 @@ public class InspectInformation {
         this.decayedToothNum = decayedToothNum;
     }
 
-    public List<String> getOralIlls() {
+    public Collection<String> getOralIlls() {
         return oralIlls;
     }
 
-    public void setOralIlls(List<String> oralIlls) {
+    public void setOralIlls(Collection<String> oralIlls) {
         this.oralIlls = oralIlls;
     }
 
@@ -271,11 +271,11 @@ public class InspectInformation {
         this.inspectType = inspectType;
     }
 
-    public List<String> getOther() {
+    public Collection<String> getOther() {
         return other;
     }
 
-    public void setOther(List<String> other) {
+    public void setOther(Collection<String> other) {
         this.other = other;
     }
 

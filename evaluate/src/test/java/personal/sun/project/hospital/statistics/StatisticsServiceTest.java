@@ -3,7 +3,7 @@ package personal.sun.project.hospital.statistics;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import personal.sun.project.hospital.service.IStatisticsService;
+import personal.sun.project.hospital.service.IStatisticsFileService;
 
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
@@ -13,7 +13,7 @@ import java.io.InputStream;
 @SpringBootTest
 public class StatisticsServiceTest {
     @Autowired
-    private IStatisticsService service;
+    private IStatisticsFileService service;
 
     @Test
     public void shouldPatientsBill() {

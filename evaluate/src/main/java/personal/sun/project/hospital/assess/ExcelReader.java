@@ -86,10 +86,10 @@ public class ExcelReader implements InputExcelReader {
                 inspectInformation.setHeight(ExcelUtil.getFloat(upRow.getCell(13)));
                 inspectInformation.setWeight(ExcelUtil.getFloat(upRow.getCell(14)));
                 inspectInformation.setHb(ExcelUtil.getFloat(upRow.getCell(19)));
-                inspectInformation.setSpirit(readStringList(upRow.getCell(18)));
+                inspectInformation.setSpirit(readStringToSet(upRow.getCell(18)));
                 inspectInformation.setToothNum(ExcelUtil.getInteger(upRow.getCell(15)));
                 inspectInformation.setDecayedToothNum(ExcelUtil.getInteger(upRow.getCell(16)));
-                inspectInformation.setOralIlls(readStringList(upRow.getCell(17)));
+                inspectInformation.setOralIlls(readStringToSet(upRow.getCell(17)));
                 inspectInformation.setNakedEyeVisionL(ExcelUtil.getFloat(downRow.getCell(25)));
                 inspectInformation.setNakedEyeVisionR(ExcelUtil.getFloat(upRow.getCell(25)));
                 inspectInformation.setSphL(ExcelUtil.getFloat(downRow.getCell(26)));
@@ -99,7 +99,7 @@ public class ExcelReader implements InputExcelReader {
                 inspectInformation.setAxisL(ExcelUtil.getInteger(downRow.getCell(28)));
                 inspectInformation.setAxisR(ExcelUtil.getInteger(upRow.getCell(28)));
                 inspectInformation.setInspectTime(ExcelUtil.getDate(upRow.getCell(0)));
-                inspectInformation.setOther(readStringList(upRow.getCell(31)));
+                inspectInformation.setOther(readStringToSet(upRow.getCell(31)));
                 inspectInformationList.add(inspectInformation);
                 inspectInformation.setAgeMonth(getAge(childInformation));
                 childInformationList.add(childInformation);
@@ -116,12 +116,11 @@ public class ExcelReader implements InputExcelReader {
         return Months.monthsBetween(birthday, inspectTime).getMonths();
     }
 
-    private List<String> readStringList(Cell cell) {
+    private Set<String> readStringToSet(Cell cell) {
         String s = ExcelUtil.getString(cell);
         if (Objects.isNull(s))
             return null;
-        List<String> strings = StringExcelUtil.spiltString(s);
-        return new ArrayList<>(strings);
+        return new HashSet<>(StringExcelUtil.spiltString(s));
     }
 
 }

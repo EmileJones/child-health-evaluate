@@ -1,56 +1,86 @@
 package personal.sun.project.hospital.statistics;
 
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.Patient;
+import personal.sun.project.hospital.entity.RefractionPatient;
+import personal.sun.project.hospital.entity.BodyStatusStatistics;
 import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.project.hospital.service.IStatisticsService;
+import personal.sun.project.hospital.statistics.count.*;
 import personal.sun.project.hospital.statistics.filter.PatientFilter;
 import personal.sun.project.hospital.statistics.filter.RefractionFilter;
-import personal.sun.project.hospital.statistics.sheetwriter.PatientWriter;
-import personal.sun.project.hospital.statistics.sheetwriter.RefractionWriter;
-import personal.sun.utils.DateUtil;
 
-import java.io.InputStream;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
-/**
- * @author sunhongfei
- */
 @Service
 public class StatisticsService implements IStatisticsService {
     @Autowired
     private IChildrenDBService db;
-
-    private PatientFilter patientFilter = new PatientFilter();
-
-    private RefractionFilter refractionFilter = new RefractionFilter();
+    @Autowired
+    private PatientsMath patientsMath;
 
     @Override
-    public InputStream getStatisticsFile(int year, Long userId) {
-        return null;
+    public Map<String, Map<String, BodyStatusStatistics>> getStatisticsGroupByClass(int year, Long userId) {
+        return db.getAllDataOfChildrenByYear(year, userId).stream()
+                .collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getSchoolName()))
+                .entrySet().stream()
+                .map(schoolEntry -> Map.entry(
+                        schoolEntry.getKey(),
+                        schoolEntry.getValue().stream().
+                                collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getClassName())))
+                )
+                .map(schoolEntry ->
+                        Map.entry(
+                                schoolEntry.getKey(),
+                                schoolEntry.getValue().entrySet().stream().map(classEntry -> Map.entry(
+                                                classEntry.getKey(),
+                                                Objects.requireNonNull(statistic(classEntry.getValue()))
+                                        )
+                                ).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))
+                        )
+                )
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
     }
 
     @Override
-    public InputStream getPatientBill(int year, Long userId) {
-        ExcelWriter excelWriter = new ExcelWriter(new XSSFWorkbook());
-        List<ChildInformation> allDataOfChildrenByYear = db.getAllDataOfChildrenByYear(year, userId);
-        allDataOfChildrenByYear.stream()
-                .filter(patientFilter::judge)
+    public Map<String, BodyStatusStatistics> getStatisticsGroupBySchool(int year, Long userId) {
+        return db.getAllDataOfChildrenByYear(year, userId).stream()
                 .collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getSchoolName()))
-                .forEach((key, value) -> {
-                    int y = DateUtil.getYear(value.get(0).getInspectInfos().get(0).getInspectTime());
-                    excelWriter.register(key + "患病花名" + y, new PatientWriter(), value);
-                });
-        allDataOfChildrenByYear.stream()
-                .filter(refractionFilter::judge)
-                .collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getSchoolName()))
-                .forEach((key, value) -> {
-                    int y = DateUtil.getYear(value.get(0).getInspectInfos().get(0).getInspectTime());
-                    excelWriter.register(key + "屈光不正花名" + y, new RefractionWriter(), value);
-                });
-        return excelWriter.convertToExcel();
+                .entrySet().stream()
+                .map(entry -> Map.entry(entry.getKey(), Objects.requireNonNull(statistic(entry.getValue()))))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
+
+    @Override
+    public Map<String, Collection<Patient>> getPatients(int year, Long userId) {
+        return db.getAllDataOfChildrenByYear(year, userId)
+                .stream()
+                .collect(Collectors.groupingBy(child -> Objects.requireNonNull(child.getInspectInfos().get(0).getSchoolName())))
+                .values()
+                .stream()
+                .map(patientsMath::getPatients)
+                .collect(Collectors.toMap(patients -> patients.iterator().next().getSchoolName(), patients -> patients));
+    }
+
+    @Override
+    public Map<String, Collection<RefractionPatient>> getRefractionPatients(int year, Long userId) {
+        return db.getAllDataOfChildrenByYear(year, userId)
+                .stream()
+                .collect(Collectors.groupingBy(child -> Objects.requireNonNull(child.getInspectInfos().get(0).getSchoolName())))
+                .values()
+                .stream()
+                .map(patientsMath::getRefractionPatients)
+                .collect(Collectors.toMap(refractionPatients -> refractionPatients.iterator().next().getSchoolName(), refractionPatients -> refractionPatients));
+    }
+
+
+    private BodyStatusStatistics statistic(Collection<ChildInformation> data) {
+        return null;
     }
 }

@@ -4,7 +4,6 @@ import personal.sun.project.hospital.entity.AssessResult;
 import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
 import personal.sun.project.hospital.enumeration.InspectType;
-import personal.sun.project.hospital.statistics.ClassificationRule;
 
 import java.util.Objects;
 

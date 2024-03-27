@@ -6,19 +6,17 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import personal.sun.project.hospital.service.IStatisticsService;
+import personal.sun.project.hospital.service.IStatisticsFileService;
 import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
-import personal.sun.utils.DateUtil;
 
 import java.io.InputStream;
-import java.util.Date;
 import java.util.Objects;
 
 @RestController
 public class StatisticsController {
 
     @Autowired
-    private IStatisticsService statisticsService;
+    private IStatisticsFileService statisticsService;
 
     @GetMapping("/patients")
     public ResponseEntity<InputStreamResource> getPatients(Integer year) {
