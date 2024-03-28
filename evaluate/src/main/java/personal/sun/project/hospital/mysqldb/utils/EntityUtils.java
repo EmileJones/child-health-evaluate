@@ -103,6 +103,8 @@ public class EntityUtils {
             inspectInfo.setRefraction(newDatum.getRefraction());
         if (Objects.isNull(oldDatum.getOther()))
             inspectInfo.setOther(newDatum.getOther());
+        if (Objects.isNull(oldDatum.getEyeSightIlls()))
+            inspectInfo.setEyeSightIlls(oldDatum.getEyeSightIlls());
         return inspectInfo;
     }
 
@@ -154,6 +156,8 @@ public class EntityUtils {
                         inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).toList());
                     if (Objects.nonNull(inspectInfo.getOther()))
                         inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).toList());
+                    if (Objects.nonNull(inspectInfo.getEyeSightIlls()))
+                        inspectInformation.setEyeSightIlls(Arrays.stream(inspectInfo.getEyeSightIlls().split(",")).toList());
                     inspectInformation.setInspectType(inspectInfo.getInspectType());
                     AssessResult assessResult = new AssessResult();
                     assessResult.setAgeHeight(inspectInfo.getAgeHeight());
@@ -270,6 +274,8 @@ public class EntityUtils {
                         inspectInfo.setSpirit(String.join(",", inspectInformation.getSpirit()));
                     if (Objects.nonNull(inspectInformation.getOther()))
                         inspectInfo.setOther(String.join(",", inspectInformation.getOther()));
+                    if (Objects.nonNull(inspectInformation.getEyeSightIlls()))
+                        inspectInfo.setEyeSightIlls(String.join(",", inspectInformation.getEyeSightIlls()));
                     inspectInfo.setInspectType(inspectInformation.getInspectType());
                     AssessResult assessResult = inspectInformation.getAssessResult();
                     if (Objects.nonNull(assessResult)) {

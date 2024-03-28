@@ -99,6 +99,10 @@ public class InspectInfo {
      */
     private Integer axisR;
     /**
+     * 视力备注
+     */
+    private String eyeSightIlls;
+    /**
      * 其他
      */
     private String other;
@@ -383,6 +387,14 @@ public class InspectInfo {
         this.userId = userId;
     }
 
+    public String getEyeSightIlls() {
+        return eyeSightIlls;
+    }
+
+    public void setEyeSightIlls(String eyeSightIlls) {
+        this.eyeSightIlls = eyeSightIlls;
+    }
+
     @Override
     public String toString() {
         return "InspectInfo{" +
@@ -390,7 +402,7 @@ public class InspectInfo {
                 ", childId=" + childId +
                 ", childIdentity='" + childIdentity + '\'' +
                 ", userId=" + userId +
-                ", age='" + age + '\'' +
+                ", age=" + age +
                 ", schoolName='" + schoolName + '\'' +
                 ", className='" + className + '\'' +
                 ", height=" + height +
@@ -408,6 +420,7 @@ public class InspectInfo {
                 ", cylR=" + cylR +
                 ", axisL=" + axisL +
                 ", axisR=" + axisR +
+                ", eyeSightIlls='" + eyeSightIlls + '\'' +
                 ", other='" + other + '\'' +
                 ", inspectTime=" + inspectTime +
                 ", inspectType=" + inspectType +

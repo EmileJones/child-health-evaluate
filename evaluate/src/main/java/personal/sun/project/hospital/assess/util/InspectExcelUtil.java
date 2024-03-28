@@ -23,6 +23,16 @@ public class InspectExcelUtil {
         return false;
     }
 
+    public static boolean haveChildInformation(Row upRow) {
+        if (Objects.isNull(upRow))
+            return false;
+
+        if (!ExcelUtil.isEmptyCell(upRow.getCell(6)))
+            return true;
+
+        return false;
+    }
+
     public static boolean haveInsightData(Row upRow, Row downRow) {
         if (Objects.isNull(upRow) || Objects.isNull(downRow))
             return false;

@@ -114,11 +114,7 @@ public class AssessMath {
         return evaluation;
     }
 
-    public List<String> eyeSightAssess(Integer age, Float rightEyeSight, Float leftEyeSight, List<String> other) {
-        if (Objects.nonNull(other) && !other.isEmpty() && other.contains("视力未查")) {
-            other.remove("视力未查");
-            return List.of("未查");
-        }
+    public List<String> eyeSightAssess(Integer age, Float rightEyeSight, Float leftEyeSight, List<String> eyeSightIll) {
 
         if (Objects.isNull(rightEyeSight) && Objects.isNull(leftEyeSight))
             return null;
@@ -166,16 +162,10 @@ public class AssessMath {
     }
 
     public List<String> refractiveAssess(Integer age, Float rightSphericalMirror, Float leftSphericalMirror,
-                                         Float rightColumnMirror, Float leftColumnMirror, List<String> other) {
-        if (Objects.nonNull(other) && !other.isEmpty()) {
-            if (other.contains("不读数")) {
-                other.remove("不读数");
-                return List.of("不读数");
-            }
-            if (other.contains("屈光未查")) {
-                other.remove("屈光未查");
-                return List.of("未查");
-            }
+                                         Float rightColumnMirror, Float leftColumnMirror, List<String> eyeSightIll) {
+        if (Objects.nonNull(eyeSightIll) && eyeSightIll.contains("不读数")) {
+            eyeSightIll.remove("不读数");
+            return List.of("不读数");
         }
 
         if (Objects.isNull(rightSphericalMirror) && Objects.isNull(leftSphericalMirror) && Objects.isNull(rightColumnMirror) && Objects.isNull(leftColumnMirror))

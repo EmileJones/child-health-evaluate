@@ -41,72 +41,49 @@ public class ExcelReader implements InputExcelReader {
             for (int i = 3; i <= sheet.getPhysicalNumberOfRows(); i += 2) {
                 Row upRow = sheet.getRow(i);
                 Row downRow = sheet.getRow(i + 1);
-                if (!InspectExcelUtil.haveInspectData(upRow, downRow))
-                    continue;
-                ChildInformation childInformation = new ChildInformation();
-                ArrayList<InspectInformation> inspectInformationList = new ArrayList<>();
-                InspectInformation inspectInformation = new InspectInformation();
-                childInformation.setInspectInfos(inspectInformationList);
 
-                childInformation.setIdentity(IdentityUtil.regulate(ExcelUtil.getString(upRow.getCell(6))));
-                childInformation.setName(ExcelUtil.getString(upRow.getCell(3)));
-                String gender = ExcelUtil.getString(upRow.getCell(4));
-                if (Objects.nonNull(gender))
-                    childInformation.setGender(gender.charAt(0));
-                childInformation.setNationality(ExcelUtil.getString(upRow.getCell(5)));
-                childInformation.setDomicile(ExcelUtil.getString(upRow.getCell(7)));
-                String registration = ExcelUtil.getString(upRow.getCell(12));
-                if (Objects.nonNull(registration))
-                    childInformation.setRegistration(registration.charAt(0));
-                childInformation.setFatherName(ExcelUtil.getString(upRow.getCell(9)));
-                childInformation.setMotherName(ExcelUtil.getString(upRow.getCell(10)));
-                childInformation.setHomeAddress(ExcelUtil.getString(upRow.getCell(8)));
-                childInformation.setPhone(ExcelUtil.getIntegerString(upRow.getCell(11)));
-                switch (InspectExcelUtil.getInspectType(ExcelUtil.getString(sheet.getRow(0).getCell(3))).orElseThrow()) {
-                    case IN_RANGE -> {
-                        inspectInformation.setSchoolName(StringExcelUtil.
-                                getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
-                        inspectInformation.setClassName(StringExcelUtil.
-                                getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
-                        inspectInformation.setInspectType(InspectType.IN_RANGE);
-                    }
-                    case NOT_IN_RANGE -> {
-                        inspectInformation.setSchoolName(StringExcelUtil.
-                                getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
-                        inspectInformation.setClassName(StringExcelUtil.
-                                getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
-                        inspectInformation.setInspectType(InspectType.NOT_IN_RANGE);
-                    }
-                    case PREVIEW_INSPECT -> {
-                        inspectInformation.setSchoolName("入托");
-                        inspectInformation.setClassName("入托");
-                        inspectInformation.setInspectType(InspectType.PREVIEW_INSPECT);
-                    }
+                if (!InspectExcelUtil.haveChildInformation(upRow))
+                    continue;
+
+                ChildInformation childInformation = new ChildInformation();
+                InspectInformation inspectInformation = new InspectInformation();
+                childInformation.setInspectInfos(new ArrayList<>());
+                childInformation.getInspectInfos().add(inspectInformation);
+
+                if (!InspectExcelUtil.haveInspectData(upRow, downRow)) {
+                    inspectInformation.setOther(new ArrayList<>());
+                    inspectInformation.getOther().add("未参加体检");
+                    inspectInformation.setInspectTime(ExcelUtil.getDate(upRow.getCell(0)));
+                    setChildInformation(upRow, childInformation);
+                    setInspectTypeAndClassAndSchool(sheet, inspectInformation);
+                    continue;
                 }
-                inspectInformation.setHeight(ExcelUtil.getFloat(upRow.getCell(13)));
-                inspectInformation.setWeight(ExcelUtil.getFloat(upRow.getCell(14)));
-                inspectInformation.setHb(ExcelUtil.getFloat(upRow.getCell(19)));
-                inspectInformation.setSpirit(readStringList(upRow.getCell(18)));
-                inspectInformation.setToothNum(ExcelUtil.getInteger(upRow.getCell(15)));
-                inspectInformation.setDecayedToothNum(ExcelUtil.getInteger(upRow.getCell(16)));
-                inspectInformation.setOralIlls(readStringList(upRow.getCell(17)));
-                inspectInformation.setNakedEyeVisionL(ExcelUtil.getFloat(downRow.getCell(25)));
-                inspectInformation.setNakedEyeVisionR(ExcelUtil.getFloat(upRow.getCell(25)));
-                inspectInformation.setSphL(ExcelUtil.getFloat(downRow.getCell(26)));
-                inspectInformation.setSphR(ExcelUtil.getFloat(upRow.getCell(26)));
-                inspectInformation.setCylL(ExcelUtil.getFloat(downRow.getCell(27)));
-                inspectInformation.setCylR(ExcelUtil.getFloat(upRow.getCell(27)));
-                inspectInformation.setAxisL(ExcelUtil.getInteger(downRow.getCell(28)));
-                inspectInformation.setAxisR(ExcelUtil.getInteger(upRow.getCell(28)));
-                inspectInformation.setInspectTime(ExcelUtil.getDate(upRow.getCell(0)));
-                inspectInformation.setOther(readStringList(upRow.getCell(31)));
-                inspectInformationList.add(inspectInformation);
-                inspectInformation.setAgeMonth(getAge(childInformation));
+
+                setChildInformation(upRow, childInformation);
+                setInspectTypeAndClassAndSchool(sheet, inspectInformation);
+                setInspectInformation(upRow, downRow, childInformation);
                 childInformationList.add(childInformation);
             }
         }
 
         return childInformationList;
+    }
+
+    private void setChildInformation(Row upRow, ChildInformation childInformation) {
+        childInformation.setIdentity(IdentityUtil.regulate(ExcelUtil.getString(upRow.getCell(6))));
+        childInformation.setName(ExcelUtil.getString(upRow.getCell(3)));
+        String gender = ExcelUtil.getString(upRow.getCell(4));
+        if (Objects.nonNull(gender))
+            childInformation.setGender(gender.charAt(0));
+        childInformation.setNationality(ExcelUtil.getString(upRow.getCell(5)));
+        childInformation.setDomicile(ExcelUtil.getString(upRow.getCell(7)));
+        String registration = ExcelUtil.getString(upRow.getCell(12));
+        if (Objects.nonNull(registration))
+            childInformation.setRegistration(registration.charAt(0));
+        childInformation.setFatherName(ExcelUtil.getString(upRow.getCell(9)));
+        childInformation.setMotherName(ExcelUtil.getString(upRow.getCell(10)));
+        childInformation.setHomeAddress(ExcelUtil.getString(upRow.getCell(8)));
+        childInformation.setPhone(ExcelUtil.getIntegerString(upRow.getCell(11)));
     }
 
     private int getAge(ChildInformation childInformation) {
@@ -124,4 +101,50 @@ public class ExcelReader implements InputExcelReader {
         return new ArrayList<>(strings);
     }
 
+    private void setInspectTypeAndClassAndSchool(Sheet sheet, InspectInformation inspectInformation) {
+        switch (InspectExcelUtil.getInspectType(ExcelUtil.getString(sheet.getRow(0).getCell(3))).orElseThrow()) {
+            case IN_RANGE -> {
+                inspectInformation.setSchoolName(StringExcelUtil.
+                        getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
+                inspectInformation.setClassName(StringExcelUtil.
+                        getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
+                inspectInformation.setInspectType(InspectType.IN_RANGE);
+            }
+            case NOT_IN_RANGE -> {
+                inspectInformation.setSchoolName(StringExcelUtil.
+                        getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "年", "幼儿园") + "幼儿园");
+                inspectInformation.setClassName(StringExcelUtil.
+                        getSubStringFromStartToEnd(sheet.getRow(0).getCell(3).getStringCellValue(), "园", "班") + "班");
+                inspectInformation.setInspectType(InspectType.NOT_IN_RANGE);
+            }
+            case PREVIEW_INSPECT -> {
+                inspectInformation.setSchoolName("入托");
+                inspectInformation.setClassName("入托");
+                inspectInformation.setInspectType(InspectType.PREVIEW_INSPECT);
+            }
+        }
+    }
+
+    private void setInspectInformation(Row upRow, Row downRow, ChildInformation childInformation) {
+        InspectInformation inspectInformation = childInformation.getInspectInfos().get(0);
+        inspectInformation.setHeight(ExcelUtil.getFloat(upRow.getCell(13)));
+        inspectInformation.setWeight(ExcelUtil.getFloat(upRow.getCell(14)));
+        inspectInformation.setHb(ExcelUtil.getFloat(upRow.getCell(19)));
+        inspectInformation.setSpirit(readStringList(upRow.getCell(18)));
+        inspectInformation.setToothNum(ExcelUtil.getInteger(upRow.getCell(15)));
+        inspectInformation.setDecayedToothNum(ExcelUtil.getInteger(upRow.getCell(16)));
+        inspectInformation.setOralIlls(readStringList(upRow.getCell(17)));
+        inspectInformation.setNakedEyeVisionL(ExcelUtil.getFloat(downRow.getCell(25)));
+        inspectInformation.setNakedEyeVisionR(ExcelUtil.getFloat(upRow.getCell(25)));
+        inspectInformation.setSphL(ExcelUtil.getFloat(downRow.getCell(26)));
+        inspectInformation.setSphR(ExcelUtil.getFloat(upRow.getCell(26)));
+        inspectInformation.setCylL(ExcelUtil.getFloat(downRow.getCell(27)));
+        inspectInformation.setCylR(ExcelUtil.getFloat(upRow.getCell(27)));
+        inspectInformation.setAxisL(ExcelUtil.getInteger(downRow.getCell(28)));
+        inspectInformation.setAxisR(ExcelUtil.getInteger(upRow.getCell(28)));
+        inspectInformation.setInspectTime(ExcelUtil.getDate(upRow.getCell(0)));
+        inspectInformation.setOther(readStringList(upRow.getCell(32)));
+        inspectInformation.setEyeSightIlls(readStringList(upRow.getCell(31)));
+        inspectInformation.setAgeMonth(getAge(childInformation));
+    }
 }
