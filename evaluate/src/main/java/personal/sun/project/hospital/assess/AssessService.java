@@ -7,8 +7,6 @@ import personal.sun.project.hospital.assess.standarddata.*;
 import personal.sun.project.hospital.assess.standarddata.reader.*;
 import personal.sun.project.hospital.entity.AssessResult;
 import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
-import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.service.IAssessService;
 import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.utils.DateUtil;
@@ -96,11 +94,11 @@ public class AssessService implements IAssessService {
 
             switch (inspectInfo.getInspectType()) {
                 case PREVIEW_INSPECT -> {
-                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
+                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getEyeSightIlls()));
                 }
                 case NOT_IN_RANGE -> {
-                    inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL(), inspectInfo.getOther()));
-                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
+                    inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL(), inspectInfo.getEyeSightIlls()));
+                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getEyeSightIlls()));
                 }
                 case IN_RANGE -> {
                     inspectInfo.getAssessResult().setAgeHeight(assessMath.heightAssess(inspectInfo.getAgeMonth(), inspectInfo.getHeight(), lastYearHeight, maleHeightHashMap));
@@ -110,8 +108,8 @@ public class AssessService implements IAssessService {
                     else
                         inspectInfo.getAssessResult().setHeightWeight(assessMath.bmiAssess(inspectInfo.getAgeMonth(), inspectInfo.getHeight(), inspectInfo.getWeight(), maleBMIUniformityHashMap));
                     inspectInfo.getAssessResult().setHb(assessMath.hbAssess(inspectInfo.getHb(), hbHashMap));
-                    inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL(), inspectInfo.getOther()));
-                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
+                    inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL(), inspectInfo.getEyeSightIlls()));
+                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getEyeSightIlls()));
                 }
                 default -> throw new IllegalArgumentException("未知的体检类型");
             }
@@ -127,11 +125,11 @@ public class AssessService implements IAssessService {
 
             switch (inspectInfo.getInspectType()) {
                 case PREVIEW_INSPECT -> {
-                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
+                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getEyeSightIlls()));
                 }
                 case NOT_IN_RANGE -> {
-                    inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL(), inspectInfo.getOther()));
-                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
+                    inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL(), inspectInfo.getEyeSightIlls()));
+                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getEyeSightIlls()));
                 }
                 case IN_RANGE -> {
                     inspectInfo.getAssessResult().setAgeHeight(assessMath.heightAssess(inspectInfo.getAgeMonth(), inspectInfo.getHeight(), lastYearHeight, femaleHeightHashMap));
@@ -141,8 +139,8 @@ public class AssessService implements IAssessService {
                     else
                         inspectInfo.getAssessResult().setHeightWeight(assessMath.bmiAssess(inspectInfo.getAgeMonth(), inspectInfo.getHeight(), inspectInfo.getWeight(), femaleBMIUniformityHashMap));
                     inspectInfo.getAssessResult().setHb(assessMath.hbAssess(inspectInfo.getHb(), hbHashMap));
-                    inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL(), inspectInfo.getOther()));
-                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getOther()));
+                    inspectInfo.getAssessResult().setEyesight(assessMath.eyeSightAssess(inspectInfo.getAgeMonth(), inspectInfo.getNakedEyeVisionR(), inspectInfo.getNakedEyeVisionL(), inspectInfo.getEyeSightIlls()));
+                    inspectInfo.getAssessResult().setRefraction(assessMath.refractiveAssess(inspectInfo.getAgeMonth(), inspectInfo.getSphR(), inspectInfo.getSphL(), inspectInfo.getCylR(), inspectInfo.getCylL(), inspectInfo.getEyeSightIlls()));
                 }
                 default -> throw new IllegalArgumentException("未知的体检类型");
             }

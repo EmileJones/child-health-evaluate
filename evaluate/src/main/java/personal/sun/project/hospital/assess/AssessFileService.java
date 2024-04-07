@@ -8,7 +8,6 @@ import personal.sun.project.hospital.assess.rule.*;
 import personal.sun.project.hospital.entity.AssessResult;
 import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
-import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.exception.CanNotBeResolvedException;
 import personal.sun.project.hospital.service.IAssessFileService;
 import personal.sun.project.hospital.service.IAssessService;

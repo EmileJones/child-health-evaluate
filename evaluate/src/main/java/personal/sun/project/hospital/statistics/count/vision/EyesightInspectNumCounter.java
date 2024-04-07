@@ -1,14 +1,15 @@
-package personal.sun.project.hospital.statistics.count;
+package personal.sun.project.hospital.statistics.count.vision;
 
 import personal.sun.project.hospital.entity.ChildInformation;
 import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.statistics.count.Counter;
 
-import java.util.List;
+import java.util.Collection;
 import java.util.Objects;
 
 public class EyesightInspectNumCounter implements Counter {
     @Override
-    public long count(List<ChildInformation> data) {
+    public long count(Collection<ChildInformation> data) {
         long num = 0;
         for (ChildInformation c : data) {
             InspectInformation inspectInformation = c.getInspectInfos().get(0);

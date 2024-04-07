@@ -2,7 +2,7 @@ package personal.sun.project.hospital.service;
 
 import personal.sun.project.hospital.entity.Patient;
 import personal.sun.project.hospital.entity.RefractionPatient;
-import personal.sun.project.hospital.entity.BodyStatusStatistics;
+import personal.sun.project.hospital.entity.Statistics;
 
 import java.util.Collection;
 import java.util.Map;
@@ -13,14 +13,14 @@ public interface IStatisticsService {
      *
      * @return 统计结果，key是学校，value是班级与统计信息
      */
-    Map<String, Map<String, BodyStatusStatistics>> getStatisticsGroupByClass(int year, Long userId);
+    Map<String, Map<String, Statistics>> getStatisticsGroupByClass(int year, Long userId);
 
     /**
      * 获取当年的统计信息
      *
      * @return 统计结果，key是学校，value是统计信息
      */
-    Map<String, BodyStatusStatistics> getStatisticsGroupBySchool(int year, Long userId);
+    Map<String, Statistics> getStatisticsGroupBySchool(int year, Long userId);
 
     /**
      * 获取当年的患病登记表

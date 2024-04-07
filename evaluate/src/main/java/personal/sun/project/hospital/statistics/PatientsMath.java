@@ -81,7 +81,7 @@ public class PatientsMath {
         patient.setAgeMonth(inspectInformation.getAgeMonth());
         patient.setClassName(inspectInformation.getClassName());
         patient.setSchoolName(inspectInformation.getSchoolName());
-        patient.setOther(inspectInformation.getOther());
+        patient.setOther(inspectInformation.getEyeSightIlls());
         patient.setAxisL(inspectInformation.getAxisL());
         patient.setAxisR(inspectInformation.getAxisR());
         patient.setNakedEyeVisionL(inspectInformation.getNakedEyeVisionL());

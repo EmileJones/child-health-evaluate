@@ -99,6 +99,10 @@ public class InspectInformation {
      */
     private Collection<String> other;
     /**
+     * 视力备注
+     */
+    private Collection<String> eyeSightIlls;
+    /**
      * 体检结果
      */
     private AssessResult assessResult;
@@ -285,5 +289,43 @@ public class InspectInformation {
 
     public void setAssessResult(AssessResult assessResult) {
         this.assessResult = assessResult;
+    }
+
+    public Collection<String> getEyeSightIlls() {
+        return eyeSightIlls;
+    }
+
+    public void setEyeSightIlls(Collection<String> eyeSightIlls) {
+        this.eyeSightIlls = eyeSightIlls;
+    }
+
+    @Override
+    public String toString() {
+        return "InspectInformation{" +
+                "id=" + id +
+                ", ageMonth=" + ageMonth +
+                ", schoolName='" + schoolName + '\'' +
+                ", className='" + className + '\'' +
+                ", height=" + height +
+                ", weight=" + weight +
+                ", hb=" + hb +
+                ", spirit=" + spirit +
+                ", toothNum=" + toothNum +
+                ", decayedToothNum=" + decayedToothNum +
+                ", oralIlls=" + oralIlls +
+                ", nakedEyeVisionL=" + nakedEyeVisionL +
+                ", nakedEyeVisionR=" + nakedEyeVisionR +
+                ", sphL=" + sphL +
+                ", sphR=" + sphR +
+                ", cylL=" + cylL +
+                ", cylR=" + cylR +
+                ", axisL=" + axisL +
+                ", axisR=" + axisR +
+                ", inspectTime=" + inspectTime +
+                ", inspectType=" + inspectType +
+                ", other=" + other +
+                ", eyeSightIlls=" + eyeSightIlls +
+                ", assessResult=" + assessResult +
+                '}';
     }
 }

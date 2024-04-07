@@ -5,13 +5,15 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 import personal.sun.project.hospital.entity.BodyStatusStatistics;
+import personal.sun.project.hospital.entity.Statistics;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Collection;
+import java.util.Map;
 import java.util.Objects;
 
-public class SchoolStatisticsWriter implements SheetWriter<BodyStatusStatistics> {
+public class SchoolStatisticsWriter implements SheetWriter<Map.Entry<String, Statistics>> {
     private static Sheet template;
 
     private static Sheet getTemplate() {
@@ -34,7 +36,7 @@ public class SchoolStatisticsWriter implements SheetWriter<BodyStatusStatistics>
     }
 
     @Override
-    public void write(Collection<BodyStatusStatistics> data, Sheet targetSheet, Workbook targetWorkbook) {
+    public void write(Collection<Map.Entry<String, Statistics>> data, Sheet targetSheet, Workbook targetWorkbook) {
         Objects.requireNonNull(data);
         Objects.requireNonNull(targetSheet);
         Objects.requireNonNull(targetWorkbook);

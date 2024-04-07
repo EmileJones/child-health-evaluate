@@ -1,17 +1,19 @@
-package personal.sun.project.hospital.statistics.count;
+package personal.sun.project.hospital.statistics.count.body;
 
 import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.statistics.count.Counter;
 
-import java.util.List;
+import java.util.Collection;
+import java.util.Collection;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 public class SpiritCounter implements Counter {
     @Override
-    public long count(List<ChildInformation> data) {
+    public long count(Collection<ChildInformation> data) {
         AtomicLong num = new AtomicLong(0);
         data.forEach(datum -> {
-            List<String> spirit = datum.getInspectInfos().get(0).getSpirit();
+            Collection<String> spirit = datum.getInspectInfos().get(0).getSpirit();
             if (Objects.nonNull(spirit) && !spirit.isEmpty())
                 num.incrementAndGet();
         });

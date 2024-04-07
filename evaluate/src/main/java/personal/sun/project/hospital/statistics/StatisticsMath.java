@@ -3,8 +3,12 @@ package personal.sun.project.hospital.statistics;
 import org.springframework.stereotype.Component;
 import personal.sun.project.hospital.entity.*;
 import personal.sun.project.hospital.statistics.count.*;
+import personal.sun.project.hospital.statistics.count.body.*;
+import personal.sun.project.hospital.statistics.count.oral.DecayedToothCounter;
+import personal.sun.project.hospital.statistics.count.oral.OtherOralIllsCounter;
+import personal.sun.project.hospital.statistics.count.vision.*;
 
-import java.util.HashMap;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -16,13 +20,11 @@ import java.util.Objects;
 public class StatisticsMath {
     private static CounterChain bodyStatusCounterChain;
     private static CounterChain oralIllsCounterChain;
-    private static CounterChain inspectNumCounterChain;
+    private static CounterChain visionCounterChain;
     private static CounterChain abnormalSpiritCounterChain;
 
-    public BodyStatusStatistics gatherBodyStatusStatistics(List<ChildInformation> data) {
-        Map<String, Long> result = new HashMap<>();
-        result.putAll(getBodyStatusCounterChain().count(data));
-        result.putAll(getInspectNumCounterChain().count(data));
+    public BodyStatusStatistics gatherBodyStatusStatistics(Collection<ChildInformation> data) {
+        Map<String, Long> result = getBodyStatusCounterChain().count(data);
         BodyStatusStatistics bodyStatusStatistics = new BodyStatusStatistics();
         bodyStatusStatistics.setShouldBeInspectedNum(result.get("应检人数"));
         bodyStatusStatistics.setActuallyInspectedNum(result.get("实检人数"));
@@ -30,31 +32,60 @@ public class StatisticsMath {
         bodyStatusStatistics.setLowWeightNum(result.get("低体重"));
         bodyStatusStatistics.setExtraSuperBmiNum(result.get("肥胖"));
         bodyStatusStatistics.setSuperBmiNum(result.get("超重"));
-
         bodyStatusStatistics.setGrowthRetardationNum(result.get("生长迟缓"));
         bodyStatusStatistics.setMildAnemiaNum(result.get("轻度贫血"));
         bodyStatusStatistics.setModerateToSevereAnemiaNum(result.get("中重度贫血"));
         return bodyStatusStatistics;
     }
 
-    public OralStatusStatistics gatherOralStatusStatistics(List<ChildInformation> data) {
+    public OralStatusStatistics gatherOralStatusStatistics(Collection<ChildInformation> data) {
         Map<String, Long> result = getOralIllsCounterChain().count(data);
         OralStatusStatistics oralStatusStatistics = new OralStatusStatistics();
         oralStatusStatistics.setOtherNum(result.get("口腔其他"));
         oralStatusStatistics.setHaveDecayedToothNum(result.get("龋齿"));
-        return null;
+        return oralStatusStatistics;
     }
 
-
-    public EyesightStatusStatistics gatherEyesightStatusStatistics(List<ChildInformation> data) {
-        return null;
-    }
-
-    public SpiritStatusStatistics gatherAbnormalSpiritStatistics(List<ChildInformation> data) {
+    public SpiritStatusStatistics gatherAbnormalSpiritStatistics(Collection<ChildInformation> data) {
         Map<String, Long> result = getAbnormalSpiritCounterChain().count(data);
         SpiritStatusStatistics spiritStatusStatistics = new SpiritStatusStatistics();
         spiritStatusStatistics.setAbnormalSpiritNum(result.get("心理发育偏异"));
         return spiritStatusStatistics;
+    }
+
+    public VisionStatusStatistics gatherVisionStatusStatistics(Collection<ChildInformation> data) {
+        Map<String, Long> result = getVisionCounterChain().count(data);
+        VisionStatusStatistics visionStatusStatistics = new VisionStatusStatistics();
+        visionStatusStatistics.setOtherVisionIllsNum(result.get("其他"));
+        visionStatusStatistics.setAstigmatismNum(result.get("散光"));
+        visionStatusStatistics.setHypopsiaNum(result.get("视力低常"));
+        visionStatusStatistics.setShouldBeInspectedNum(result.get("应检人数"));
+        visionStatusStatistics.setEyesightInspectNum(result.get("视力实检人数"));
+        visionStatusStatistics.setRefractionInspectNum(result.get("屈光实检人数"));
+        visionStatusStatistics.setGreatGapEyesightNum(result.get("视力参差"));
+        visionStatusStatistics.setShortsightednessNum(result.get("近视"));
+        visionStatusStatistics.setLongsightednessNum(result.get("远视"));
+        visionStatusStatistics.setGreatGapRefractionNum(result.get("屈光参差"));
+        visionStatusStatistics.setDeficiencyStoreOfLongsightednessNum(result.get("远视储备不足"));
+        return visionStatusStatistics;
+    }
+
+    private static CounterChain getVisionCounterChain() {
+        if (Objects.nonNull(visionCounterChain))
+            return visionCounterChain;
+        visionCounterChain = new CounterChain()
+                .register("应检人数", new VisionShouldBeInspectedNumCounter())
+                .register("视力实检人数", new EyesightInspectNumCounter())
+                .register("屈光实检人数", new RefractionInspectNumCounter())
+                .register("视力低常", new HypopsiaCounter())
+                .register("视力参差", new GreatGapEyesightCounter())
+                .register("近视", new ShortsightednessCounter())
+                .register("远视", new LongsightednessCounter())
+                .register("散光", new AstigmatismCounter())
+                .register("屈光参差", new GreatGapRefractionCounter())
+                .register("远视储备不足", new DeficiencyStoreOfLongSightCounter())
+                .register("其他", new OtherVisionIllsCounter());
+        return visionCounterChain;
     }
 
     private static CounterChain getBodyStatusCounterChain() {
@@ -67,7 +98,9 @@ public class StatisticsMath {
                 .register("超重", new SuperBmiCounter())
                 .register("肥胖", new VerySuperBmiCounter())
                 .register("轻度贫血", new MildAnemiaCounter())
-                .register("中重度贫血", new ModerateToSevereAnemiaCounter());
+                .register("中重度贫血", new ModerateToSevereAnemiaCounter())
+                .register("应检人数", new ShouldBeInspectedCounter())
+                .register("实检人数", new InspectCounter());
         return bodyStatusCounterChain;
     }
 
@@ -86,14 +119,5 @@ public class StatisticsMath {
         abnormalSpiritCounterChain = new CounterChain()
                 .register("心理发育偏异", new SpiritCounter());
         return abnormalSpiritCounterChain;
-    }
-
-    private static CounterChain getInspectNumCounterChain() {
-        if (Objects.nonNull(inspectNumCounterChain))
-            return inspectNumCounterChain;
-        inspectNumCounterChain = new CounterChain()
-                .register("应检人数", new ShouldBeInspectedCounter())
-                .register("实检人数", new InspectCounter());
-        return inspectNumCounterChain;
     }
 }

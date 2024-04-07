@@ -2,9 +2,10 @@ package personal.sun.project.hospital.statistics.count;
 
 import personal.sun.project.hospital.entity.ChildInformation;
 
-import java.util.List;
+import java.util.Collection;
+import java.util.Collection;
 
 
 public interface Counter {
-    long count(List<ChildInformation> data);
+    long count(Collection<ChildInformation> data);
 }
