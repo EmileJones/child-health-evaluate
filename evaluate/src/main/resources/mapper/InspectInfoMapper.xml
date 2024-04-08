@@ -83,7 +83,8 @@
             resultMap="inspectInfoResultMap">
         select * from `inspect_info` where (`child_identity`, `inspect_time`) in
         <foreach collection="conditions" item="condition" open="(" separator="," close=")">
-            (#{condition.childIdentity}, #{condition.inspectTime})
+            (#{condition.childIdentity}, #{condition.inspectTime}),
+            (#{condition.childIdentity}, STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-01', '-01'), '%Y-%m-%d'))
         </foreach>
     </select>
 
@@ -113,6 +114,9 @@
             <if test="inspectTime != null">`inspect_time` = #{inspectTime},</if>
             <if test="inspectType != null">`inspect_type`=#{inspectType},</if>
             <if test="other != null">`other`=#{other},</if>
+            <if test="other == null">
+                <if test="inspectTime != null">`other`=null,</if>
+            </if>
             <if test="ageHeight != null">`age_height` = #{ageHeight},</if>
             <if test="ageWeight != null">`age_weight` = #{ageWeight},</if>
             <if test="heightWeight != null">`height_weight` = #{heightWeight},</if>

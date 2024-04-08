@@ -1,12 +1,16 @@
-package personal.sun.project.hospital.entity;
+package personal.sun.project.hospital.entity.statistics;
 
 public class Statistics {
+    private Integer year;
+    private String school;
+    private String clazz;
     private BodyStatusStatistics underSevenYearsOldBodyStatistics;
     private BodyStatusStatistics underFiveYearsOldBodyStatistics;
     private SpiritStatusStatistics spiritStatusStatistics;
     private OralStatusStatistics oralStatusStatistics;
     private VisionStatusStatistics underSevenYearsOldVisionStatusStatistics;
-    private VisionStatusStatistics underFiveYearsOldVisionStatusStatistics;
+    private VisionStatusStatistics underSixYearsOldVisionStatusStatistics;
+    private OtherIllsStatistics otherIllsStatistics;
 
     public BodyStatusStatistics getUnderSevenYearsOldBodyStatistics() {
         return underSevenYearsOldBodyStatistics;
@@ -48,23 +52,59 @@ public class Statistics {
         this.underSevenYearsOldVisionStatusStatistics = underSevenYearsOldVisionStatusStatistics;
     }
 
-    public VisionStatusStatistics getUnderFiveYearsOldVisionStatusStatistics() {
-        return underFiveYearsOldVisionStatusStatistics;
+    public VisionStatusStatistics getUnderSixYearsOldVisionStatusStatistics() {
+        return underSixYearsOldVisionStatusStatistics;
     }
 
-    public void setUnderFiveYearsOldVisionStatusStatistics(VisionStatusStatistics underFiveYearsOldVisionStatusStatistics) {
-        this.underFiveYearsOldVisionStatusStatistics = underFiveYearsOldVisionStatusStatistics;
+    public void setUnderSixYearsOldVisionStatusStatistics(VisionStatusStatistics underSixYearsOldVisionStatusStatistics) {
+        this.underSixYearsOldVisionStatusStatistics = underSixYearsOldVisionStatusStatistics;
+    }
+
+    public Integer getYear() {
+        return year;
+    }
+
+    public void setYear(Integer year) {
+        this.year = year;
+    }
+
+    public String getSchool() {
+        return school;
+    }
+
+    public void setSchool(String school) {
+        this.school = school;
+    }
+
+    public String getClazz() {
+        return clazz;
+    }
+
+    public void setClazz(String clazz) {
+        this.clazz = clazz;
+    }
+
+    public OtherIllsStatistics getOtherIllsStatistics() {
+        return otherIllsStatistics;
+    }
+
+    public void setOtherIllsStatistics(OtherIllsStatistics otherIllsStatistics) {
+        this.otherIllsStatistics = otherIllsStatistics;
     }
 
     @Override
     public String toString() {
         return "Statistics{" +
-                "underSevenYearsOldBodyStatistics=" + underSevenYearsOldBodyStatistics +
+                "year=" + year +
+                ", school='" + school + '\'' +
+                ", clazz='" + clazz + '\'' +
+                ", underSevenYearsOldBodyStatistics=" + underSevenYearsOldBodyStatistics +
                 ", underFiveYearsOldBodyStatistics=" + underFiveYearsOldBodyStatistics +
                 ", spiritStatusStatistics=" + spiritStatusStatistics +
                 ", oralStatusStatistics=" + oralStatusStatistics +
                 ", underSevenYearsOldVisionStatusStatistics=" + underSevenYearsOldVisionStatusStatistics +
-                ", underFiveYearsOldVisionStatusStatistics=" + underFiveYearsOldVisionStatusStatistics +
+                ", underFiveYearsOldVisionStatusStatistics=" + underSixYearsOldVisionStatusStatistics +
+                ", otherIllsStatistics=" + otherIllsStatistics +
                 '}';
     }
 }

@@ -23,7 +23,7 @@ public class AssessController {
 
     @PostMapping("/assess")
     public ResponseEntity<InputStreamResource> assessChild(MultipartFile file) throws IOException {
-        InputStream inputStream = assessFileService.assessFile(Objects.requireNonNull(file).getInputStream(), AuthenticateUtil.getUserId());
+        InputStream inputStream = assessFileService.assessFile(Objects.requireNonNull(file, "文件不能为空").getInputStream(), AuthenticateUtil.getUserId());
         // 构建ResponseEntity并返回
         return ResponseEntity.ok()
                 .header("Content-Disposition", "attachment;filename=result.xlsx")

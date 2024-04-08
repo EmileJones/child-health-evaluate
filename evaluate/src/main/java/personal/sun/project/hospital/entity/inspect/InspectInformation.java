@@ -1,4 +1,4 @@
-package personal.sun.project.hospital.entity;
+package personal.sun.project.hospital.entity.inspect;
 
 import personal.sun.project.hospital.enumeration.InspectType;
 

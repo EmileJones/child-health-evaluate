@@ -1,9 +1,8 @@
 package personal.sun.project.hospital.statistics.count.oral;
 
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.statistics.count.Counter;
 
-import java.util.Collection;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;

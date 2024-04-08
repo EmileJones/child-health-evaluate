@@ -9,7 +9,7 @@ import java.util.Date;
  * @author sunhongfei
  */
 @Mapper
-public class InspectInfo {
+public class InspectInfo implements Cloneable{
     /**
      * 体检数据唯一id
      */
@@ -393,6 +393,15 @@ public class InspectInfo {
 
     public void setEyeSightIlls(String eyeSightIlls) {
         this.eyeSightIlls = eyeSightIlls;
+    }
+
+    @Override
+    public InspectInfo clone(){
+        try {
+            return (InspectInfo) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override

@@ -2,11 +2,16 @@ package personal.sun.project.hospital.statistics;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import personal.sun.project.hospital.entity.*;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.patient.Patient;
+import personal.sun.project.hospital.entity.patient.RefractionPatient;
+import personal.sun.project.hospital.entity.statistics.Statistics;
 import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.project.hospital.service.IStatisticsService;
+import personal.sun.project.hospital.statistics.filter.InRangeFilter;
 import personal.sun.project.hospital.statistics.filter.UnderFiveYearsOldFilter;
 import personal.sun.project.hospital.statistics.filter.UnderSevenYearsOldFilter;
+import personal.sun.project.hospital.statistics.filter.BetweenSixAndSevenYearsOldFilter;
 
 import java.util.Collection;
 import java.util.Map;
@@ -24,7 +29,7 @@ public class StatisticsService implements IStatisticsService {
     private StatisticsMath statisticsMath;
 
     @Override
-    public Map<String, Map<String, Statistics>> getStatisticsGroupByClass(int year, Long userId) {
+    public Collection<Statistics> getStatisticsGroupByClass(int year, Long userId) {
         return db.getAllDataOfChildrenByYear(year, userId).stream()
                 .collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getSchoolName()))
                 .entrySet().stream()
@@ -33,26 +38,23 @@ public class StatisticsService implements IStatisticsService {
                         schoolEntry.getValue().stream().
                                 collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getClassName())))
                 )
-                .map(schoolEntry ->
-                        Map.entry(
-                                schoolEntry.getKey(),
-                                schoolEntry.getValue().entrySet().stream().map(classEntry -> Map.entry(
-                                                classEntry.getKey(),
-                                                statistic(classEntry.getValue())
-                                        )
-                                ).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue))
-                        )
+                .filter(schoolEntry -> !"入托".equals(schoolEntry.getKey()))
+                .flatMap(
+                        schoolEntry -> schoolEntry.getValue().entrySet().stream()
+                                .map(
+                                        classEntry -> statistic(year, schoolEntry.getKey(), classEntry.getKey(), classEntry.getValue())
+                                )
                 )
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+                .collect(Collectors.toSet());
     }
 
     @Override
-    public Map<String, Statistics> getStatisticsGroupBySchool(int year, Long userId) {
+    public Collection<Statistics> getStatisticsGroupBySchool(int year, Long userId) {
         return db.getAllDataOfChildrenByYear(year, userId).stream()
                 .collect(Collectors.groupingBy(childInformation -> childInformation.getInspectInfos().get(0).getSchoolName()))
                 .entrySet().stream()
-                .map(entry -> Map.entry(entry.getKey(), Objects.requireNonNull(statistic(entry.getValue()))))
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+                .map(entry -> Objects.requireNonNull(statistic(year, entry.getKey(), null, entry.getValue())))
+                .collect(Collectors.toSet());
     }
 
     @Override
@@ -78,26 +80,29 @@ public class StatisticsService implements IStatisticsService {
     }
 
 
-    private Statistics statistic(Collection<ChildInformation> data) {
+    private Statistics statistic(int year, String school, String clazz, Collection<ChildInformation> data) {
         Statistics statistics = new Statistics();
+        statistics.setYear(year);
+        statistics.setSchool(school);
+        statistics.setClazz(clazz);
         statistics.setUnderSevenYearsOldBodyStatistics(
                 statisticsMath.gatherBodyStatusStatistics(
-                        data.stream().filter(new UnderSevenYearsOldFilter()::judge).collect(Collectors.toList())
+                        data.stream().filter(new UnderSevenYearsOldFilter()::judge).filter(new InRangeFilter()::judge).collect(Collectors.toList())
                 )
         );
         statistics.setUnderFiveYearsOldBodyStatistics(
                 statisticsMath.gatherBodyStatusStatistics(
-                        data.stream().filter(new UnderFiveYearsOldFilter()::judge).collect(Collectors.toList())
+                        data.stream().filter(new UnderFiveYearsOldFilter()::judge).filter(new InRangeFilter()::judge).collect(Collectors.toList())
                 )
         );
         statistics.setOralStatusStatistics(
                 statisticsMath.gatherOralStatusStatistics(
-                        data.stream().filter(new UnderSevenYearsOldFilter()::judge).collect(Collectors.toList())
+                        data.stream().filter(new UnderSevenYearsOldFilter()::judge).filter(new InRangeFilter()::judge).collect(Collectors.toList())
                 )
         );
         statistics.setSpiritStatusStatistics(
                 statisticsMath.gatherAbnormalSpiritStatistics(
-                        data.stream().filter(new UnderSevenYearsOldFilter()::judge).collect(Collectors.toList())
+                        data.stream().filter(new UnderSevenYearsOldFilter()::judge).filter(new InRangeFilter()::judge).collect(Collectors.toList())
                 )
         );
         statistics.setUnderSevenYearsOldVisionStatusStatistics(
@@ -105,9 +110,14 @@ public class StatisticsService implements IStatisticsService {
                         data.stream().filter(new UnderSevenYearsOldFilter()::judge).collect(Collectors.toList())
                 )
         );
-        statistics.setUnderFiveYearsOldVisionStatusStatistics(
+        statistics.setUnderSixYearsOldVisionStatusStatistics(
                 statisticsMath.gatherVisionStatusStatistics(
-                        data.stream().filter(new UnderFiveYearsOldFilter()::judge).collect(Collectors.toList())
+                        data.stream().filter(new BetweenSixAndSevenYearsOldFilter()::judge).collect(Collectors.toList())
+                )
+        );
+        statistics.setOtherIllsStatistics(
+                statisticsMath.gatherOtherIllsStatistics(
+                        data.stream().filter(new UnderSevenYearsOldFilter()::judge).collect(Collectors.toList())
                 )
         );
         return statistics;

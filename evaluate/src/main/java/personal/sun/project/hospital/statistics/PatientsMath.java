@@ -1,7 +1,11 @@
 package personal.sun.project.hospital.statistics;
 
 import org.springframework.stereotype.Component;
-import personal.sun.project.hospital.entity.*;
+import personal.sun.project.hospital.entity.inspect.AssessResult;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
+import personal.sun.project.hospital.entity.patient.Patient;
+import personal.sun.project.hospital.entity.patient.RefractionPatient;
 import personal.sun.project.hospital.statistics.filter.PatientFilter;
 import personal.sun.project.hospital.statistics.filter.RefractionFilter;
 

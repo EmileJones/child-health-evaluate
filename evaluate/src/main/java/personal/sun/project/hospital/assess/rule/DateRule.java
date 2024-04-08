@@ -43,16 +43,8 @@ public class DateRule implements ValidRule {
 
     private boolean requireDate(Row row, int nowYear, List<InvalidCoordinate> invalidCells) {
         Cell cell = row.getCell(0);
-        if (Objects.isNull(cell)) {
-            cell = row.createCell(0);
-            invalidCells.add(new InvalidCoordinate(cell, "日期不可以为空"));
-            return false;
-        }
-
-        if (CellType.BLANK.equals(cell.getCellType())) {
-            invalidCells.add(new InvalidCoordinate(cell, "日期不可以为空"));
-            return false;
-        }
+        if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
+            return true;
 
         if (!CellType.NUMERIC.equals(cell.getCellType()) && !CellType.STRING.equals(cell.getCellType())) {
             invalidCells.add(new InvalidCoordinate(cell, "非法的日期格式"));

@@ -1,4 +1,4 @@
-package personal.sun.project.hospital.entity;
+package personal.sun.project.hospital.entity.patient;
 
 import java.util.Collection;
 import java.util.Date;

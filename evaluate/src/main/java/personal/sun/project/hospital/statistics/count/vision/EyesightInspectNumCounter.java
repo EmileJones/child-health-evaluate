@@ -1,7 +1,7 @@
 package personal.sun.project.hospital.statistics.count.vision;
 
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.statistics.count.Counter;
 
 import java.util.Collection;

@@ -2,7 +2,7 @@ package personal.sun.project.hospital.statistics.sheetwriter;
 
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddress;
-import personal.sun.project.hospital.entity.RefractionPatient;
+import personal.sun.project.hospital.entity.patient.RefractionPatient;
 import personal.sun.project.hospital.utils.HosipitalUtil;
 import personal.sun.utils.DateUtil;
 import personal.sun.utils.ExcelUtil;

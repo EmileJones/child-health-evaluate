@@ -1,6 +1,6 @@
 package personal.sun.project.hospital.statistics.count.body;
 
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.statistics.count.Counter;
 
 import java.util.Collection;

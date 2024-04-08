@@ -5,9 +5,10 @@ import org.joda.time.DateTime;
 import org.joda.time.Months;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.assess.util.StringExcelUtil;
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.enumeration.InspectType;
+import personal.sun.utils.DateUtil;
 import personal.sun.utils.ExcelUtil;
 import personal.sun.utils.IdentityUtil;
 
@@ -49,11 +50,12 @@ public class ExcelReader implements InputExcelReader {
                 InspectInformation inspectInformation = new InspectInformation();
                 childInformation.setInspectInfos(new ArrayList<>());
                 childInformation.getInspectInfos().add(inspectInformation);
+                childInformationList.add(childInformation);
 
                 if (!InspectExcelUtil.haveInspectData(upRow, downRow)) {
                     inspectInformation.setOther(new ArrayList<>());
                     inspectInformation.getOther().add("未参加体检");
-                    inspectInformation.setInspectTime(ExcelUtil.getDate(upRow.getCell(0)));
+                    inspectInformation.setInspectTime(DateUtil.parse(getYear(sheet) + "/01/01"));
                     setChildInformation(upRow, childInformation);
                     setInspectTypeAndClassAndSchool(sheet, inspectInformation);
                     continue;
@@ -62,7 +64,6 @@ public class ExcelReader implements InputExcelReader {
                 setChildInformation(upRow, childInformation);
                 setInspectTypeAndClassAndSchool(sheet, inspectInformation);
                 setInspectInformation(upRow, downRow, childInformation);
-                childInformationList.add(childInformation);
             }
         }
 
@@ -145,5 +146,11 @@ public class ExcelReader implements InputExcelReader {
         inspectInformation.setOther(readStringToSet(upRow.getCell(32)));
         inspectInformation.setEyeSightIlls(readStringToSet(upRow.getCell(31)));
         inspectInformation.setAgeMonth(getAge(childInformation));
+    }
+
+    private int getYear(Sheet sheet) {
+        Cell titleCell = sheet.getRow(0).getCell(3);
+        String title = titleCell.getStringCellValue();
+        return Integer.parseInt(title.substring(0, 4));
     }
 }

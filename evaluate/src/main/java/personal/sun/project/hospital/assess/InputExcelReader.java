@@ -1,6 +1,6 @@
 package personal.sun.project.hospital.assess;
 
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 
 import java.util.List;
 

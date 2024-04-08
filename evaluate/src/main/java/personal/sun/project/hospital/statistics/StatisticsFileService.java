@@ -3,7 +3,7 @@ package personal.sun.project.hospital.statistics;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import personal.sun.project.hospital.entity.Statistics;
+import personal.sun.project.hospital.entity.statistics.Statistics;
 import personal.sun.project.hospital.service.IStatisticsFileService;
 import personal.sun.project.hospital.service.IStatisticsService;
 import personal.sun.project.hospital.statistics.sheetwriter.AllStatisticsWriter;
@@ -12,8 +12,7 @@ import personal.sun.project.hospital.statistics.sheetwriter.RefractionPatientsWr
 import personal.sun.project.hospital.statistics.sheetwriter.SchoolStatisticsWriter;
 
 import java.io.InputStream;
-import java.util.Map;
-import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * @author sunhongfei
@@ -27,12 +26,15 @@ public class StatisticsFileService implements IStatisticsFileService {
     public InputStream getStatisticsFile(int year, Long userId) {
         ExcelWriter excelWriter = new ExcelWriter(new XSSFWorkbook());
         statisticsService.getStatisticsGroupByClass(year, userId)
+                .stream()
+                .collect(Collectors.groupingBy(Statistics::getSchool))
                 .forEach((key, value) -> {
-                    excelWriter.register(key + year, new SchoolStatisticsWriter(), value.entrySet());
+                    excelWriter.register(key + year, new SchoolStatisticsWriter(), value);
                 });
+
         excelWriter.register("总计",
                 new AllStatisticsWriter(),
-                statisticsService.getStatisticsGroupBySchool(year, userId).entrySet());
+                statisticsService.getStatisticsGroupBySchool(year, userId));
         return excelWriter.toInputStream();
     }
 

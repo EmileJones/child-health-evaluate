@@ -1,7 +1,7 @@
 package personal.sun.project.hospital.statistics.sheetwriter;
 
 import org.apache.poi.ss.usermodel.*;
-import personal.sun.project.hospital.entity.Patient;
+import personal.sun.project.hospital.entity.patient.Patient;
 import personal.sun.project.hospital.utils.HosipitalUtil;
 import personal.sun.utils.DateUtil;
 import personal.sun.utils.ExcelUtil;

@@ -1,11 +1,10 @@
 package personal.sun.project.hospital.statistics.count;
 
 import org.apache.commons.math3.util.Pair;
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.Collection;
 import java.util.Map;
 import java.util.stream.Collectors;
 

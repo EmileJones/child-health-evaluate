@@ -1,8 +1,8 @@
 package personal.sun.project.hospital.service;
 
-import personal.sun.project.hospital.entity.Patient;
-import personal.sun.project.hospital.entity.RefractionPatient;
-import personal.sun.project.hospital.entity.Statistics;
+import personal.sun.project.hospital.entity.patient.Patient;
+import personal.sun.project.hospital.entity.patient.RefractionPatient;
+import personal.sun.project.hospital.entity.statistics.Statistics;
 
 import java.util.Collection;
 import java.util.Map;
@@ -11,16 +11,16 @@ public interface IStatisticsService {
     /**
      * 获取当年的统计信息
      *
-     * @return 统计结果，key是学校，value是班级与统计信息
+     * @return 统计结果
      */
-    Map<String, Map<String, Statistics>> getStatisticsGroupByClass(int year, Long userId);
+    Collection<Statistics> getStatisticsGroupByClass(int year, Long userId);
 
     /**
      * 获取当年的统计信息
      *
-     * @return 统计结果，key是学校，value是统计信息
+     * @return 统计结果，clazz字段为null
      */
-    Map<String, Statistics> getStatisticsGroupBySchool(int year, Long userId);
+    Collection<Statistics> getStatisticsGroupBySchool(int year, Long userId);
 
     /**
      * 获取当年的患病登记表

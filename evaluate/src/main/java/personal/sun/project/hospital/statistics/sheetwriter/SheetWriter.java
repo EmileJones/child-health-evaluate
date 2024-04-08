@@ -2,11 +2,8 @@ package personal.sun.project.hospital.statistics.sheetwriter;
 
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
-import personal.sun.project.hospital.entity.ChildInformation;
 
 import java.util.Collection;
-import java.util.List;
-import java.util.Map;
 
 /**
  * @author sunhongfei

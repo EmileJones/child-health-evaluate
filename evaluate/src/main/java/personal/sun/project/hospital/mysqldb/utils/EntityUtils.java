@@ -1,12 +1,11 @@
 package personal.sun.project.hospital.mysqldb.utils;
 
 import org.apache.commons.math3.util.Pair;
-import personal.sun.project.hospital.entity.AssessResult;
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.entity.inspect.AssessResult;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.mysqldb.entity.ChildInfo;
 import personal.sun.project.hospital.mysqldb.entity.InspectInfo;
-import personal.sun.project.hospital.utils.HosipitalUtil;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -45,6 +44,16 @@ public class EntityUtils {
     }
 
     public static InspectInfo extractNotExistedInspectInfoAttributeInDB(InspectInfo oldDatum, InspectInfo newDatum) {
+        if (Objects.nonNull(oldDatum.getOther()) && oldDatum.getOther().contains("未参加体检")){
+            InspectInfo clone = newDatum.clone();
+            clone.setId(oldDatum.getId());
+            clone.setChildIdentity(null);
+            clone.setClassName(null);
+            clone.setSchoolName(null);
+            clone.setInspectType(null);
+            return clone;
+        }
+
         InspectInfo inspectInfo = new InspectInfo();
         inspectInfo.setId(oldDatum.getId());
         if (Objects.isNull(oldDatum.getChildIdentity()))
@@ -154,6 +163,8 @@ public class EntityUtils {
                         inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).collect(Collectors.toSet()));
                     if (Objects.nonNull(inspectInfo.getOther()))
                         inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).collect(Collectors.toSet()));
+                    if (Objects.nonNull(inspectInfo.getEyeSightIlls()))
+                        inspectInformation.setEyeSightIlls(Arrays.stream(inspectInfo.getEyeSightIlls().split(",")).collect(Collectors.toSet()));
                     inspectInformation.setInspectType(inspectInfo.getInspectType());
                     AssessResult assessResult = new AssessResult();
                     assessResult.setAgeHeight(inspectInfo.getAgeHeight());

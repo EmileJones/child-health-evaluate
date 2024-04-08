@@ -1,15 +1,16 @@
 package personal.sun.project.hospital.statistics;
 
 import org.springframework.stereotype.Component;
-import personal.sun.project.hospital.entity.*;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.statistics.*;
 import personal.sun.project.hospital.statistics.count.*;
 import personal.sun.project.hospital.statistics.count.body.*;
 import personal.sun.project.hospital.statistics.count.oral.DecayedToothCounter;
 import personal.sun.project.hospital.statistics.count.oral.OtherOralIllsCounter;
+import personal.sun.project.hospital.statistics.count.other.OtherIllsCounter;
 import personal.sun.project.hospital.statistics.count.vision.*;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -22,6 +23,7 @@ public class StatisticsMath {
     private static CounterChain oralIllsCounterChain;
     private static CounterChain visionCounterChain;
     private static CounterChain abnormalSpiritCounterChain;
+    private static CounterChain otherIllsCounterChain;
 
     public BodyStatusStatistics gatherBodyStatusStatistics(Collection<ChildInformation> data) {
         Map<String, Long> result = getBodyStatusCounterChain().count(data);
@@ -51,6 +53,13 @@ public class StatisticsMath {
         SpiritStatusStatistics spiritStatusStatistics = new SpiritStatusStatistics();
         spiritStatusStatistics.setAbnormalSpiritNum(result.get("心理发育偏异"));
         return spiritStatusStatistics;
+    }
+
+    public OtherIllsStatistics gatherOtherIllsStatistics(Collection<ChildInformation> data) {
+        Map<String, Long> result = getOtherIllsCounterChain().count(data);
+        OtherIllsStatistics otherIllsStatistics = new OtherIllsStatistics();
+        otherIllsStatistics.setHaveOtherIllsNum(result.get("其他"));
+        return otherIllsStatistics;
     }
 
     public VisionStatusStatistics gatherVisionStatusStatistics(Collection<ChildInformation> data) {
@@ -119,5 +128,13 @@ public class StatisticsMath {
         abnormalSpiritCounterChain = new CounterChain()
                 .register("心理发育偏异", new SpiritCounter());
         return abnormalSpiritCounterChain;
+    }
+
+    private static CounterChain getOtherIllsCounterChain(){
+        if (Objects.nonNull(otherIllsCounterChain))
+            return otherIllsCounterChain;
+        otherIllsCounterChain = new CounterChain()
+                .register("其他", new OtherIllsCounter());
+        return otherIllsCounterChain;
     }
 }

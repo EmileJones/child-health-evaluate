@@ -26,6 +26,6 @@ public class GlobalExceptionAdvice {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String handleNormalApplicationException(Exception exception) {
         exception.printStackTrace();
-        return exception.getMessage();
+        return exception.getClass().toString() + ": " + exception.getMessage();
     }
 }

@@ -1,4 +1,4 @@
-package personal.sun.project.hospital.entity;
+package personal.sun.project.hospital.entity.statistics;
 
 public class BodyStatusStatistics {
     private Long shouldBeInspectedNum;

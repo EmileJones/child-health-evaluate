@@ -1,7 +1,6 @@
 package personal.sun.project.hospital.service;
 
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.enumeration.InspectType;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 
 import java.util.List;
 

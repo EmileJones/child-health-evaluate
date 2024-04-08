@@ -1,8 +1,7 @@
 package personal.sun.project.hospital.service;
 
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 
-import java.util.Date;
 import java.util.List;
 
 /**

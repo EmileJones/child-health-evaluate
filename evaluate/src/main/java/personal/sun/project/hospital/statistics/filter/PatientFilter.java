@@ -1,8 +1,8 @@
 package personal.sun.project.hospital.statistics.filter;
 
-import personal.sun.project.hospital.entity.AssessResult;
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.entity.inspect.AssessResult;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.enumeration.InspectType;
 
 import java.util.Objects;

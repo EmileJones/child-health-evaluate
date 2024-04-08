@@ -5,20 +5,25 @@ import org.apache.poi.ss.usermodel.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import personal.sun.project.hospital.assess.rule.*;
-import personal.sun.project.hospital.entity.AssessResult;
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.entity.inspect.AssessResult;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.exception.CanNotBeResolvedException;
 import personal.sun.project.hospital.service.IAssessFileService;
 import personal.sun.project.hospital.service.IAssessService;
+import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.project.hospital.utils.HosipitalUtil;
 import personal.sun.utils.ExcelUtil;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.PrivilegedAction;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
+import java.util.concurrent.FutureTask;
 import java.util.stream.Collectors;
 
 @Service
@@ -26,6 +31,8 @@ public class AssessFileService implements IAssessFileService {
 
     @Autowired
     private IAssessService assessService;
+    @Autowired
+    private IChildrenDBService childrenDBService;
 
     @Override
     public InputStream assessFile(InputStream excelInputStream, Long userId) {
@@ -46,6 +53,8 @@ public class AssessFileService implements IAssessFileService {
         List<ChildInformation> childrenInfo = excelReader.getAllChildrenInfo();
         // 评估
         childrenInfo = assessService.assessChildren(childrenInfo, userId);
+        // 存入数据库
+        childrenDBService.insertChildren(childrenInfo, userId);
         // 写入结果
         writeResultToExcel(workbook, childrenInfo);
         return ExcelUtil.workbookToInputstream(workbook);

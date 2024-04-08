@@ -1,6 +1,6 @@
 package personal.sun.project.hospital.statistics.filter;
 
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 
 /**
  * @author sunhongfei

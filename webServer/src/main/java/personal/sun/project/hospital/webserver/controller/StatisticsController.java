@@ -23,7 +23,18 @@ public class StatisticsController {
         Long userId = AuthenticateUtil.getUserId();
         InputStream patientBill = statisticsService.getPatientBill(Objects.requireNonNull(year), userId);
         return ResponseEntity.ok()
-                .header("Content-Disposition", "attachment;filename=result.xlsx")
+                .header("Content-Disposition", "attachment;filename=" + year + "patients" + ".xlsx")
+                .header("transfer-encoding", "UTF-8")
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .body(new InputStreamResource(patientBill));
+    }
+
+    @GetMapping("/statistics")
+    public ResponseEntity<InputStreamResource> getStatistics(Integer year) {
+        Long userId = AuthenticateUtil.getUserId();
+        InputStream patientBill = statisticsService.getStatisticsFile(Objects.requireNonNull(year), userId);
+        return ResponseEntity.ok()
+                .header("Content-Disposition", "attachment;filename=" + year + "statistics" + ".xlsx")
                 .header("transfer-encoding", "UTF-8")
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
                 .body(new InputStreamResource(patientBill));
