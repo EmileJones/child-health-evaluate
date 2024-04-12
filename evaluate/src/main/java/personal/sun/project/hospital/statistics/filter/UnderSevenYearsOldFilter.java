@@ -1,6 +1,9 @@
 package personal.sun.project.hospital.statistics.filter;
 
+import org.joda.time.DateTime;
+import org.joda.time.Months;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.utils.IdentityUtil;
 
 import java.util.Objects;
 
@@ -9,8 +12,13 @@ public class UnderSevenYearsOldFilter implements ClassificationRule {
 
     @Override
     public boolean judge(ChildInformation datum) {
-        if (Objects.isNull(datum.getInspectInfos().get(0).getAgeMonth()))
-            return true;
-        return datum.getInspectInfos().get(0).getAgeMonth() < SEVEN_YEARS_OLD_MONTH;
+        Integer ageMonth = datum.getInspectInfos().get(0).getAgeMonth();
+        if (Objects.isNull(ageMonth)) {
+            DateTime inspectTime = new DateTime(datum.getInspectInfos().get(0).getInspectTime());
+            DateTime birthday = new DateTime(IdentityUtil.getBirthday(datum.getIdentity()));
+            Months months = Months.monthsBetween(birthday, inspectTime);
+            ageMonth = months.getMonths();
+        }
+        return ageMonth < SEVEN_YEARS_OLD_MONTH;
     }
 }

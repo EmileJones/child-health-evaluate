@@ -19,8 +19,6 @@ import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.project.hospital.thread.ThreadPool;
 import personal.sun.project.hospital.utils.HosipitalUtil;
 import personal.sun.utils.ExcelUtil;
-import personal.sun.utils.NumberUtil;
-import personal.sun.utils.SecurityUtil;
 
 import java.io.*;
 import java.nio.file.Files;
@@ -39,7 +37,7 @@ public class AssessFileService implements IAssessFileService {
     @Autowired
     private IChildrenDBService childrenDBService;
     @Value("${hospital.record-path}")
-    private final String RECORD_ROOT_DIR = "records";
+    private String RECORD_ROOT_DIR;
 
     @Override
     public InputStream assessFile(InputStream excelInputStream, Long userId) {
@@ -112,9 +110,7 @@ public class AssessFileService implements IAssessFileService {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        byte[] md5Bytes = SecurityUtil.md5(fileBytes);
-        String s = NumberUtil.toHexString(md5Bytes);
-        String fileName = "/" + nowDateTime.toString("hhmmss") + "-" + s + ".xlsx";
+        String fileName = "/" + nowDateTime.toString("HHmmss") + ".xlsx";
         Path filePath = Path.of(RECORD_ROOT_DIR, dirPath, fileName);
         try {
             Files.createDirectories(filePath.getParent());
@@ -123,4 +119,5 @@ public class AssessFileService implements IAssessFileService {
             logger.warn("保存用户文件时发生错误", e);
         }
     }
+
 }

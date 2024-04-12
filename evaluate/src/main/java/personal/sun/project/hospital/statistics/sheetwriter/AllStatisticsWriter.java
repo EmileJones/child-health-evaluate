@@ -55,55 +55,52 @@ public class AllStatisticsWriter implements SheetWriter<Statistics> {
         row.createCell(1).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getShouldBeInspectedNum());
         row.createCell(2).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getActuallyInspectedNum());
 
-        if (datum.getUnderSevenYearsOldBodyStatistics().getShouldBeInspectedNum() != 0)
-            row.createCell(3).setCellValue(String.format("%.2f%%", datum.getUnderSevenYearsOldBodyStatistics().getActuallyInspectedNum().doubleValue() / datum.getUnderSevenYearsOldBodyStatistics().getShouldBeInspectedNum().doubleValue() * 100));
+        row.createCell(3).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getLowWeightNum());
+        row.createCell(4).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getGrowthRetardationNum());
+        row.createCell(5).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getLowBmiNum());
+        row.createCell(6).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getSuperBmiNum());
+        row.createCell(7).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getExtraSuperBmiNum());
+        row.createCell(8).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getMildAnemiaNum());
+        row.createCell(9).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getModerateToSevereAnemiaNum());
 
-        row.createCell(4).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getLowWeightNum());
-        row.createCell(5).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getGrowthRetardationNum());
-        row.createCell(6).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getLowBmiNum());
-        row.createCell(7).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getSuperBmiNum());
-        row.createCell(8).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getExtraSuperBmiNum());
-        row.createCell(9).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getMildAnemiaNum());
-        row.createCell(10).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getModerateToSevereAnemiaNum());
+        row.createCell(10).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getShouldBeInspectedNum());
+        row.createCell(11).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getActuallyInspectedNum());
+        row.createCell(12).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getLowWeightNum());
+        row.createCell(13).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getGrowthRetardationNum());
+        row.createCell(14).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getLowBmiNum());
+        row.createCell(15).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getSuperBmiNum());
+        row.createCell(16).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getExtraSuperBmiNum());
+        row.createCell(17).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getMildAnemiaNum());
+        row.createCell(18).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getModerateToSevereAnemiaNum());
 
-        row.createCell(11).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getShouldBeInspectedNum());
-        row.createCell(12).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getActuallyInspectedNum());
-        row.createCell(13).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getLowWeightNum());
-        row.createCell(14).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getGrowthRetardationNum());
-        row.createCell(15).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getLowBmiNum());
-        row.createCell(16).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getSuperBmiNum());
-        row.createCell(17).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getExtraSuperBmiNum());
-        row.createCell(18).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getMildAnemiaNum());
-        row.createCell(19).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getModerateToSevereAnemiaNum());
+        row.createCell(19).setCellValue(datum.getSpiritStatusStatistics().getAbnormalSpiritNum());
+        row.createCell(20).setCellValue(datum.getOralStatusStatistics().getHaveDecayedToothNum());
+        row.createCell(21).setCellValue(datum.getOralStatusStatistics().getOtherNum());
 
-        row.createCell(20).setCellValue(datum.getSpiritStatusStatistics().getAbnormalSpiritNum());
-        row.createCell(21).setCellValue(datum.getOralStatusStatistics().getHaveDecayedToothNum());
-        row.createCell(22).setCellValue(datum.getOralStatusStatistics().getOtherNum());
+        row.createCell(22).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getShouldBeInspectedNum());
+        row.createCell(23).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getEyesightInspectNum());
+        row.createCell(24).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getRefractionInspectNum());
+        row.createCell(25).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getHypopsiaNum());
+        row.createCell(26).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getGreatGapEyesightNum());
+        row.createCell(27).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getShortsightednessNum());
+        row.createCell(28).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getLongsightednessNum());
+        row.createCell(29).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getAstigmatismNum());
+        row.createCell(30).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getGreatGapRefractionNum());
+        row.createCell(31).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getDeficiencyStoreOfLongsightednessNum());
+        row.createCell(32).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getOtherVisionIllsNum());
 
-        row.createCell(23).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getShouldBeInspectedNum());
-        row.createCell(24).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getEyesightInspectNum());
-        row.createCell(25).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getRefractionInspectNum());
-        row.createCell(26).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getHypopsiaNum());
-        row.createCell(27).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getGreatGapEyesightNum());
-        row.createCell(28).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getShortsightednessNum());
-        row.createCell(29).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getLongsightednessNum());
-        row.createCell(30).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getAstigmatismNum());
-        row.createCell(31).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getGreatGapRefractionNum());
-        row.createCell(32).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getDeficiencyStoreOfLongsightednessNum());
-        row.createCell(33).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getOtherVisionIllsNum());
+        row.createCell(33).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getShouldBeInspectedNum());
+        row.createCell(34).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getEyesightInspectNum());
+        row.createCell(35).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getRefractionInspectNum());
+        row.createCell(36).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getHypopsiaNum());
+        row.createCell(37).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getGreatGapEyesightNum());
+        row.createCell(38).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getShortsightednessNum());
+        row.createCell(39).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getLongsightednessNum());
+        row.createCell(40).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getAstigmatismNum());
+        row.createCell(41).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getGreatGapRefractionNum());
+        row.createCell(42).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getDeficiencyStoreOfLongsightednessNum());
+        row.createCell(43).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getOtherVisionIllsNum());
 
-        row.createCell(34).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getShouldBeInspectedNum());
-        row.createCell(35).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getEyesightInspectNum());
-        row.createCell(36).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getRefractionInspectNum());
-        row.createCell(37).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getHypopsiaNum());
-        row.createCell(38).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getGreatGapEyesightNum());
-        row.createCell(39).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getShortsightednessNum());
-        row.createCell(40).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getLongsightednessNum());
-        row.createCell(41).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getAstigmatismNum());
-        row.createCell(42).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getGreatGapRefractionNum());
-        row.createCell(43).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getDeficiencyStoreOfLongsightednessNum());
-        row.createCell(44).setCellValue(datum.getUnderSixYearsOldVisionStatusStatistics().getOtherVisionIllsNum());
-
-        row.createCell(45).setCellValue(datum.getOtherIllsStatistics().getHaveOtherIllsNum());
+        row.createCell(44).setCellValue(datum.getOtherIllsStatistics().getHaveOtherIllsNum());
     }
 }

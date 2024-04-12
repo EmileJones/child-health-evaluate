@@ -9,7 +9,7 @@ public class Statistics {
     private SpiritStatusStatistics spiritStatusStatistics;
     private OralStatusStatistics oralStatusStatistics;
     private VisionStatusStatistics underSevenYearsOldVisionStatusStatistics;
-    private VisionStatusStatistics underSixYearsOldVisionStatusStatistics;
+    private VisionStatusStatistics betweenSixAndSevenYearsOldVisionStatusStatistics;
     private OtherIllsStatistics otherIllsStatistics;
 
     public BodyStatusStatistics getUnderSevenYearsOldBodyStatistics() {
@@ -52,12 +52,12 @@ public class Statistics {
         this.underSevenYearsOldVisionStatusStatistics = underSevenYearsOldVisionStatusStatistics;
     }
 
-    public VisionStatusStatistics getUnderSixYearsOldVisionStatusStatistics() {
-        return underSixYearsOldVisionStatusStatistics;
+    public VisionStatusStatistics getBetweenSixAndSevenYearsOldVisionStatusStatistics() {
+        return betweenSixAndSevenYearsOldVisionStatusStatistics;
     }
 
-    public void setUnderSixYearsOldVisionStatusStatistics(VisionStatusStatistics underSixYearsOldVisionStatusStatistics) {
-        this.underSixYearsOldVisionStatusStatistics = underSixYearsOldVisionStatusStatistics;
+    public void setBetweenSixAndSevenYearsOldVisionStatusStatistics(VisionStatusStatistics betweenSixAndSevenYearsOldVisionStatusStatistics) {
+        this.betweenSixAndSevenYearsOldVisionStatusStatistics = betweenSixAndSevenYearsOldVisionStatusStatistics;
     }
 
     public Integer getYear() {
@@ -103,7 +103,7 @@ public class Statistics {
                 ", spiritStatusStatistics=" + spiritStatusStatistics +
                 ", oralStatusStatistics=" + oralStatusStatistics +
                 ", underSevenYearsOldVisionStatusStatistics=" + underSevenYearsOldVisionStatusStatistics +
-                ", underFiveYearsOldVisionStatusStatistics=" + underSixYearsOldVisionStatusStatistics +
+                ", underFiveYearsOldVisionStatusStatistics=" + betweenSixAndSevenYearsOldVisionStatusStatistics +
                 ", otherIllsStatistics=" + otherIllsStatistics +
                 '}';
     }

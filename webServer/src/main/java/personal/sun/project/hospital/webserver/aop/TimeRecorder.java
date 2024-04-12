@@ -13,7 +13,7 @@ import java.lang.reflect.Field;
 @Component
 public class TimeRecorder {
     private final ThreadLocal<Long> threadLocal = new ThreadLocal<>();
-    private final long ATTENTION_TIME = 2 * 1000;
+    private final long ATTENTION_TIME = 4 * 1000;
 
     @Before("execution(* personal.sun.project.hospital.webserver.controller.AssessController.*(..)) || execution(* personal.sun.project.hospital.webserver.controller.StatisticsController.*(..))")
     public void beforeServiceMethodExecution() {
