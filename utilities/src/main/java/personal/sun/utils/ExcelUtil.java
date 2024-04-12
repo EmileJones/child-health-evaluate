@@ -6,7 +6,6 @@ import org.apache.poi.ss.usermodel.*;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.Date;
 import java.util.Objects;
 
@@ -154,7 +153,7 @@ public class ExcelUtil {
         }
     }
 
-    public static InputStream workbookToInputstream(Workbook workbook) {
+    public static ByteArrayInputStream workbookToByteArrayInputstream(Workbook workbook) {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         try {
             Objects.requireNonNull(workbook).write(byteArrayOutputStream);

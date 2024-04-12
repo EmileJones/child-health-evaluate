@@ -39,3 +39,9 @@ CHANGELOG.md
 node_modules
 package-lock.json
 package.json
+
+# log file
+logs/
+
+# record file
+records/

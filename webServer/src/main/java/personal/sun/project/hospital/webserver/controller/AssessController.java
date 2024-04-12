@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.webserver.controller;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.MediaType;
@@ -7,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.service.IAssessFileService;
 import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
 
@@ -17,7 +18,7 @@ import java.util.Objects;
 
 @RestController
 public class AssessController {
-
+    private final static Logger logger = LoggerFactory.getLogger(AssessController.class);
     @Autowired
     private IAssessFileService assessFileService;
 

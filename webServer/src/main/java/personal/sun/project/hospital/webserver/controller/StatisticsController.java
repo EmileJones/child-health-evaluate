@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.webserver.controller;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.MediaType;
@@ -14,7 +16,7 @@ import java.util.Objects;
 
 @RestController
 public class StatisticsController {
-
+    private final static Logger logger = LoggerFactory.getLogger(StatisticsController.class);
     @Autowired
     private IStatisticsFileService statisticsService;
 

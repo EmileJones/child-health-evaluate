@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.webserver.controller;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,7 +15,7 @@ import java.util.Objects;
 
 @RestController
 public class LoginController {
-
+    private final static Logger logger = LoggerFactory.getLogger(LoginController.class);
     @Autowired
     private LoginService loginService;
 

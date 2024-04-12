@@ -18,7 +18,7 @@ public class ExcelWriter {
     }
 
     public InputStream toInputStream() {
-        return ExcelUtil.workbookToInputstream(workbook);
+        return ExcelUtil.workbookToByteArrayInputstream(workbook);
     }
 
     public <T> void register(String sheetName, SheetWriter<T> writer, Collection<T> datum) {
