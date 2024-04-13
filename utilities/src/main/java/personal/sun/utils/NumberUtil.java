@@ -1,9 +1,18 @@
 package personal.sun.utils;
 
 public class NumberUtil {
-    public static boolean isNumber(String str) {
+    public static boolean isDouble(String str) {
         try {
             Double.parseDouble(str);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean isInteger(String str) {
+        try {
+            Integer.parseInt(str);
         } catch (NumberFormatException e) {
             return false;
         }
