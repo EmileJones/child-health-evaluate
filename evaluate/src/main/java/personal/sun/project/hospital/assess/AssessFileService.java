@@ -116,7 +116,7 @@ public class AssessFileService implements IAssessFileService {
             Files.createDirectories(filePath.getParent());
             Files.write(filePath, fileBytes);
         } catch (IOException e) {
-            logger.warn("保存用户文件时发生错误", e);
+            logger.error("保存用户文件时发生错误", e);
         }
     }
 
