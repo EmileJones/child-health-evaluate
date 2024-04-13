@@ -54,45 +54,45 @@ public class RefractionPatientsWriter implements SheetWriter<RefractionPatient> 
     }
 
     private void writeDatumInRow(Row upRow, Row downRow, RefractionPatient refractionPatient, Sheet sheet) {
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 0, 0));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 0, 0));
         upRow.createCell(0).setCellValue(DateUtil.formatDate(refractionPatient.getInspectTime()));
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 1, 1));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 1, 1));
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 2, 2));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 2, 2));
         upRow.createCell(2).setCellValue(HosipitalUtil.ageToString(refractionPatient.getAgeMonth()));
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 3, 3));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 3, 3));
         upRow.createCell(3).setCellValue(refractionPatient.getClassName());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 4, 4));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 4, 4));
         upRow.createCell(4).setCellValue(refractionPatient.getName());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 5, 5));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 5, 5));
         upRow.createCell(5).setCellValue(refractionPatient.getGender().toString());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 6, 6));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 6, 6));
         upRow.createCell(6).setCellValue(refractionPatient.getNationality());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 7, 7));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 7, 7));
         upRow.createCell(7).setCellValue(refractionPatient.getIdentity());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 8, 8));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 8, 8));
         upRow.createCell(8).setCellValue(refractionPatient.getDomicile());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 9, 9));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 9, 9));
         upRow.createCell(9).setCellValue(refractionPatient.getHomeAddress());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 10, 10));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 10, 10));
         upRow.createCell(10).setCellValue(refractionPatient.getFatherName());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 11, 11));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 11, 11));
         upRow.createCell(11).setCellValue(refractionPatient.getMotherName());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 12, 12));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 12, 12));
         upRow.createCell(12).setCellValue(refractionPatient.getPhone());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 13, 13));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 13, 13));
         if (Objects.nonNull(refractionPatient.getRegistration()))
             upRow.createCell(13).setCellValue(refractionPatient.getRegistration().toString());
 
@@ -120,15 +120,15 @@ public class RefractionPatientsWriter implements SheetWriter<RefractionPatient> 
         if (Objects.nonNull(refractionPatient.getAxisR()))
             downRow.createCell(18).setCellValue(refractionPatient.getAxisR());
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 19, 19));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 19, 19));
         if (Objects.nonNull(refractionPatient.getEyesight()))
             upRow.createCell(19).setCellValue(String.join(", ", refractionPatient.getEyesight()));
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 20, 20));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 20, 20));
         if (Objects.nonNull(refractionPatient.getRefraction()))
             upRow.createCell(20).setCellValue(String.join(", ", refractionPatient.getRefraction()));
 
-        sheet.addMergedRegion(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 21, 21));
+        sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 21, 21));
         if (Objects.nonNull(refractionPatient.getOther()))
             upRow.createCell(21).setCellValue(String.join(", ", refractionPatient.getOther()));
     }
