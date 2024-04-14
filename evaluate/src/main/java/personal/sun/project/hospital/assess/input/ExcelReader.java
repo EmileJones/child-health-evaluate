@@ -12,6 +12,7 @@ import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.utils.DateUtil;
 import personal.sun.utils.ExcelUtil;
 import personal.sun.utils.IdentityUtil;
+import personal.sun.utils.exception.NotAIntegerStr;
 
 import java.util.*;
 
@@ -85,7 +86,11 @@ public class ExcelReader implements InputExcelReader {
         childInformation.setFatherName(ExcelUtil.getString(upRow.getCell(9)));
         childInformation.setMotherName(ExcelUtil.getString(upRow.getCell(10)));
         childInformation.setHomeAddress(ExcelUtil.getString(upRow.getCell(8)));
-        childInformation.setPhone(ExcelUtil.getIntegerString(upRow.getCell(11)));
+        try {
+            childInformation.setPhone(ExcelUtil.getIntegerString(upRow.getCell(11)));
+        } catch (NotAIntegerStr e) {
+            // do nothing
+        }
     }
 
     private int getAge(ChildInformation childInformation) {

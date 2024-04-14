@@ -1,5 +1,6 @@
 package personal.sun.project.hospital.statistics;
 
+import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class StatisticsFileService implements IStatisticsFileService {
     private IStatisticsService statisticsService;
 
     @Override
-    public InputStream getStatisticsFile(int year, Long userId) {
+    public Workbook getStatisticsFile(int year, Long userId) {
         ExcelWriter excelWriter = new ExcelWriter(new XSSFWorkbook());
         CopyOnWriteArrayList<Future<Boolean>> tasks = new CopyOnWriteArrayList<>();
 
@@ -53,11 +54,11 @@ public class StatisticsFileService implements IStatisticsFileService {
             throw new RuntimeException(e);
         }
 
-        return excelWriter.toInputStream();
+        return excelWriter.getWorkbook();
     }
 
     @Override
-    public InputStream getPatientBill(int year, Long userId) {
+    public Workbook getPatientBill(int year, Long userId) {
         ExcelWriter excelWriter = new ExcelWriter(new XSSFWorkbook());
         CopyOnWriteArrayList<Future<Boolean>> futures = new CopyOnWriteArrayList<>();
         statisticsService.getPatients(year, userId)
@@ -82,6 +83,6 @@ public class StatisticsFileService implements IStatisticsFileService {
         } catch (InterruptedException | ExecutionException e) {
             throw new RuntimeException(e);
         }
-        return excelWriter.toInputStream();
+        return excelWriter.getWorkbook();
     }
 }

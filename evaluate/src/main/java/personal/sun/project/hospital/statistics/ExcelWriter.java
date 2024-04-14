@@ -17,11 +17,11 @@ public class ExcelWriter {
         this.workbook = Objects.requireNonNull(workbook);
     }
 
-    public InputStream toInputStream() {
-        return ExcelUtil.workbookToByteArrayInputstream(workbook);
-    }
-
     public <T> void register(String sheetName, SheetWriter<T> writer, Collection<T> datum) {
         writer.write(datum, workbook.createSheet(sheetName), workbook);
+    }
+
+    public Workbook getWorkbook() {
+        return workbook;
     }
 }

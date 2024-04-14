@@ -33,7 +33,7 @@ public class DateRule implements ValidRule {
             Row rowUp = sheet.getRow(i);
             Row rowDown = sheet.getRow(i + 1);
 
-            if (!InspectExcelUtil.haveInspectData(rowUp, rowDown))
+            if (!InspectExcelUtil.haveChildInformation(rowUp))
                 continue;
 
             requireDate(rowUp, nowYear, invalidCells);

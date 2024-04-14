@@ -65,6 +65,7 @@ public class StatisticsService implements IStatisticsService {
                 .values()
                 .stream()
                 .map(patientsMath::getPatients)
+                .filter(patients -> !patients.isEmpty())
                 .collect(Collectors.toMap(patients -> patients.iterator().next().getSchoolName(), patients -> patients));
     }
 

@@ -1,6 +1,6 @@
 package personal.sun.project.hospital.service;
 
-import java.io.InputStream;
+import org.apache.poi.ss.usermodel.Workbook;
 
 /**
  * @author sunhongfei
@@ -11,12 +11,12 @@ public interface IStatisticsFileService {
      *
      * @return 统计表文件流
      */
-    InputStream getStatisticsFile(int year, Long userId);
+    Workbook getStatisticsFile(int year, Long userId);
 
     /**
      * 获取当年的患病登记表
      *
      * @return 患病登记表文件流
      */
-    InputStream getPatientBill(int year, Long userId);
+    Workbook getPatientBill(int year, Long userId);
 }

@@ -2,6 +2,7 @@ package personal.sun.utils;
 
 import org.apache.logging.log4j.util.Strings;
 import org.apache.poi.ss.usermodel.*;
+import personal.sun.utils.exception.NotAIntegerStr;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -93,7 +94,7 @@ public class ExcelUtil {
         return null;
     }
 
-    public static String getIntegerString(Cell cell) {
+    public static String getIntegerString(Cell cell) throws NotAIntegerStr {
         if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
             return null;
 
@@ -101,8 +102,12 @@ public class ExcelUtil {
             return Long.toString((long) cell.getNumericCellValue());
 
 
-        if (CellType.STRING.equals(cell.getCellType()))
-            return cell.getStringCellValue();
+        if (CellType.STRING.equals(cell.getCellType())) {
+            String str = cell.getStringCellValue().strip();
+            if (!str.matches("\\d*"))
+                throw new NotAIntegerStr(String.format("[ %s ] 不是一个整数", str));
+            return str;
+        }
 
         return null;
     }
@@ -151,17 +156,6 @@ public class ExcelUtil {
             case BOOLEAN -> target.setCellValue(origin.getBooleanCellValue());
             case FORMULA -> target.setCellFormula(origin.getCellFormula());
         }
-    }
-
-    public static ByteArrayInputStream workbookToByteArrayInputstream(Workbook workbook) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        try {
-            Objects.requireNonNull(workbook).write(byteArrayOutputStream);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
-        return new ByteArrayInputStream(byteArrayOutputStream.toByteArray());
     }
 
     public static void copyMergeRegion(Sheet origin, Sheet target) {

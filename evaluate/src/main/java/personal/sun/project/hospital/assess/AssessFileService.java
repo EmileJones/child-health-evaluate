@@ -1,6 +1,5 @@
 package personal.sun.project.hospital.assess;
 
-
 import org.apache.poi.ss.usermodel.*;
 import org.joda.time.DateTime;
 import org.slf4j.Logger;
@@ -41,7 +40,8 @@ public class AssessFileService implements IAssessFileService {
     private String RECORD_ROOT_DIR;
 
     @Override
-    public InputStream assessFile(InputStream excelInputStream, Long userId) {
+    public Workbook assessFile(InputStream excelInputStream, Long userId) {
+        excelInputStream = new BufferedInputStream(excelInputStream);
         Workbook workbook;
         try {
             workbook = WorkbookFactory.create(excelInputStream);
@@ -49,9 +49,7 @@ public class AssessFileService implements IAssessFileService {
             throw new CanNotBeResolvedException("无法解析的文件", e);
         }
         // 将上传的文件记录
-        ByteArrayInputStream workbookInputStream = ExcelUtil.workbookToByteArrayInputstream(workbook);
-        ThreadPool.submit(() -> saveFile(workbookInputStream));
-
+        ThreadPool.submit(() -> saveFile(workbook));
         ExcelReader excelReader = new ExcelReader(workbook);
         excelReader.register(new TitleRule());
         excelReader.register(new DateRule());
@@ -67,9 +65,8 @@ public class AssessFileService implements IAssessFileService {
         childrenDBService.insertChildren(childrenInfo, userId);
         // 写入结果
         writeResultToExcel(workbook, childrenInfo);
-        return ExcelUtil.workbookToByteArrayInputstream(workbook);
+        return workbook;
     }
-
 
     private void writeResultToExcel(Workbook workbook, List<ChildInformation> data) {
         Map<String, ChildInformation> identityMapChildInformation = data.stream()
@@ -102,20 +99,16 @@ public class AssessFileService implements IAssessFileService {
         }
     }
 
-    private void saveFile(InputStream workbook) {
+    private void saveFile(Workbook workbook) {
         DateTime nowDateTime = new DateTime();
-        String dirPath = "/" + nowDateTime.toString("yyyyMMdd");
-        byte[] fileBytes;
-        try {
-            fileBytes = workbook.readAllBytes();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-        String fileName = "/" + nowDateTime.toString("HHmmss") + ".xlsx";
+        String dirPath = nowDateTime.toString("yyyyMMdd");
+        String fileName = nowDateTime.toString("HHmmss") + ".xlsx";
         Path filePath = Path.of(RECORD_ROOT_DIR, dirPath, fileName);
         try {
             Files.createDirectories(filePath.getParent());
-            Files.write(filePath, fileBytes);
+            try (FileOutputStream fileOutputStream = new FileOutputStream(filePath.toFile())) {
+                workbook.write(fileOutputStream);
+            }
         } catch (IOException e) {
             logger.error("保存用户文件时发生错误", e);
         }
