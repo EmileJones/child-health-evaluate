@@ -12,7 +12,7 @@ public class OtherIllsCounter implements Counter {
         long num = 0;
         for (ChildInformation c : data) {
             Collection<String> other = c.getInspectInfos().get(0).getOther();
-            if (Objects.nonNull(other) && !other.isEmpty())
+            if (Objects.nonNull(other) && !other.isEmpty() && !other.contains("未参加体检"))
                 num++;
         }
         return num;
