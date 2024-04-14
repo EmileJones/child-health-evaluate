@@ -98,3 +98,4 @@ CREATE TABLE `user_info`  (
 SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO `user_info`(`id`, `username`, `password`, `firm`) VALUE (1, 'test', 'test', 'test');
+INSERT INTO `user_info`(`id`, `username`, `password`, `firm`) VALUE (2, 'xyfy', 'xyfy8180ebk', '襄垣妇幼');
