@@ -1,8 +1,8 @@
 package personal.sun.project.hospital.mysqldb.db;
 
 import org.springframework.stereotype.Component;
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.mysqldb.entity.ChildInfo;
 import personal.sun.project.hospital.mysqldb.entity.InspectInfo;

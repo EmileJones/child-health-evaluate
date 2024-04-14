@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.exception.TestException;
 import personal.sun.project.hospital.mysqldb.db.TestDB;

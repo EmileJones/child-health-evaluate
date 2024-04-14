@@ -1,11 +1,11 @@
 package personal.sun.project.hospital.service;
 
 
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 
 import personal.sun.project.hospital.entity.User;
 
-import java.util.List;
+import java.util.Collection;
 
 /**
  * @author 冯洋
@@ -24,5 +24,5 @@ public interface IModifyChildInfoService {
      * @param identityCard 身份证
      * @return 学生列表
      */
-    List<User> getNeedModifyChildInfo(String name, String identityCard);
+    Collection<User> getNeedModifyChildInfo(String name, String identityCard);
 }

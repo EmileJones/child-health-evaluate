@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.webserver.advice;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -10,6 +12,8 @@ import personal.sun.project.hospital.webserver.entity.vo.R;
 
 @RestControllerAdvice
 public class GlobalExceptionAdvice {
+    private static Logger logger = LoggerFactory.getLogger(GlobalExceptionAdvice.class);
+
     @ExceptionHandler(AuthenticateException.class)
     @ResponseStatus(HttpStatus.OK)
     public R handleNormalApplicationException(AuthenticateException exception) {
@@ -26,6 +30,7 @@ public class GlobalExceptionAdvice {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String handleNormalApplicationException(Exception exception) {
         exception.printStackTrace();
-        return exception.getMessage();
+        logger.error("An unknown exception", exception);
+        return exception.getClass().toString() + ": " + exception.getMessage();
     }
 }

@@ -9,6 +9,9 @@ dependencies {
     implementation(project(":evaluate"))
     implementation(project(":utilities"))
 
+    // Aop
+    implementation("org.springframework.boot:spring-boot-starter-aop:2.7.18")
+
     // web
     implementation("org.springframework.boot:spring-boot-starter-web:2.7.18")
 

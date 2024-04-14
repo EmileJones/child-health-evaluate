@@ -24,8 +24,7 @@ public class IdentityUtil {
     }
 
     public static boolean isIdentity(String identity) {
-        Objects.requireNonNull(identity);
-        if (identity.matches("\\d{17}[\\d|x|X]|\\d{15}"))
+        if (Objects.requireNonNull(identity).matches("\\d{17}[\\d|x|X]|\\d{15}"))
             return true;
         return false;
     }
@@ -35,6 +34,7 @@ public class IdentityUtil {
     }
 
     public static String regulate(String identity) {
+        identity = identity.strip();
         requireIdentity(identity);
         char lastChar = identity.charAt(identity.length() - 1);
         if (lastChar >= '0' && lastChar <= '9')

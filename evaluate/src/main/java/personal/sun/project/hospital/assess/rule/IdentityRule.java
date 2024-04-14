@@ -1,7 +1,6 @@
 package personal.sun.project.hospital.assess.rule;
 
 import org.apache.poi.ss.usermodel.*;
-import personal.sun.project.hospital.assess.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
@@ -34,8 +33,7 @@ public class IdentityRule implements ValidRule {
         for (int i = 3; i < sheet.getPhysicalNumberOfRows(); i += 2) {
             Row upRow = sheet.getRow(i);
             Row downRow = sheet.getRow(i + 1);
-
-            if (!InspectExcelUtil.haveInspectData(upRow, downRow))
+            if (!InspectExcelUtil.haveChildInformation(upRow) && !InspectExcelUtil.haveInspectData(upRow, downRow))
                 continue;
 
             Cell cell = upRow.getCell(6);
@@ -55,7 +53,7 @@ public class IdentityRule implements ValidRule {
                 return;
             }
 
-            String identity = cell.getStringCellValue();
+            String identity = cell.getStringCellValue().strip();
             if (IdentityUtil.nonIdentity(identity)) {
                 repeatedIdentities.add(new InvalidCoordinate(cell, String.format("错误的身份证[ %s ]", identity)));
                 return;

@@ -1,6 +1,7 @@
-package personal.sun.project.hospital.assess;
+package personal.sun.project.hospital.assess.input;
 
-import personal.sun.project.hospital.entity.ChildInformation;
+import personal.sun.project.hospital.assess.rule.ValidRule;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
 
 import java.util.List;
 

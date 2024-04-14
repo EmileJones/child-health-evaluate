@@ -1,7 +1,6 @@
 package personal.sun.project.hospital.assess.rule;
 
 import org.apache.poi.ss.usermodel.*;
-import personal.sun.project.hospital.assess.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
@@ -36,31 +35,48 @@ public class InspectDataRule implements ValidRule {
                 continue;
 
             for (int j = 13; j <= 16; j++) {
-                requireStringOrNumberOrEmpty(rowUp.getCell(j), invalidCells);
+                requireStringOrDoubleOrEmpty(rowUp.getCell(j), invalidCells);
             }
 
             for (int j = 17; j <= 18; j++) {
                 requireStringOrEmpty(rowUp.getCell(j), invalidCells);
             }
 
-            requireStringOrNumberOrEmpty(rowUp.getCell(19), invalidCells);
+            requireStringOrDoubleOrEmpty(rowUp.getCell(19), invalidCells);
 
-            for (int j = 25; j <= 28; j++) {
-                requireStringOrNumberOrEmpty(rowUp.getCell(j), invalidCells);
-                requireStringOrNumberOrEmpty(rowDown.getCell(j), invalidCells);
+            for (int j = 25; j < 28; j++) {
+                requireStringOrDoubleOrEmpty(rowUp.getCell(j), invalidCells);
+                requireStringOrDoubleOrEmpty(rowDown.getCell(j), invalidCells);
             }
+
+            requireStringOrIntegerOrEmpty(rowUp.getCell(28), invalidCells);
+            requireStringOrIntegerOrEmpty(rowDown.getCell(28), invalidCells);
         }
     }
 
-    private boolean requireStringOrNumberOrEmpty(Cell cell, List<InvalidCoordinate> invalidCells) {
+    private boolean requireStringOrDoubleOrEmpty(Cell cell, List<InvalidCoordinate> invalidCells) {
         if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
-            return true;
-        if (CellType.STRING.equals(cell.getCellType()) && NumberUtil.isNumber(cell.getStringCellValue()))
             return true;
         if (CellType.NUMERIC.equals(cell.getCellType()))
             return true;
+        if (CellType.STRING.equals(cell.getCellType()) && NumberUtil.isDouble(cell.getStringCellValue()))
+            return true;
+
 
         invalidCells.add(new InvalidCoordinate(cell, "不是文本或数字类型"));
+        return false;
+    }
+
+    private boolean requireStringOrIntegerOrEmpty(Cell cell, List<InvalidCoordinate> invalidCells) {
+        if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
+            return true;
+        if (CellType.NUMERIC.equals(cell.getCellType()))
+            return true;
+        if (CellType.STRING.equals(cell.getCellType()) && NumberUtil.isInteger(cell.getStringCellValue()))
+            return true;
+
+
+        invalidCells.add(new InvalidCoordinate(cell, "不是文本或整数类型"));
         return false;
     }
 

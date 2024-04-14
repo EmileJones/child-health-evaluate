@@ -1,10 +1,10 @@
 package personal.sun.project.hospital.statistics.filter;
 
-import personal.sun.project.hospital.entity.AssessResult;
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
-import personal.sun.project.hospital.statistics.ClassificationRule;
+import personal.sun.project.hospital.entity.inspect.AssessResult;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
 
+import java.util.Collection;
 import java.util.Objects;
 
 public class RefractionFilter implements ClassificationRule {
@@ -12,15 +12,17 @@ public class RefractionFilter implements ClassificationRule {
     public boolean judge(ChildInformation datum) {
         InspectInformation inspectInfo = datum.getInspectInfos().get(0);
 
+        Collection<String> eyeSightIlls = inspectInfo.getEyeSightIlls();
+        if (Objects.nonNull(eyeSightIlls) && !eyeSightIlls.isEmpty())
+            return true;
+
         AssessResult assessResult = inspectInfo.getAssessResult();
         if (Objects.isNull(assessResult))
             return false;
 
         if (Objects.nonNull(assessResult.getRefraction()) &&
                 !assessResult.getRefraction().isEmpty() &&
-                !"zc".equals(assessResult.getRefraction().get(0)) &&
-                !"未查".equals(assessResult.getRefraction().get(0)) &&
-                !"数据不足".equals(assessResult.getRefraction().get(0)))
+                !assessResult.getRefraction().contains("zc"))
             return true;
 
         return false;

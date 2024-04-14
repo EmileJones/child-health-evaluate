@@ -1,5 +1,5 @@
 
-package personal.sun.project.hospital.assess;
+package personal.sun.project.hospital.assess.rule;
 import org.apache.poi.ss.usermodel.Workbook;
 import personal.sun.project.hospital.exception.CanBeResolvedException;
 

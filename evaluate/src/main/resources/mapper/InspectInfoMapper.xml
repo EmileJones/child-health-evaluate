@@ -14,7 +14,7 @@
         `sph_r`,`cyl_l`,`cyl_r`,`axis_l`,`axis_r`,
         `inspect_time`,`inspect_type`,`age_height`,
         `age_weight`,`height_weight`,`hb_evaluate`,`eyesight`,`refraction`,
-        `child_identity`, `other`)
+        `child_identity`, `other`, `eye_sight_ills`)
         values
         <foreach collection="infos" item="inspect" separator=",">
             (#{inspect.childId}, #{inspect.age}, #{inspect.userId},#{inspect.schoolName},#{inspect.className},
@@ -26,7 +26,7 @@
             #{inspect.ageHeight},
             #{inspect.ageWeight},#{inspect.heightWeight},#{inspect.hbEvaluate},#{inspect.eyesight},#{inspect.refraction},
             #{inspect.childIdentity},
-            #{inspect.other}
+            #{inspect.other}, #{inspect.eyeSightIlls}
             )
         </foreach>
     </insert>
@@ -65,6 +65,7 @@
             <if test="eyesight != null">and `eyesight` = #{eyesight}</if>
             <if test="refraction != null">and `refraction` = #{refraction}</if>
             <if test="other != null">and `other` = #{other}</if>
+            <if test="eyeSightIlls != null">and `eye_sight_ills` = #{eyeSightIlls}</if>
         </where>
     </select>
 
@@ -82,7 +83,8 @@
             resultMap="inspectInfoResultMap">
         select * from `inspect_info` where (`child_identity`, `inspect_time`) in
         <foreach collection="conditions" item="condition" open="(" separator="," close=")">
-            (#{condition.childIdentity}, #{condition.inspectTime})
+            (#{condition.childIdentity}, #{condition.inspectTime}),
+            (#{condition.childIdentity}, STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-01', '-01'), '%Y-%m-%d'))
         </foreach>
     </select>
 
@@ -112,12 +114,16 @@
             <if test="inspectTime != null">`inspect_time` = #{inspectTime},</if>
             <if test="inspectType != null">`inspect_type`=#{inspectType},</if>
             <if test="other != null">`other`=#{other},</if>
+            <if test="other == null">
+                <if test="inspectTime != null">`other`=null,</if>
+            </if>
             <if test="ageHeight != null">`age_height` = #{ageHeight},</if>
             <if test="ageWeight != null">`age_weight` = #{ageWeight},</if>
             <if test="heightWeight != null">`height_weight` = #{heightWeight},</if>
             <if test="hbEvaluate != null">`hb_evaluate` = #{hbEvaluate},</if>
             <if test="eyesight != null">`eyesight` = #{eyesight},</if>
             <if test="refraction != null">`refraction` = #{refraction},</if>
+            <if test="eyeSightIlls != null">and `eye_sight_ills` = #{eyeSightIlls},</if>
         </set>
         where `id` = #{id}
     </update>

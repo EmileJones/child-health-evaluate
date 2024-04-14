@@ -9,6 +9,9 @@ dependencies {
     // Spring boot
     implementation("org.springframework.boot:spring-boot-starter:2.7.18")
 
+    // color logback
+    implementation("org.logback-extensions:logback-ext-spring:0.1.4")
+
     // mysqlDB
     implementation("org.mybatis.spring.boot:mybatis-spring-boot-starter:2.3.2")
     implementation("org.springframework.boot:spring-boot-starter-jdbc:2.7.18")

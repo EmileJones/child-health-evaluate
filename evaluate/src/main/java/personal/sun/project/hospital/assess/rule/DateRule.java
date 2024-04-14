@@ -1,7 +1,6 @@
 package personal.sun.project.hospital.assess.rule;
 
 import org.apache.poi.ss.usermodel.*;
-import personal.sun.project.hospital.assess.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
@@ -34,7 +33,7 @@ public class DateRule implements ValidRule {
             Row rowUp = sheet.getRow(i);
             Row rowDown = sheet.getRow(i + 1);
 
-            if (!InspectExcelUtil.haveInspectData(rowUp, rowDown))
+            if (!InspectExcelUtil.haveChildInformation(rowUp))
                 continue;
 
             requireDate(rowUp, nowYear, invalidCells);
@@ -43,16 +42,8 @@ public class DateRule implements ValidRule {
 
     private boolean requireDate(Row row, int nowYear, List<InvalidCoordinate> invalidCells) {
         Cell cell = row.getCell(0);
-        if (Objects.isNull(cell)) {
-            cell = row.createCell(0);
-            invalidCells.add(new InvalidCoordinate(cell, "日期不可以为空"));
-            return false;
-        }
-
-        if (CellType.BLANK.equals(cell.getCellType())) {
-            invalidCells.add(new InvalidCoordinate(cell, "日期不可以为空"));
-            return false;
-        }
+        if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
+            return true;
 
         if (!CellType.NUMERIC.equals(cell.getCellType()) && !CellType.STRING.equals(cell.getCellType())) {
             invalidCells.add(new InvalidCoordinate(cell, "非法的日期格式"));

@@ -1,6 +1,6 @@
-package personal.sun.project.hospital.entity;
+package personal.sun.project.hospital.entity.inspect;
 
-import java.util.List;
+import java.util.Collection;
 
 /**
  * @author sunhongfei
@@ -25,11 +25,11 @@ public class AssessResult {
     /**
      * 视力评估
      */
-    private List<String> eyesight;
+    private Collection<String> eyesight;
     /**
      * 屈光评估
      */
-    private List<String> refraction;
+    private Collection<String> refraction;
 
     public String getAgeHeight() {
         return ageHeight;
@@ -63,19 +63,19 @@ public class AssessResult {
         this.hb = hb;
     }
 
-    public List<String> getEyesight() {
+    public Collection<String> getEyesight() {
         return eyesight;
     }
 
-    public void setEyesight(List<String> eyesight) {
+    public void setEyesight(Collection<String> eyesight) {
         this.eyesight = eyesight;
     }
 
-    public List<String> getRefraction() {
+    public Collection<String> getRefraction() {
         return refraction;
     }
 
-    public void setRefraction(List<String> refraction) {
+    public void setRefraction(Collection<String> refraction) {
         this.refraction = refraction;
     }
 

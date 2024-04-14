@@ -1,17 +1,14 @@
 package personal.sun.project.hospital.mysqldb.utils;
 
 import org.apache.commons.math3.util.Pair;
-import personal.sun.project.hospital.entity.AssessResult;
-import personal.sun.project.hospital.entity.ChildInformation;
-import personal.sun.project.hospital.entity.InspectInformation;
+import personal.sun.project.hospital.entity.inspect.AssessResult;
+import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.mysqldb.entity.ChildInfo;
 import personal.sun.project.hospital.mysqldb.entity.InspectInfo;
-import personal.sun.project.hospital.utils.HosipitalUtil;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class EntityUtils {
 
@@ -47,6 +44,16 @@ public class EntityUtils {
     }
 
     public static InspectInfo extractNotExistedInspectInfoAttributeInDB(InspectInfo oldDatum, InspectInfo newDatum) {
+        if (Objects.nonNull(oldDatum.getOther()) && oldDatum.getOther().contains("未参加体检")){
+            InspectInfo clone = newDatum.clone();
+            clone.setId(oldDatum.getId());
+            clone.setChildIdentity(null);
+            clone.setClassName(null);
+            clone.setSchoolName(null);
+            clone.setInspectType(null);
+            return clone;
+        }
+
         InspectInfo inspectInfo = new InspectInfo();
         inspectInfo.setId(oldDatum.getId());
         if (Objects.isNull(oldDatum.getChildIdentity()))
@@ -103,6 +110,8 @@ public class EntityUtils {
             inspectInfo.setRefraction(newDatum.getRefraction());
         if (Objects.isNull(oldDatum.getOther()))
             inspectInfo.setOther(newDatum.getOther());
+        if (Objects.isNull(oldDatum.getEyeSightIlls()))
+            inspectInfo.setEyeSightIlls(oldDatum.getEyeSightIlls());
         return inspectInfo;
     }
 
@@ -149,11 +158,13 @@ public class EntityUtils {
                     inspectInformation.setToothNum(inspectInfo.getToothNum());
                     inspectInformation.setDecayedToothNum(inspectInfo.getDecayedToothNum());
                     if (Objects.nonNull(inspectInfo.getOralIlls()))
-                        inspectInformation.setOralIlls(Arrays.stream(inspectInfo.getOralIlls().split(",")).toList());
+                        inspectInformation.setOralIlls(Arrays.stream(inspectInfo.getOralIlls().split(",")).collect(Collectors.toSet()));
                     if (Objects.nonNull(inspectInfo.getSpirit()))
-                        inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).toList());
+                        inspectInformation.setSpirit(Arrays.stream(inspectInfo.getSpirit().split(",")).collect(Collectors.toSet()));
                     if (Objects.nonNull(inspectInfo.getOther()))
-                        inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).toList());
+                        inspectInformation.setOther(Arrays.stream(inspectInfo.getOther().split(",")).collect(Collectors.toSet()));
+                    if (Objects.nonNull(inspectInfo.getEyeSightIlls()))
+                        inspectInformation.setEyeSightIlls(Arrays.stream(inspectInfo.getEyeSightIlls().split(",")).collect(Collectors.toSet()));
                     inspectInformation.setInspectType(inspectInfo.getInspectType());
                     AssessResult assessResult = new AssessResult();
                     assessResult.setAgeHeight(inspectInfo.getAgeHeight());
@@ -161,9 +172,9 @@ public class EntityUtils {
                     assessResult.setHeightWeight(inspectInfo.getHeightWeight());
                     assessResult.setHb(inspectInfo.getHbEvaluate());
                     if (Objects.nonNull(inspectInfo.getEyesight()))
-                        assessResult.setEyesight(Arrays.stream(inspectInfo.getEyesight().split(",")).toList());
+                        assessResult.setEyesight(Arrays.stream(inspectInfo.getEyesight().split(",")).collect(Collectors.toSet()));
                     if (Objects.nonNull(inspectInfo.getRefraction()))
-                        assessResult.setRefraction(Arrays.stream(inspectInfo.getRefraction().split(",")).toList());
+                        assessResult.setRefraction(Arrays.stream(inspectInfo.getRefraction().split(",")).collect(Collectors.toSet()));
                     inspectInformation.setAssessResult(assessResult);
                     return inspectInformation;
                 }).toList();
@@ -270,6 +281,8 @@ public class EntityUtils {
                         inspectInfo.setSpirit(String.join(",", inspectInformation.getSpirit()));
                     if (Objects.nonNull(inspectInformation.getOther()))
                         inspectInfo.setOther(String.join(",", inspectInformation.getOther()));
+                    if (Objects.nonNull(inspectInformation.getEyeSightIlls()))
+                        inspectInfo.setEyeSightIlls(String.join(",", inspectInformation.getEyeSightIlls()));
                     inspectInfo.setInspectType(inspectInformation.getInspectType());
                     AssessResult assessResult = inspectInformation.getAssessResult();
                     if (Objects.nonNull(assessResult)) {

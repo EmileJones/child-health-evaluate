@@ -1,22 +1,38 @@
 package personal.sun.project.hospital.service;
 
-import java.io.InputStream;
+import personal.sun.project.hospital.entity.patient.Patient;
+import personal.sun.project.hospital.entity.patient.RefractionPatient;
+import personal.sun.project.hospital.entity.statistics.Statistics;
 
-/**
- * @author sunhongfei
- */
+import java.util.Collection;
+import java.util.Map;
+
 public interface IStatisticsService {
     /**
-     * 获取当年的统计文件
+     * 获取当年的统计信息
      *
-     * @return 统计表文件流
+     * @return 统计结果
      */
-    InputStream getStatisticsFile(int year, Long userId);
+    Collection<Statistics> getStatisticsGroupByClass(int year, Long userId);
+
+    /**
+     * 获取当年的统计信息
+     *
+     * @return 统计结果，clazz字段为null
+     */
+    Collection<Statistics> getStatisticsGroupBySchool(int year, Long userId);
 
     /**
      * 获取当年的患病登记表
      *
-     * @return 患病登记表文件流
+     * @return 患病人数，key是学校，value是患病人员信息
      */
-    InputStream getPatientBill(int year, Long userId);
+    Map<String, Collection<Patient>> getPatients(int year, Long userId);
+
+    /**
+     * 获取当年的屈光不正孩童信息
+     *
+     * @return 患病人数，key是学校，value是屈光不正人员信息
+     */
+    Map<String, Collection<RefractionPatient>> getRefractionPatients(int year, Long userId);
 }

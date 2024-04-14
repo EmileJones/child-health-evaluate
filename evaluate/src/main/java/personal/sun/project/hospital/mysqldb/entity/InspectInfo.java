@@ -9,7 +9,7 @@ import java.util.Date;
  * @author sunhongfei
  */
 @Mapper
-public class InspectInfo {
+public class InspectInfo implements Cloneable{
     /**
      * 体检数据唯一id
      */
@@ -98,6 +98,10 @@ public class InspectInfo {
      * 轴位（右）
      */
     private Integer axisR;
+    /**
+     * 视力备注
+     */
+    private String eyeSightIlls;
     /**
      * 其他
      */
@@ -383,6 +387,23 @@ public class InspectInfo {
         this.userId = userId;
     }
 
+    public String getEyeSightIlls() {
+        return eyeSightIlls;
+    }
+
+    public void setEyeSightIlls(String eyeSightIlls) {
+        this.eyeSightIlls = eyeSightIlls;
+    }
+
+    @Override
+    public InspectInfo clone(){
+        try {
+            return (InspectInfo) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     @Override
     public String toString() {
         return "InspectInfo{" +
@@ -390,7 +411,7 @@ public class InspectInfo {
                 ", childId=" + childId +
                 ", childIdentity='" + childIdentity + '\'' +
                 ", userId=" + userId +
-                ", age='" + age + '\'' +
+                ", age=" + age +
                 ", schoolName='" + schoolName + '\'' +
                 ", className='" + className + '\'' +
                 ", height=" + height +
@@ -408,6 +429,7 @@ public class InspectInfo {
                 ", cylR=" + cylR +
                 ", axisL=" + axisL +
                 ", axisR=" + axisR +
+                ", eyeSightIlls='" + eyeSightIlls + '\'' +
                 ", other='" + other + '\'' +
                 ", inspectTime=" + inspectTime +
                 ", inspectType=" + inspectType +
