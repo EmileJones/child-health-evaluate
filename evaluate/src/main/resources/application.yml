@@ -22,5 +22,5 @@ mybatis:
   configuration:
     map-underscore-to-camel-case: true
 hospital:
-  version: 2.3.0
+  version: 2.3.1
   record-path: "records"
