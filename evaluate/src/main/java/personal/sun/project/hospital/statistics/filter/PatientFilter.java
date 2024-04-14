@@ -21,6 +21,9 @@ public class PatientFilter implements ClassificationRule {
         if (Objects.nonNull(inspectInfo.getOralIlls()) && !inspectInfo.getOralIlls().isEmpty())
             return true;
 
+        if (Objects.nonNull(inspectInfo.getOther()) && inspectInfo.getOther().contains("未参加体检"))
+            return false;
+
         AssessResult assessResult = inspectInfo.getAssessResult();
         if (Objects.isNull(assessResult))
             return false;
