@@ -51,16 +51,16 @@ public class SchoolStatisticsWriter implements SheetWriter<Statistics> {
 
     private void writeLine(Statistics datum, Row row) {
         row.createCell(0).setCellValue(datum.getClazz());
-        row.createCell(1).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getShouldBeInspectedNum());
-        row.createCell(2).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getActuallyInspectedNum());
+        row.createCell(1).setCellValue(datum.getBodyStatistics().getShouldBeInspectedNum());
+        row.createCell(2).setCellValue(datum.getBodyStatistics().getActuallyInspectedNum());
 
-        row.createCell(3).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getLowWeightNum());
-        row.createCell(4).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getGrowthRetardationNum());
-        row.createCell(5).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getLowBmiNum());
-        row.createCell(6).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getSuperBmiNum());
-        row.createCell(7).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getExtraSuperBmiNum());
-        row.createCell(8).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getMildAnemiaNum());
-        row.createCell(9).setCellValue(datum.getUnderSevenYearsOldBodyStatistics().getModerateToSevereAnemiaNum());
+        row.createCell(3).setCellValue(datum.getBodyStatistics().getLowWeightNum());
+        row.createCell(4).setCellValue(datum.getBodyStatistics().getGrowthRetardationNum());
+        row.createCell(5).setCellValue(datum.getBodyStatistics().getLowBmiNum());
+        row.createCell(6).setCellValue(datum.getBodyStatistics().getSuperBmiNum());
+        row.createCell(7).setCellValue(datum.getBodyStatistics().getExtraSuperBmiNum());
+        row.createCell(8).setCellValue(datum.getBodyStatistics().getMildAnemiaNum());
+        row.createCell(9).setCellValue(datum.getBodyStatistics().getModerateToSevereAnemiaNum());
 
         row.createCell(10).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getShouldBeInspectedNum());
         row.createCell(11).setCellValue(datum.getUnderFiveYearsOldBodyStatistics().getActuallyInspectedNum());
@@ -76,17 +76,17 @@ public class SchoolStatisticsWriter implements SheetWriter<Statistics> {
         row.createCell(20).setCellValue(datum.getOralStatusStatistics().getHaveDecayedToothNum());
         row.createCell(21).setCellValue(datum.getOralStatusStatistics().getOtherNum());
 
-        row.createCell(22).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getShouldBeInspectedNum());
-        row.createCell(23).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getEyesightInspectNum());
-        row.createCell(24).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getRefractionInspectNum());
-        row.createCell(25).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getHypopsiaNum());
-        row.createCell(26).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getGreatGapEyesightNum());
-        row.createCell(27).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getShortsightednessNum());
-        row.createCell(28).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getLongsightednessNum());
-        row.createCell(29).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getAstigmatismNum());
-        row.createCell(30).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getGreatGapRefractionNum());
-        row.createCell(31).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getDeficiencyStoreOfLongsightednessNum());
-        row.createCell(32).setCellValue(datum.getUnderSevenYearsOldVisionStatusStatistics().getOtherVisionIllsNum());
+        row.createCell(22).setCellValue(datum.getVisionStatusStatistics().getShouldBeInspectedNum());
+        row.createCell(23).setCellValue(datum.getVisionStatusStatistics().getEyesightInspectNum());
+        row.createCell(24).setCellValue(datum.getVisionStatusStatistics().getRefractionInspectNum());
+        row.createCell(25).setCellValue(datum.getVisionStatusStatistics().getHypopsiaNum());
+        row.createCell(26).setCellValue(datum.getVisionStatusStatistics().getGreatGapEyesightNum());
+        row.createCell(27).setCellValue(datum.getVisionStatusStatistics().getShortsightednessNum());
+        row.createCell(28).setCellValue(datum.getVisionStatusStatistics().getLongsightednessNum());
+        row.createCell(29).setCellValue(datum.getVisionStatusStatistics().getAstigmatismNum());
+        row.createCell(30).setCellValue(datum.getVisionStatusStatistics().getGreatGapRefractionNum());
+        row.createCell(31).setCellValue(datum.getVisionStatusStatistics().getDeficiencyStoreOfLongsightednessNum());
+        row.createCell(32).setCellValue(datum.getVisionStatusStatistics().getOtherVisionIllsNum());
 
         row.createCell(33).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getShouldBeInspectedNum());
         row.createCell(34).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getEyesightInspectNum());

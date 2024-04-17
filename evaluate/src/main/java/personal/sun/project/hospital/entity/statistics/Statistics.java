@@ -4,20 +4,20 @@ public class Statistics {
     private Integer year;
     private String school;
     private String clazz;
-    private BodyStatusStatistics underSevenYearsOldBodyStatistics;
-    private BodyStatusStatistics underFiveYearsOldBodyStatistics;
+    private BodyStatusStatistics bodyStatistics;
     private SpiritStatusStatistics spiritStatusStatistics;
     private OralStatusStatistics oralStatusStatistics;
-    private VisionStatusStatistics underSevenYearsOldVisionStatusStatistics;
-    private VisionStatusStatistics betweenSixAndSevenYearsOldVisionStatusStatistics;
+    private VisionStatusStatistics visionStatusStatistics;
     private OtherIllsStatistics otherIllsStatistics;
+    private BodyStatusStatistics underFiveYearsOldBodyStatistics;
+    private VisionStatusStatistics betweenSixAndSevenYearsOldVisionStatusStatistics;
 
-    public BodyStatusStatistics getUnderSevenYearsOldBodyStatistics() {
-        return underSevenYearsOldBodyStatistics;
+    public BodyStatusStatistics getBodyStatistics() {
+        return bodyStatistics;
     }
 
-    public void setUnderSevenYearsOldBodyStatistics(BodyStatusStatistics underSevenYearsOldBodyStatistics) {
-        this.underSevenYearsOldBodyStatistics = underSevenYearsOldBodyStatistics;
+    public void setBodyStatistics(BodyStatusStatistics bodyStatistics) {
+        this.bodyStatistics = bodyStatistics;
     }
 
     public BodyStatusStatistics getUnderFiveYearsOldBodyStatistics() {
@@ -44,12 +44,12 @@ public class Statistics {
         this.oralStatusStatistics = oralStatusStatistics;
     }
 
-    public VisionStatusStatistics getUnderSevenYearsOldVisionStatusStatistics() {
-        return underSevenYearsOldVisionStatusStatistics;
+    public VisionStatusStatistics getVisionStatusStatistics() {
+        return visionStatusStatistics;
     }
 
-    public void setUnderSevenYearsOldVisionStatusStatistics(VisionStatusStatistics underSevenYearsOldVisionStatusStatistics) {
-        this.underSevenYearsOldVisionStatusStatistics = underSevenYearsOldVisionStatusStatistics;
+    public void setVisionStatusStatistics(VisionStatusStatistics visionStatusStatistics) {
+        this.visionStatusStatistics = visionStatusStatistics;
     }
 
     public VisionStatusStatistics getBetweenSixAndSevenYearsOldVisionStatusStatistics() {
@@ -98,11 +98,11 @@ public class Statistics {
                 "year=" + year +
                 ", school='" + school + '\'' +
                 ", clazz='" + clazz + '\'' +
-                ", underSevenYearsOldBodyStatistics=" + underSevenYearsOldBodyStatistics +
+                ", underSevenYearsOldBodyStatistics=" + bodyStatistics +
                 ", underFiveYearsOldBodyStatistics=" + underFiveYearsOldBodyStatistics +
                 ", spiritStatusStatistics=" + spiritStatusStatistics +
                 ", oralStatusStatistics=" + oralStatusStatistics +
-                ", underSevenYearsOldVisionStatusStatistics=" + underSevenYearsOldVisionStatusStatistics +
+                ", underSevenYearsOldVisionStatusStatistics=" + visionStatusStatistics +
                 ", underFiveYearsOldVisionStatusStatistics=" + betweenSixAndSevenYearsOldVisionStatusStatistics +
                 ", otherIllsStatistics=" + otherIllsStatistics +
                 '}';

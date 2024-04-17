@@ -38,10 +38,17 @@ public class PatientsWriter implements SheetWriter<Patient> {
         ExcelUtil.copySheet(originSheet, targetSheet, targetWorkbook);
         Patient first = data.iterator().next();
         writeTitle(targetSheet, DateUtil.getYear(first.getInspectTime()), first.getSchoolName());
+
+        CellStyle cellStyle = targetWorkbook.createCellStyle();
+        cellStyle.setBorderBottom(BorderStyle.THIN);
+        cellStyle.setBorderTop(BorderStyle.THIN);
+        cellStyle.setBorderLeft(BorderStyle.THIN);
+        cellStyle.setBorderRight(BorderStyle.THIN);
+
         int line = 3;
         for (Patient p : data) {
             Row row = targetSheet.createRow(line);
-            writeDatumInRow(row, p);
+            writeDatumInRow(row, p, cellStyle);
             line++;
         }
     }
@@ -51,44 +58,48 @@ public class PatientsWriter implements SheetWriter<Patient> {
         titleCell.setCellValue(String.format(titleCell.getStringCellValue(), year, schoolName));
     }
 
-    private void writeDatumInRow(Row row, Patient patient) {
-        row.createCell(0).setCellValue(DateUtil.formatDate(patient.getInspectTime()));
-        row.createCell(2).setCellValue(HosipitalUtil.ageToString(patient.getAgeMonth()));
-        row.createCell(3).setCellValue(patient.getClassName());
-        row.createCell(4).setCellValue(patient.getName());
-        row.createCell(5).setCellValue(patient.getGender().toString());
-        row.createCell(6).setCellValue(patient.getNationality());
-        row.createCell(7).setCellValue(patient.getIdentity());
-        row.createCell(8).setCellValue(patient.getDomicile());
-        row.createCell(9).setCellValue(patient.getHomeAddress());
-        row.createCell(10).setCellValue(patient.getFatherName());
-        row.createCell(11).setCellValue(patient.getMotherName());
-        row.createCell(12).setCellValue(patient.getPhone());
+    private void writeDatumInRow(Row row, Patient patient, CellStyle cellStyle) {
+        for (int i = 0; i <= 25; i++)
+            row.createCell(i).setCellStyle(cellStyle);
+
+
+        row.getCell(0).setCellValue(DateUtil.formatDate(patient.getInspectTime()));
+        row.getCell(2).setCellValue(HosipitalUtil.ageToString(patient.getAgeMonth()));
+        row.getCell(3).setCellValue(patient.getClassName());
+        row.getCell(4).setCellValue(patient.getName());
+        row.getCell(5).setCellValue(patient.getGender().toString());
+        row.getCell(6).setCellValue(patient.getNationality());
+        row.getCell(7).setCellValue(patient.getIdentity());
+        row.getCell(8).setCellValue(patient.getDomicile());
+        row.getCell(9).setCellValue(patient.getHomeAddress());
+        row.getCell(10).setCellValue(patient.getFatherName());
+        row.getCell(11).setCellValue(patient.getMotherName());
+        row.getCell(12).setCellValue(patient.getPhone());
         if (Objects.nonNull(patient.getRegistration()))
-            row.createCell(13).setCellValue(patient.getRegistration().toString());
+            row.getCell(13).setCellValue(patient.getRegistration().toString());
         if (Objects.nonNull(patient.getHeight()))
-            row.createCell(14).setCellValue(patient.getHeight());
+            row.getCell(14).setCellValue(patient.getHeight());
         if (Objects.nonNull(patient.getWeight()))
-            row.createCell(15).setCellValue(patient.getWeight());
+            row.getCell(15).setCellValue(patient.getWeight());
         if (Objects.nonNull(patient.getToothNum()))
-            row.createCell(16).setCellValue(patient.getToothNum());
+            row.getCell(16).setCellValue(patient.getToothNum());
         if (Objects.nonNull(patient.getDecayedToothNum()))
-            row.createCell(17).setCellValue(patient.getDecayedToothNum());
+            row.getCell(17).setCellValue(patient.getDecayedToothNum());
         if (Objects.nonNull(patient.getOralIlls()))
-            row.createCell(18).setCellValue(String.join(", ", patient.getOralIlls()));
+            row.getCell(18).setCellValue(String.join(", ", patient.getOralIlls()));
         if (Objects.nonNull(patient.getSpirit()))
-            row.createCell(19).setCellValue(String.join(", ", patient.getSpirit()));
+            row.getCell(19).setCellValue(String.join(", ", patient.getSpirit()));
         if (Objects.nonNull(patient.getHb()))
-            row.createCell(20).setCellValue(patient.getHb());
+            row.getCell(20).setCellValue(patient.getHb());
         if (Objects.nonNull(patient.getAgeHeight()))
-            row.createCell(21).setCellValue(patient.getAgeHeight());
+            row.getCell(21).setCellValue(patient.getAgeHeight());
         if (Objects.nonNull(patient.getAgeHeight()))
-            row.createCell(22).setCellValue(patient.getAgeWeight());
+            row.getCell(22).setCellValue(patient.getAgeWeight());
         if (Objects.nonNull(patient.getHeightWeight()))
-            row.createCell(23).setCellValue(patient.getHeightWeight());
+            row.getCell(23).setCellValue(patient.getHeightWeight());
         if (Objects.nonNull(patient.getHbEvaluate()))
-            row.createCell(24).setCellValue(patient.getHbEvaluate());
+            row.getCell(24).setCellValue(patient.getHbEvaluate());
         if (Objects.nonNull(patient.getOther()))
-            row.createCell(25).setCellValue(String.join(", ", patient.getOther()));
+            row.getCell(25).setCellValue(String.join(", ", patient.getOther()));
     }
 }

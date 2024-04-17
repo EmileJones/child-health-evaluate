@@ -7,15 +7,9 @@ import org.springframework.stereotype.Service;
 import personal.sun.project.hospital.entity.statistics.Statistics;
 import personal.sun.project.hospital.service.IStatisticsFileService;
 import personal.sun.project.hospital.service.IStatisticsService;
-import personal.sun.project.hospital.statistics.sheetwriter.AllStatisticsWriter;
-import personal.sun.project.hospital.statistics.sheetwriter.PatientsWriter;
-import personal.sun.project.hospital.statistics.sheetwriter.RefractionPatientsWriter;
-import personal.sun.project.hospital.statistics.sheetwriter.SchoolStatisticsWriter;
-import personal.sun.project.hospital.thread.ThreadPool;
+import personal.sun.project.hospital.statistics.sheetwriter.*;
 
-import java.io.InputStream;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
 import java.util.stream.Collectors;
 
@@ -34,10 +28,10 @@ public class StatisticsFileService implements IStatisticsFileService {
         statisticsService.getStatisticsGroupByClass(year, userId)
                 .stream()
                 .collect(Collectors.groupingBy(Statistics::getSchool))
-                .forEach((key, value) -> excelWriter.register(key + year, new SchoolStatisticsWriter(), value));
+                .forEach((key, value) -> excelWriter.register(key + year, new SchoolStatisticsWriterV2(), value));
 
         excelWriter.register("总计",
-                new AllStatisticsWriter(),
+                new AllStatisticsWriterV2(),
                 statisticsService.getStatisticsGroupBySchool(year, userId));
 
         return excelWriter.getWorkbook();

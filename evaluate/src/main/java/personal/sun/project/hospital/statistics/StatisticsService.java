@@ -87,13 +87,12 @@ public class StatisticsService implements IStatisticsService {
         statistics.setYear(year);
         statistics.setSchool(school);
         statistics.setClazz(clazz);
-        ClassificationRule underSevenYearsOldFilter = new UnderSevenYearsOldFilter();
         ClassificationRule inRangeFilter = new InRangeFilter();
         ClassificationRule underFiveYearsOldFilter = new UnderFiveYearsOldFilter();
         Future<Boolean> submit1 = ThreadPool.submit(() -> {
-            statistics.setUnderSevenYearsOldBodyStatistics(
+            statistics.setBodyStatistics(
                     statisticsMath.gatherBodyStatusStatistics(
-                            data.stream().filter(datum -> underSevenYearsOldFilter.judge(datum) && inRangeFilter.judge(datum)).collect(Collectors.toList())
+                            data.stream().filter(inRangeFilter::judge).collect(Collectors.toList())
                     )
             );
             return true;
@@ -109,7 +108,7 @@ public class StatisticsService implements IStatisticsService {
         Future<Boolean> submit3 = ThreadPool.submit(() -> {
             statistics.setOralStatusStatistics(
                     statisticsMath.gatherOralStatusStatistics(
-                            data.stream().filter(datum -> underSevenYearsOldFilter.judge(datum) && inRangeFilter.judge(datum)).collect(Collectors.toList())
+                            data.stream().filter(inRangeFilter::judge).collect(Collectors.toList())
                     )
             );
             return true;
@@ -117,16 +116,14 @@ public class StatisticsService implements IStatisticsService {
         Future<Boolean> submit4 = ThreadPool.submit(() -> {
             statistics.setSpiritStatusStatistics(
                     statisticsMath.gatherAbnormalSpiritStatistics(
-                            data.stream().filter(datum -> underSevenYearsOldFilter.judge(datum) && inRangeFilter.judge(datum)).collect(Collectors.toList())
+                            data.stream().filter(inRangeFilter::judge).collect(Collectors.toList())
                     )
             );
             return true;
         });
         Future<Boolean> submit5 = ThreadPool.submit(() -> {
-            statistics.setUnderSevenYearsOldVisionStatusStatistics(
-                    statisticsMath.gatherVisionStatusStatistics(
-                            data.stream().filter(underSevenYearsOldFilter::judge).collect(Collectors.toList())
-                    )
+            statistics.setVisionStatusStatistics(
+                    statisticsMath.gatherVisionStatusStatistics(data)
             );
             return true;
         });
@@ -140,18 +137,14 @@ public class StatisticsService implements IStatisticsService {
         });
         Future<Boolean> submit7 = ThreadPool.submit(() -> {
             statistics.setOtherIllsStatistics(
-                    statisticsMath.gatherOtherIllsStatistics(
-                            data.stream().filter(underSevenYearsOldFilter::judge).collect(Collectors.toList())
-                    )
+                    statisticsMath.gatherOtherIllsStatistics(data)
             );
             return true;
         });
 
         try {
             boolean b = submit7.get() && submit6.get() && submit5.get() && submit4.get() && submit3.get() && submit2.get() && submit1.get();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        } catch (ExecutionException e) {
+        } catch (InterruptedException | ExecutionException e) {
             throw new RuntimeException(e);
         }
         return statistics;
