@@ -99,9 +99,9 @@ public class AllStatisticsWriterV2 implements SheetWriter<Statistics> {
 
         row.createCell(36).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getShouldBeInspectedNum());
         row.createCell(37).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getEyesightInspectNum());
-        row.createCell(38).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getRefractionInspectNum());
-        row.createCell(39).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getHypopsiaNum());
-        row.createCell(40).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getGreatGapEyesightNum());
+        row.createCell(38).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getHypopsiaNum());
+        row.createCell(39).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getGreatGapEyesightNum());
+        row.createCell(40).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getRefractionInspectNum());
         row.createCell(41).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getShortsightednessNum());
         row.createCell(42).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getLongsightednessNum());
         row.createCell(43).setCellValue(datum.getBetweenSixAndSevenYearsOldVisionStatusStatistics().getAstigmatismNum());
