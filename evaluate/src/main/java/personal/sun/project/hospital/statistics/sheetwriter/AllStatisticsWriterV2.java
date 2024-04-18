@@ -75,9 +75,9 @@ public class AllStatisticsWriterV2 implements SheetWriter<Statistics> {
 
         row.createCell(13).setCellValue(datum.getVisionStatusStatistics().getShouldBeInspectedNum());
         row.createCell(14).setCellValue(datum.getVisionStatusStatistics().getEyesightInspectNum());
-        row.createCell(15).setCellValue(datum.getVisionStatusStatistics().getRefractionInspectNum());
-        row.createCell(16).setCellValue(datum.getVisionStatusStatistics().getHypopsiaNum());
-        row.createCell(17).setCellValue(datum.getVisionStatusStatistics().getGreatGapEyesightNum());
+        row.createCell(15).setCellValue(datum.getVisionStatusStatistics().getHypopsiaNum());
+        row.createCell(16).setCellValue(datum.getVisionStatusStatistics().getGreatGapEyesightNum());
+        row.createCell(17).setCellValue(datum.getVisionStatusStatistics().getRefractionInspectNum());
         row.createCell(18).setCellValue(datum.getVisionStatusStatistics().getShortsightednessNum());
         row.createCell(19).setCellValue(datum.getVisionStatusStatistics().getLongsightednessNum());
         row.createCell(20).setCellValue(datum.getVisionStatusStatistics().getAstigmatismNum());
