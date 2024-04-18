@@ -78,9 +78,9 @@ public class PatientsWriter implements SheetWriter<Patient> {
         if (Objects.nonNull(patient.getRegistration()))
             row.getCell(13).setCellValue(patient.getRegistration().toString());
         if (Objects.nonNull(patient.getHeight()))
-            row.getCell(14).setCellValue(patient.getHeight());
+            row.getCell(14).setCellValue(String.format("%.1f", patient.getHeight()));
         if (Objects.nonNull(patient.getWeight()))
-            row.getCell(15).setCellValue(patient.getWeight());
+            row.getCell(15).setCellValue(String.format("%.1f", patient.getWeight()));
         if (Objects.nonNull(patient.getToothNum()))
             row.getCell(16).setCellValue(patient.getToothNum());
         if (Objects.nonNull(patient.getDecayedToothNum()))

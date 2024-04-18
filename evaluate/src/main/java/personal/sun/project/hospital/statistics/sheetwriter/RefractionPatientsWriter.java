@@ -131,19 +131,19 @@ public class RefractionPatientsWriter implements SheetWriter<RefractionPatient> 
         downRow.getCell(14).setCellValue("R");
 
         if (Objects.nonNull(refractionPatient.getNakedEyeVisionL()))
-            upRow.getCell(15).setCellValue(refractionPatient.getNakedEyeVisionL());
+            upRow.getCell(15).setCellValue(String.format("%.1f", refractionPatient.getNakedEyeVisionL()));
         if (Objects.nonNull(refractionPatient.getNakedEyeVisionR()))
-            downRow.getCell(15).setCellValue(refractionPatient.getNakedEyeVisionR());
+            downRow.getCell(15).setCellValue(String.format("%.1f", refractionPatient.getNakedEyeVisionR()));
 
         if (Objects.nonNull(refractionPatient.getSphL()))
-            upRow.getCell(16).setCellValue(refractionPatient.getSphL());
+            upRow.getCell(16).setCellValue(String.format("%.2f", refractionPatient.getSphL()));
         if (Objects.nonNull(refractionPatient.getSphR()))
-            downRow.getCell(16).setCellValue(refractionPatient.getSphR());
+            downRow.getCell(16).setCellValue(String.format("%.2f", refractionPatient.getSphR()));
 
         if (Objects.nonNull(refractionPatient.getCylL()))
-            upRow.getCell(17).setCellValue(refractionPatient.getCylL());
+            upRow.getCell(17).setCellValue(String.format("%.2f", refractionPatient.getCylL()));
         if (Objects.nonNull(refractionPatient.getCylR()))
-            downRow.getCell(17).setCellValue(refractionPatient.getCylR());
+            downRow.getCell(17).setCellValue(String.format("%.2f", refractionPatient.getCylR()));
 
         if (Objects.nonNull(refractionPatient.getAxisL()))
             upRow.getCell(18).setCellValue(refractionPatient.getAxisL());

@@ -135,6 +135,8 @@ public class EntityUtils {
         childInformation.setFatherName(childInfo.getFatherName());
         childInformation.setMotherName(childInfo.getMotherName());
         childInformation.setGender(childInfo.getGender());
+        childInformation.setRegistration(childInfo.getRegistration());
+        childInformation.setDomicile(childInfo.getDomicile());
         List<InspectInformation> inspectInformationList = inspectInfos
                 .stream()
                 .map(inspectInfo -> {

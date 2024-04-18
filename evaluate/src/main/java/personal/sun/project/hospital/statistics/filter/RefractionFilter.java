@@ -17,14 +17,19 @@ public class RefractionFilter implements ClassificationRule {
             return true;
 
         AssessResult assessResult = inspectInfo.getAssessResult();
-        if (Objects.isNull(assessResult))
+        if (Objects.isNull(assessResult) || Objects.isNull(assessResult.getRefraction()) || assessResult.getRefraction().isEmpty())
             return false;
 
-        if (Objects.nonNull(assessResult.getRefraction()) &&
-                !assessResult.getRefraction().isEmpty() &&
-                !assessResult.getRefraction().contains("zc"))
+        Collection<String> refraction = assessResult.getRefraction();
+
+        if (refraction.size() > 1)
             return true;
 
-        return false;
+        String first = refraction.iterator().next();
+
+        if ("zc".equals(first) || first.contains("远视储备不足"))
+            return false;
+
+        return true;
     }
 }
