@@ -31,19 +31,29 @@ public class DateRule implements ValidRule {
         for (int i = 3; i < sheet.getPhysicalNumberOfRows(); i += 2) {
 
             Row rowUp = sheet.getRow(i);
-            Row rowDown = sheet.getRow(i + 1);
+            Row rowDown = sheet.getRow(i);
 
-            if (!InspectExcelUtil.haveChildInformation(rowUp))
-                continue;
-
-            requireDate(rowUp, nowYear, invalidCells);
+            if (InspectExcelUtil.haveInspectData(rowUp, rowDown))
+                requireDate(rowUp, nowYear, invalidCells);
+            else
+                requireEmpty(rowUp, invalidCells);
         }
+    }
+
+    private boolean requireEmpty(Row row, List<InvalidCoordinate> invalidCells) {
+        Cell cell = row.getCell(0);
+        if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
+            return true;
+        invalidCells.add(new InvalidCoordinate(cell, "日期应该为空"));
+        return false;
     }
 
     private boolean requireDate(Row row, int nowYear, List<InvalidCoordinate> invalidCells) {
         Cell cell = row.getCell(0);
-        if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
-            return true;
+        if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType())) {
+            invalidCells.add(new InvalidCoordinate(cell, "日期不能为空"));
+            return false;
+        }
 
         if (!CellType.NUMERIC.equals(cell.getCellType()) && !CellType.STRING.equals(cell.getCellType())) {
             invalidCells.add(new InvalidCoordinate(cell, "非法的日期格式"));
