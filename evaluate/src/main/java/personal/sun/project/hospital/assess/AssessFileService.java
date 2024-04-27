@@ -41,7 +41,6 @@ public class AssessFileService implements IAssessFileService {
 
     @Override
     public Workbook assessFile(InputStream excelInputStream, Long userId) {
-        excelInputStream = new BufferedInputStream(excelInputStream);
         Workbook workbook;
         try {
             workbook = WorkbookFactory.create(excelInputStream);
@@ -81,7 +80,10 @@ public class AssessFileService implements IAssessFileService {
             Row upRow = sheet.getRow(i);
             if (ExcelUtil.isEmptyRow(upRow))
                 continue;
-            String identity = upRow.getCell(6).getStringCellValue();
+            Cell identityCell = upRow.getCell(6);
+            if (Objects.isNull(identityCell))
+                continue;
+            String identity = identityCell.getStringCellValue();
             ChildInformation childInformation = identityMapChildInformation.get(identity);
             if (Objects.isNull(childInformation))
                 continue;

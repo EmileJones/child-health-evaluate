@@ -2,6 +2,7 @@ package personal.sun.project.hospital.webserver.interceptor;
 
 import com.auth0.jwt.exceptions.JWTVerificationException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.servlet.HandlerInterceptor;
 import personal.sun.project.hospital.entity.User;
 import personal.sun.project.hospital.webserver.authenticate.context.AuthenticateContextHolder;
@@ -17,6 +18,8 @@ import java.util.Objects;
 public class TokenInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        response.setCharacterEncoding("UTF-8");
 
         if (request.getMethod().equals("OPTIONS")) {
             response.setStatus(jakarta.servlet.http.HttpServletResponse.SC_OK);

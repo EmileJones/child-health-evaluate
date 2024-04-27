@@ -15,7 +15,7 @@ public class HosipitalUtil {
             return null;
         Integer year = month / 12;
         month = month % 12;
-        return String.format("%02d年%02d月", year, month);
+        return String.format("%02d岁%02d月", year, month);
     }
 
     public static Integer stringToAge(String ageString) {

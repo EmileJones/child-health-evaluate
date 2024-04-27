@@ -95,11 +95,11 @@ public class ChildrenMysqlService implements IChildrenDBService {
                 .toList();
         List<ChildInfo> childInfos = pairs
                 .stream()
-                .map(Pair::getFirst
-                ).toList();
+                .map(Pair::getFirst)
+                .toList();
 
 
-        Map<String, Long> identityToId = saveChildInfosAndReturnIdentityToIdMap(childInfos);
+        Map<String, Long> identityToId = saveChildInfosAndReturnIdentityToIdMap(childInfos, userId);
 
         List<InspectInfo> inspectInfos = pairs
                 .stream()
@@ -109,11 +109,11 @@ public class ChildrenMysqlService implements IChildrenDBService {
                     inspectInfo.setChildId(identityToId.get(inspectInfo.getChildIdentity()));
                 })
                 .toList();
-        saveInspectInfos(inspectInfos);
+        saveInspectInfos(inspectInfos, userId);
 
     }
 
-    private Map<String, ChildInfo> getChildInfoWhichIsExistInDB(List<ChildInfo> data) {
+    private Map<String, ChildInfo> getChildInfoWhichIsExistInDB(List<ChildInfo> data, Long userId) {
         List<String> identities = data.stream()
                 .map(ChildInfo::getIdentity)
                 .toList();
@@ -122,13 +122,14 @@ public class ChildrenMysqlService implements IChildrenDBService {
                 .collect(Collectors.toMap(ChildInfo::getIdentity, childInfo -> childInfo));
     }
 
-    private Map<String, Long> saveChildInfosAndReturnIdentityToIdMap(List<ChildInfo> childInfos) {
+    private Map<String, Long> saveChildInfosAndReturnIdentityToIdMap(List<ChildInfo> childInfos, Long userId) {
         Map<String, ChildInfo> childInfoMapWhichIsExistInDB;
         List<ChildInfo> childInfoWhichNotExistInDB;
         synchronized (childInfoMapper) {
             List<String> identities = childInfos.stream()
                     .map(ChildInfo::getIdentity)
                     .toList();
+
             childInfoMapWhichIsExistInDB = childInfoMapper.selectByChildIdentities(identities)
                     .stream()
                     .collect(Collectors.toMap(ChildInfo::getIdentity, childInfo -> childInfo));
@@ -152,13 +153,14 @@ public class ChildrenMysqlService implements IChildrenDBService {
                 .collect(Collectors.toMap(ChildInfo::getIdentity, ChildInfo::getId));
     }
 
-    private void saveInspectInfos(List<InspectInfo> inspectInfoList) {
+    private void saveInspectInfos(List<InspectInfo> inspectInfoList, final Long userId) {
         synchronized (inspectInfoMapper) {
             List<InspectInfo> conditions = inspectInfoList.stream()
                     .map(inspectInfo -> {
                         InspectInfo condition = new InspectInfo();
                         condition.setInspectTime(inspectInfo.getInspectTime());
                         condition.setChildIdentity(inspectInfo.getChildIdentity());
+                        condition.setUserId(userId);
                         return condition;
                     })
                     .toList();

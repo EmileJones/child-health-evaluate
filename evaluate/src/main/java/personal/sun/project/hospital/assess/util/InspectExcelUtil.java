@@ -16,10 +16,15 @@ public class InspectExcelUtil {
             if (!ExcelUtil.isEmptyCell(upRow.getCell(j)))
                 return true;
         }
+
         if (haveInsightData(upRow, downRow))
             return true;
-        if (!ExcelUtil.isEmptyCell(upRow.getCell(31)))
-            return true;
+
+        for (int j = 31; j <= 32; j++) {
+            if (!ExcelUtil.isEmptyCell(upRow.getCell(j)))
+                return true;
+        }
+
         return false;
     }
 
