@@ -127,28 +127,28 @@ public class RefractionPatientsWriter implements SheetWriter<RefractionPatient> 
             upRow.getCell(13).setCellValue(refractionPatient.getRegistration().toString());
 
 
-        upRow.getCell(14).setCellValue("L");
-        downRow.getCell(14).setCellValue("R");
+        downRow.getCell(14).setCellValue("L");
+        upRow.getCell(14).setCellValue("R");
 
         if (Objects.nonNull(refractionPatient.getNakedEyeVisionL()))
-            upRow.getCell(15).setCellValue(String.format("%.1f", refractionPatient.getNakedEyeVisionL()));
+            downRow.getCell(15).setCellValue(String.format("%.1f", refractionPatient.getNakedEyeVisionL()));
         if (Objects.nonNull(refractionPatient.getNakedEyeVisionR()))
-            downRow.getCell(15).setCellValue(String.format("%.1f", refractionPatient.getNakedEyeVisionR()));
+            upRow.getCell(15).setCellValue(String.format("%.1f", refractionPatient.getNakedEyeVisionR()));
 
         if (Objects.nonNull(refractionPatient.getSphL()))
-            upRow.getCell(16).setCellValue(String.format("%.2f", refractionPatient.getSphL()));
+            downRow.getCell(16).setCellValue(String.format("%.2f", refractionPatient.getSphL()));
         if (Objects.nonNull(refractionPatient.getSphR()))
-            downRow.getCell(16).setCellValue(String.format("%.2f", refractionPatient.getSphR()));
+            upRow.getCell(16).setCellValue(String.format("%.2f", refractionPatient.getSphR()));
 
         if (Objects.nonNull(refractionPatient.getCylL()))
-            upRow.getCell(17).setCellValue(String.format("%.2f", refractionPatient.getCylL()));
+            downRow.getCell(17).setCellValue(String.format("%.2f", refractionPatient.getCylL()));
         if (Objects.nonNull(refractionPatient.getCylR()))
-            downRow.getCell(17).setCellValue(String.format("%.2f", refractionPatient.getCylR()));
+            upRow.getCell(17).setCellValue(String.format("%.2f", refractionPatient.getCylR()));
 
         if (Objects.nonNull(refractionPatient.getAxisL()))
-            upRow.getCell(18).setCellValue(refractionPatient.getAxisL());
+            downRow.getCell(18).setCellValue(refractionPatient.getAxisL());
         if (Objects.nonNull(refractionPatient.getAxisR()))
-            downRow.getCell(18).setCellValue(refractionPatient.getAxisR());
+            upRow.getCell(18).setCellValue(refractionPatient.getAxisR());
 
         sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 19, 19));
         if (Objects.nonNull(refractionPatient.getEyesight()))
