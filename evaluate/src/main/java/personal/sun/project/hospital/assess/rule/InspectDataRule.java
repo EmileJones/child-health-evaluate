@@ -22,7 +22,7 @@ public class InspectDataRule implements ValidRule {
         if (invalidCells.isEmpty())
             return;
 
-        throw new IllegalExcelFormatException("体检数据格式错误", invalidCells);
+        throw new IllegalExcelFormatException("体检数据错误", invalidCells);
     }
 
     private void checkSheet(Sheet sheet, List<InvalidCoordinate> invalidCells) {

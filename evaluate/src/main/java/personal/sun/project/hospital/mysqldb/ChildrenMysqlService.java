@@ -1,6 +1,7 @@
 package personal.sun.project.hospital.mysqldb;
 
 import org.apache.commons.math3.util.Pair;
+import org.joda.time.DateTime;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
@@ -165,10 +166,10 @@ public class ChildrenMysqlService implements IChildrenDBService {
                     })
                     .toList();
 
-            Map<Pair<String, Date>, InspectInfo> existedData = inspectInfoMapper.selectByChildIdentityAndInspectTime(conditions)
+            Map<Pair<String, Integer>, InspectInfo> existedData = inspectInfoMapper.selectByChildIdentityAndInspectTime(conditions)
                     .stream()
                     .collect(Collectors.toMap(
-                                    info -> Pair.create(info.getChildIdentity(), info.getInspectTime())
+                                    info -> Pair.create(info.getChildIdentity(), new DateTime(info.getInspectTime()).getYear())
                                     , info -> info
                             )
                     );
@@ -179,19 +180,15 @@ public class ChildrenMysqlService implements IChildrenDBService {
             });
 
             List<InspectInfo> dataThatNotInDB = inspectInfoList.stream()
-                    .filter(info -> !existedData.containsKey(Pair.create(info.getChildIdentity(), info.getInspectTime())) &&
-                            !existedData.containsKey(Pair.create(info.getChildIdentity(), DateUtil.parse(DateUtil.getYear(info.getInspectTime()) + "/01/01"))))
+                    .filter(info -> !existedData.containsKey(Pair.create(info.getChildIdentity(), new DateTime(info.getInspectTime()).getYear())))
                     .toList();
             if (!dataThatNotInDB.isEmpty())
                 inspectInfoMapper.insert(dataThatNotInDB);
 
             inspectInfoList.stream()
-                    .filter(info -> existedData.containsKey(Pair.create(info.getChildIdentity(), info.getInspectTime())) ||
-                            existedData.containsKey(Pair.create(info.getChildIdentity(), DateUtil.parse(DateUtil.getYear(info.getInspectTime()) + "/01/01"))))
+                    .filter(info -> existedData.containsKey(Pair.create(info.getChildIdentity(), new DateTime(info.getInspectTime()).getYear())))
                     .map(datum -> {
-                        InspectInfo oldDatum = existedData.get(Pair.create(datum.getChildIdentity(), datum.getInspectTime()));
-                        if (Objects.isNull(oldDatum))
-                            oldDatum = existedData.get(Pair.create(datum.getChildIdentity(), DateUtil.parse(DateUtil.getYear(datum.getInspectTime()) + "/01/01")));
+                        InspectInfo oldDatum = existedData.get(Pair.create(datum.getChildIdentity(), new DateTime(datum.getInspectTime()).getYear()));
                         return EntityUtils.extractNotExistedInspectInfoAttributeInDB(oldDatum, datum);
                     })
                     .filter(datum -> !EntityUtils.isEmptyExceptId(datum))
