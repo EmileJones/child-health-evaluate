@@ -81,11 +81,14 @@
     <select id="selectByChildIdentityAndInspectTime"
             parameterType="personal.sun.project.hospital.mysqldb.entity.InspectInfo"
             resultMap="inspectInfoResultMap">
-        select * from `inspect_info` where (`child_identity`, `inspect_time`) in
-        <foreach collection="conditions" item="condition" open="(" separator="," close=")">
-            (#{condition.childIdentity}, #{condition.inspectTime}),
-            (#{condition.childIdentity}, STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-01', '-01'), '%Y-%m-%d'))
-        </foreach>
+        select * from `inspect_info`
+        <where>
+            <foreach collection="conditions" item="condition" separator=" or ">
+                `child_identity` = #{condition.childIdentity} and `inspect_time` between
+                STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-01', '-01') and
+                STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-12', '-31')
+            </foreach>
+        </where>
     </select>
 
     <update id="update" parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
