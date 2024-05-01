@@ -35,11 +35,6 @@ public class AgeRule implements ValidRule {
 
         for (int i = 3; i < sheet.getPhysicalNumberOfRows(); i += 2) {
             Row rowUp = sheet.getRow(i);
-            Row rowDown = sheet.getRow(i + 1);
-
-
-            if (!InspectExcelUtil.haveInspectData(rowUp, rowDown))
-                continue;
 
             Cell inspectTimeCell = rowUp.getCell(0);
             Cell identityCell = rowUp.getCell(6);

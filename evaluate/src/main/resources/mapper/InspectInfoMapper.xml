@@ -85,8 +85,8 @@
         <where>
             <foreach collection="conditions" item="condition" separator=" or ">
                 `child_identity` = #{condition.childIdentity} and `inspect_time` between
-                STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-01', '-01') and
-                STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-12', '-31')
+                STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-01', '-01'), '%Y-%m-%d') and
+                STR_TO_DATE(CONCAT(year(#{condition.inspectTime}), '-12', '-31'), '%Y-%m-%d')
             </foreach>
         </where>
     </select>
