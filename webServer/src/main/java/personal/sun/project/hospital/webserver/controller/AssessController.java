@@ -13,7 +13,6 @@ import personal.sun.project.hospital.service.IAssessFileService;
 import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
 
 import javax.servlet.http.HttpServletResponse;
-import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Objects;

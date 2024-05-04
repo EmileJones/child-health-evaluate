@@ -39,7 +39,6 @@ public interface IChildrenDBService {
      * 根据id，更新儿童数据
      *
      * @param childInfo 需要更改的儿童数据（非null数据为需要修改的数据）
-     * @return 是否更改成功
      */
     void updateChild(ChildInformation childInfo);
 
@@ -48,7 +47,6 @@ public interface IChildrenDBService {
      *
      * @param childrenList 儿童体检数据
      * @param userId       用户id
-     * @return 是否增加成功
      */
     void insertChildren(List<ChildInformation> childrenList, Long userId);
 }

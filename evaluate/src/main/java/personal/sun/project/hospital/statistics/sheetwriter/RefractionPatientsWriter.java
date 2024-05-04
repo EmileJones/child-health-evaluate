@@ -38,7 +38,7 @@ public class RefractionPatientsWriter implements SheetWriter<RefractionPatient> 
         Sheet originSheet = getTemplate();
         ExcelUtil.copySheet(originSheet, targetSheet, targetWorkbook);
         RefractionPatient first = data.iterator().next();
-        writeTitle(targetSheet, DateUtil.getYear(first.getInspectTime()), first.getSchoolName());
+        writeTitle(targetSheet, first.getInspectTime().getYear(), first.getSchoolName());
 
         CellStyle upCellStyle = targetWorkbook.createCellStyle();
         upCellStyle.setBorderTop(BorderStyle.THIN);
@@ -85,7 +85,7 @@ public class RefractionPatientsWriter implements SheetWriter<RefractionPatient> 
         }
 
         sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 0, 0));
-        upRow.getCell(0).setCellValue(DateUtil.formatDate(refractionPatient.getInspectTime()));
+        upRow.getCell(0).setCellValue(DateUtil.formatDate(refractionPatient.getInspectTime().toDate()));
 
         sheet.addMergedRegionUnsafe(new CellRangeAddress(upRow.getRowNum(), downRow.getRowNum(), 1, 1));
 

@@ -162,23 +162,31 @@ classDiagram
 	ChildDBService --> ClassMapper
 	ChildDBService --> SchoolMapper
 	UserDBSerivce --> UserMapper
+	UploadDataStatusDBService --> UploadDataStatusMapper
 	<<interface>> UserMapper
 	<<interface>> ChildMapper
 	<<interface>> ChildInfoMapper
 	<<interface>> ClassMapper
 	<<interface>> SchoolMapper
+	<<interface>> UploadDataStatusDBService
+	<<interface>> UploadDataStatusMapper
 	class UserDBSerivce {
 		+getUser(name,password)
 	}
 	class ChildDBService {
     	<<interface>>
-    	+getAllDataOfChildrenById(idList)
-    	+getAllDataOfChildrenByName(nameList)
-		+getAllDataOfChildrenByYear(year)
+    	+getAllDataOfChildrenById(idList, userId)
+    	+getAllDataOfChildrenByName(nameList, userId)
+		+getAllDataOfChildrenByYear(year, userId)
 		+updateChild(child)
+		+insertChildren(childrenList, userId)
+	}
+	class UploadDataStatusDBService{
+		+updateStatus(upLoadStatusList, userId)
+		+insertStatus(upLoadStatusList, userId)
+		+getUnuploadData(userId)
 	}
 ```
-
 
 <table>
     <tr>
@@ -187,7 +195,7 @@ classDiagram
         <th>输出</th>
     </tr>
     <tr>
-    	<th rowspan=4>儿童数据存储模块</th>
+    	<th rowspan=5>儿童数据存储模块</th>
         <td>身份证列表</td>
         <td>儿童信息及所有体检信息</td>
     </tr>
@@ -201,7 +209,11 @@ classDiagram
     </tr>
     <tr>
         <td>儿童信息</td>
-        <td>是否更新成功</td>
+        <td>void</td>
+    </tr>
+     <tr>
+        <td>儿童信息列表</td>
+        <td>void</td>
     </tr>
     <tr>
         <th>用户数据存取模块</th>
@@ -209,4 +221,8 @@ classDiagram
         <td>儿童信息及所有体检信息</td>
     </tr>
 </table>
+
+
+
+
 

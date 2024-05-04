@@ -1,6 +1,7 @@
 package personal.sun.project.hospital.mysqldb.utils;
 
 import org.apache.commons.math3.util.Pair;
+import org.joda.time.DateTime;
 import personal.sun.project.hospital.entity.inspect.AssessResult;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.entity.inspect.InspectInformation;
@@ -142,7 +143,7 @@ public class EntityUtils {
                 .map(inspectInfo -> {
                     InspectInformation inspectInformation = new InspectInformation();
                     inspectInformation.setId(inspectInfo.getId());
-                    inspectInformation.setInspectTime(inspectInfo.getInspectTime());
+                    inspectInformation.setInspectTime(new DateTime(inspectInfo.getInspectTime()));
                     inspectInformation.setClassName(inspectInfo.getClassName());
                     inspectInformation.setSchoolName(inspectInfo.getSchoolName());
                     inspectInformation.setAgeMonth(inspectInfo.getAge());
@@ -260,7 +261,7 @@ public class EntityUtils {
                     inspectInfo.setId(inspectInformation.getId());
                     inspectInfo.setChildIdentity(childInformation.getIdentity());
                     inspectInfo.setChildId(childInformation.getId());
-                    inspectInfo.setInspectTime(inspectInformation.getInspectTime());
+                    inspectInfo.setInspectTime(inspectInformation.getInspectTime().toDate());
                     inspectInfo.setClassName(inspectInformation.getClassName());
                     inspectInfo.setSchoolName(inspectInformation.getSchoolName());
                     inspectInfo.setAge(inspectInformation.getAgeMonth());

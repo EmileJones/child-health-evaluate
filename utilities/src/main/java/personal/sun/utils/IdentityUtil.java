@@ -3,7 +3,6 @@ package personal.sun.utils;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.Objects;
 
 public class IdentityUtil {
     public static Date getBirthday(String identity) {

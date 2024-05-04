@@ -57,7 +57,7 @@ public class ExcelReader implements InputExcelReader {
                 if (!InspectExcelUtil.haveInspectData(upRow, downRow)) {
                     inspectInformation.setOther(new ArrayList<>());
                     inspectInformation.getOther().add("未参加体检");
-                    inspectInformation.setInspectTime(DateUtil.parse(getYear(sheet) + "/01/01"));
+                    inspectInformation.setInspectTime(DateTime.parse(getYear(sheet) + "/01/01"));
                     setChildInformation(upRow, childInformation);
                     setInspectTypeAndClassAndSchool(sheet, inspectInformation);
                     continue;
@@ -148,7 +148,7 @@ public class ExcelReader implements InputExcelReader {
         inspectInformation.setCylR(ExcelUtil.getFloat(upRow.getCell(27)));
         inspectInformation.setAxisL(ExcelUtil.getInteger(downRow.getCell(28)));
         inspectInformation.setAxisR(ExcelUtil.getInteger(upRow.getCell(28)));
-        inspectInformation.setInspectTime(ExcelUtil.getDate(upRow.getCell(0)));
+        inspectInformation.setInspectTime(new DateTime(ExcelUtil.getDate(upRow.getCell(0))));
         inspectInformation.setOther(readStringToSet(upRow.getCell(32)));
         inspectInformation.setEyeSightIlls(readStringToSet(upRow.getCell(31)));
         inspectInformation.setAgeMonth(getAge(childInformation));
