@@ -33,7 +33,7 @@ public class IdentityRule implements ValidRule {
         for (int i = 3; i < sheet.getPhysicalNumberOfRows(); i += 2) {
             Row upRow = sheet.getRow(i);
             Row downRow = sheet.getRow(i + 1);
-            if (!InspectExcelUtil.haveChildInformation(upRow) && !InspectExcelUtil.haveInspectData(upRow, downRow))
+            if (!InspectExcelUtil.haveChildIdentity(upRow) && !InspectExcelUtil.haveInspectData(upRow, downRow))
                 continue;
 
             Cell cell = upRow.getCell(6);

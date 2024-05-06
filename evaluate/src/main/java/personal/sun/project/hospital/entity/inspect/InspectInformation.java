@@ -107,6 +107,19 @@ public class InspectInformation {
      */
     private AssessResult assessResult;
 
+    /**
+     * 录入数据状态
+     */
+    private UploadStatus uploadStatus;
+
+    public UploadStatus getUploadStatus() {
+        return uploadStatus;
+    }
+
+    public void setUploadStatus(UploadStatus uploadStatus) {
+        this.uploadStatus = uploadStatus;
+    }
+
     public Long getId() {
         return id;
     }

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="personal.sun.project.hospital.mysqldb.UploadStatusMapper">
+    <select id="selectByInspectId" resultType="personal.sun.project.hospital.entity.table.UploadStatusTable">
+        select *
+        from `upload_status`
+        where `inspect_id` in
+        <foreach collection="inspectId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </select>
+
+    <select id="select" resultType="personal.sun.project.hospital.entity.table.UploadStatusTable">
+        select *
+        from `upload_status`
+        <where>
+            <if test="condition.inspectId != null">`inspect_id` = #{condition.inspectId}</if>
+            <if test="condition.status != null">`status` = #{condition.status}</if>
+            <if test="condition.needUpload != null">`need_upload` = #{condition.needUpload}</if>
+            <if test="condition.message != null">`message` = #{condition.message}</if>
+        </where>
+    </select>
+
+    <update id="update">
+        update `upload_status`
+        <set>
+            <if test="t.status != null">`status` = #{t.status},</if>
+            <if test="t.needUpload != null">`need_upload` = #{t.needUpload},</if>
+            <if test="t.message != null">`message` = #{t.message},</if>
+        </set>
+        where `inspect_id` = #{t.inspectId};
+    </update>
+
+    <insert id="insert">
+        insert into `upload_status`(`inspect_id`, `status`, `need_upload`, `message`)
+        values
+        <foreach collection="t" item="status" separator=",">
+            (#{status.inspectId},#{status.status},#{status.needUpload},#{status.message})
+        </foreach>
+    </insert>
+</mapper>

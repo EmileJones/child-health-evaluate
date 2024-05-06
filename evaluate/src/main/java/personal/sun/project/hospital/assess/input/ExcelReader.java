@@ -9,7 +9,6 @@ import personal.sun.project.hospital.assess.util.StringExcelUtil;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.enumeration.InspectType;
-import personal.sun.utils.DateUtil;
 import personal.sun.utils.ExcelUtil;
 import personal.sun.utils.IdentityUtil;
 import personal.sun.utils.exception.NotAIntegerStr;
@@ -45,7 +44,7 @@ public class ExcelReader implements InputExcelReader {
                 Row upRow = sheet.getRow(i);
                 Row downRow = sheet.getRow(i + 1);
 
-                if (!InspectExcelUtil.haveChildInformation(upRow))
+                if (!InspectExcelUtil.haveChildIdentity(upRow))
                     continue;
 
                 ChildInformation childInformation = new ChildInformation();
@@ -57,7 +56,7 @@ public class ExcelReader implements InputExcelReader {
                 if (!InspectExcelUtil.haveInspectData(upRow, downRow)) {
                     inspectInformation.setOther(new ArrayList<>());
                     inspectInformation.getOther().add("未参加体检");
-                    inspectInformation.setInspectTime(DateTime.parse(getYear(sheet) + "/01/01"));
+                    inspectInformation.setInspectTime(DateTime.parse(getYear(sheet) + "-01-01"));
                     setChildInformation(upRow, childInformation);
                     setInspectTypeAndClassAndSchool(sheet, inspectInformation);
                     continue;

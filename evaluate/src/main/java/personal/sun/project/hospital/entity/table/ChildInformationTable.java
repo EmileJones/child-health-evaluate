@@ -1,4 +1,4 @@
-package personal.sun.project.hospital.mysqldb.entity;
+package personal.sun.project.hospital.entity.table;
 
 import org.apache.ibatis.annotations.Mapper;
 
@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
  * @author sunhongfei
  */
 @Mapper
-public class ChildInfo {
+public class ChildInformationTable {
     /**
      * 用户唯一id
      */

@@ -28,7 +28,7 @@ public class InspectExcelUtil {
         return false;
     }
 
-    public static boolean haveChildInformation(Row upRow) {
+    public static boolean haveChildIdentity(Row upRow) {
         if (Objects.isNull(upRow))
             return false;
 

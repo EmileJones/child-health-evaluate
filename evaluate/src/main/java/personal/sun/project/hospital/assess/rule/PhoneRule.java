@@ -30,7 +30,7 @@ public class PhoneRule implements ValidRule {
     private void checkSheet(Sheet sheet, List<InvalidCoordinate> errorMessage) {
         for (int i = 3; i < sheet.getPhysicalNumberOfRows(); i += 2) {
             Row upRow = sheet.getRow(i);
-            if (!InspectExcelUtil.haveChildInformation(upRow))
+            if (!InspectExcelUtil.haveChildIdentity(upRow))
                 continue;
             requirePhoneOrEmpty(upRow.getCell(11), errorMessage);
         }

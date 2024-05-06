@@ -1,4 +1,4 @@
-package personal.sun.project.hospital.mysqldb.entity;
+package personal.sun.project.hospital.entity.table;
 
 import org.apache.ibatis.annotations.Mapper;
 import personal.sun.project.hospital.enumeration.InspectType;
@@ -9,7 +9,7 @@ import java.util.Date;
  * @author sunhongfei
  */
 @Mapper
-public class InspectInfo implements Cloneable{
+public class InspectInformationTable implements Cloneable{
     /**
      * 体检数据唯一id
      */
@@ -396,9 +396,9 @@ public class InspectInfo implements Cloneable{
     }
 
     @Override
-    public InspectInfo clone(){
+    public InspectInformationTable clone(){
         try {
-            return (InspectInfo) super.clone();
+            return (InspectInformationTable) super.clone();
         } catch (CloneNotSupportedException e) {
             throw new RuntimeException(e);
         }

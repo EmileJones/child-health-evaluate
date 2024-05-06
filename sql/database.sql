@@ -111,11 +111,11 @@ CREATE TABLE `user_info`
 DROP TABLE IF EXISTS `upload_status`;
 CREATE TABLE `upload_status`
 (
-    `id`          bigint NOT NULL COMMENT '体检数据id',
-    `status`      int    NOT NULL DEFAULT 0 COMMENT '状态',
+    `inspect_id`  bigint NOT NULL COMMENT '体检数据id',
+    `status`      int    NOT NULL DEFAULT 0 COMMENT '状态(0初试状态，1异常退出状态，2正常被上传，3已经被上传过，4无法建立档案，5未参加体检)',
     `need_upload` bool   NOT NULL DEFAULT TRUE COMMENT '是否需要被上传',
     `message`     varchar(100)    DEFAULT NULL COMMENT '备注',
-    PRIMARY KEY (`id`) USING BTREE
+    PRIMARY KEY (`inspect_id`) USING BTREE
 ) ENGINE = InnoDB
   AUTO_INCREMENT = 2
   CHARACTER SET = utf8mb4

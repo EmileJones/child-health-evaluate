@@ -3,11 +3,11 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="personal.sun.project.hospital.mysqldb.InspectInfoMapper">
-    <resultMap id="inspectInfoResultMap" type="personal.sun.project.hospital.mysqldb.entity.InspectInfo">
+    <resultMap id="inspectInfoResultMap" type="personal.sun.project.hospital.entity.table.InspectInformationTable">
         <result property="inspectType" column="inspect_type" typeHandler="personal.sun.project.hospital.mysqldb.handler.InspectTypeHandler"/>
     </resultMap>
 
-    <insert id="insert" parameterType="personal.sun.project.hospital.mysqldb.entity.InspectInfo">
+    <insert id="insert" parameterType="personal.sun.project.hospital.entity.table.InspectInformationTable" useGeneratedKeys="true" keyProperty="id">
         insert into `inspect_info`(`child_id`, `age`, `user_id`, `school_name`, `class_name`,
         `height`,`weight`,`hb`,`spirit`,`tooth_num`,
         `decayed_tooth_num`,`oral_ills`,`naked_eye_vision_l`,`naked_eye_vision_r`,`sph_l`,
@@ -31,7 +31,7 @@
         </foreach>
     </insert>
 
-    <select id="select" parameterType="personal.sun.project.hospital.mysqldb.entity.InspectInfo"
+    <select id="select" parameterType="personal.sun.project.hospital.entity.table.InspectInformationTable"
             resultMap="inspectInfoResultMap">
         select * from `inspect_info`
         <where>
@@ -79,7 +79,7 @@
 
 
     <select id="selectByChildIdentityAndInspectTime"
-            parameterType="personal.sun.project.hospital.mysqldb.entity.InspectInfo"
+            parameterType="personal.sun.project.hospital.entity.table.InspectInformationTable"
             resultMap="inspectInfoResultMap">
         select * from `inspect_info`
         <where>
@@ -91,7 +91,7 @@
         </where>
     </select>
 
-    <update id="update" parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+    <update id="update" parameterType="personal.sun.project.hospital.entity.table.ChildInformationTable" useGeneratedKeys="true" keyProperty="id">
         update `inspect_info`
         <set>
             <if test="childId != null">`child_id` = #{childId},</if>
@@ -137,6 +137,15 @@
         where `user_id` = #{userId}
           and `inspect_time` between STR_TO_DATE(CONCAT(#{year}, '-01', '-01'), '%Y-%m-%d') and STR_TO_DATE(CONCAT(#{year}, '-12', '-31'), '%Y-%m-%d')
         order by `inspect_time` desc
+    </select>
+
+    <select id="selectById" resultMap="inspectInfoResultMap">
+        select *
+        from `inspect_info`
+        where `id` in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </select>
 
 </mapper>
