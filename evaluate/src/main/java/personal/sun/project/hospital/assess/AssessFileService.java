@@ -13,6 +13,7 @@ import personal.sun.project.hospital.entity.inspect.AssessResult;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.entity.inspect.InspectInformation;
 import personal.sun.project.hospital.entity.inspect.UploadStatus;
+import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.exception.CanNotBeResolvedException;
 import personal.sun.project.hospital.service.IAssessFileService;
 import personal.sun.project.hospital.service.IAssessService;
@@ -72,10 +73,15 @@ public class AssessFileService implements IAssessFileService {
         for (var c : childrenInfos) {
             List<InspectInformation> inspectInfos = c.getInspectInfos();
             for (var i : inspectInfos) {
+                // 未参加
                 UploadStatus attr = new UploadStatus();
                 if (i.getOther() != null && i.getOther().contains("未参加体检")) {
                     attr.setNeedUpload(false);
                     attr.setStatus(UploadStatus.DO_NOT_ATTEND_INSPECT);
+                    attr.setMessage(null);
+                } else if (i.getInspectType() != InspectType.IN_RANGE) {
+                    attr.setNeedUpload(false);
+                    attr.setStatus(UploadStatus.INIT);
                     attr.setMessage(null);
                 } else {
                     attr.setNeedUpload(true);

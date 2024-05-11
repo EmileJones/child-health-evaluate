@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.entity.table.UploadStatusTable;
 import personal.sun.project.hospital.service.IChildrenDBService;
+import personal.sun.project.hospital.webserver.entity.vo.R;
 import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
 
 import java.util.List;
@@ -22,15 +23,17 @@ public class UploadController {
     private IChildrenDBService db;
 
     @GetMapping("/upload")
-    public List<ChildInformation> getShouldUploadInformation() {
-        List<ChildInformation> allDataOfChildrenByYear = db.getNeedUploadChildrenInformation(2024, AuthenticateUtil.getUserId());
+    public List<ChildInformation> getShouldUploadInformation(Integer limit) {
+        List<ChildInformation> allDataOfChildrenByYear = db.getNeedUploadChildrenInformation(limit, AuthenticateUtil.getUserId());
         return allDataOfChildrenByYear;
     }
 
     @PutMapping("/upload")
-    public List<UploadStatusTable> updateUploadStatus(@RequestBody List<UploadStatusTable> uploadStatusTableList) {
+    public R updateUploadStatus(@RequestBody List<UploadStatusTable> uploadStatusTableList) {
+        if (uploadStatusTableList.isEmpty())
+            return R.success();
         db.updateUploadStatus(uploadStatusTableList, AuthenticateUtil.getUserId());
         List<Long> list = uploadStatusTableList.stream().map(UploadStatusTable::getInspectId).toList();
-        return db.selectUploadStatusByInspectId(list, AuthenticateUtil.getUserId());
+        return R.success();
     }
 }

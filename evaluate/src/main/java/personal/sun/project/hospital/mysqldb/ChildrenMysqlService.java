@@ -121,6 +121,8 @@ public class ChildrenMysqlService implements IChildrenDBService {
 
     @Override
     public List<UploadStatusTable> selectUploadStatusByInspectId(List<Long> inspectIds, Long userId) {
+        if(inspectIds == null || inspectIds.isEmpty())
+            return new ArrayList<>();
         return uploadStatusMapper.selectByInspectId(inspectIds);
     }
 

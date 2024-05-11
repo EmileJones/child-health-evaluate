@@ -45,3 +45,6 @@ logs/
 
 # record file
 records/
+
+# mac
+.DS_Store

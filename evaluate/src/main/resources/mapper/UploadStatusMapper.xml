@@ -28,7 +28,7 @@
         <set>
             <if test="t.status != null">`status` = #{t.status},</if>
             <if test="t.needUpload != null">`need_upload` = #{t.needUpload},</if>
-            <if test="t.message != null">`message` = #{t.message},</if>
+            `message` = #{t.message}
         </set>
         where `inspect_id` = #{t.inspectId};
     </update>

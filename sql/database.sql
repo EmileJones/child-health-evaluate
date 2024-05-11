@@ -26,7 +26,7 @@ CREATE TABLE `child_info`
     `id`           bigint                                                NOT NULL AUTO_INCREMENT,
     `identity`     char(18) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin    NOT NULL,
     `name`         varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL,
-    `gender`       char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin     NULL DEFAULT NULL,
+    `gender`       char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin     NOT NULL,
     `nationality`  varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL,
     `domicile`     varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NULL DEFAULT NULL,
     `registration` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin     NULL DEFAULT NULL,
