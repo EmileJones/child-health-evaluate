@@ -21,7 +21,7 @@ public class GlobalExceptionAdvice {
     }
 
     @ExceptionHandler(IllegalExcelFormatException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ResponseStatus(HttpStatus.OK)
     public R handleNormalApplicationException(IllegalExcelFormatException exception) {
         return R.error(exception.getMessage(), exception.getInvalidCells());
     }
