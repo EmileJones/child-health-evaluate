@@ -19,7 +19,7 @@ public class IdentityUtil {
 
     public static void requireIdentity(String identity) {
         if (!isIdentity(identity))
-            throw new IllegalArgumentException("The length of identity char sequence not equals 18");
+            throw new IllegalArgumentException("The identity is not illegal");
     }
 
     public static boolean isIdentity(String id) {
