@@ -17,9 +17,9 @@
         from `upload_status`
         <where>
             <if test="condition.inspectId != null">`inspect_id` = #{condition.inspectId}</if>
-            <if test="condition.status != null">`status` = #{condition.status}</if>
-            <if test="condition.needUpload != null">`need_upload` = #{condition.needUpload}</if>
-            <if test="condition.message != null">`message` = #{condition.message}</if>
+            <if test="condition.status != null">and `status` = #{condition.status}</if>
+            <if test="condition.needUpload != null">and `need_upload` = #{condition.needUpload}</if>
+            <if test="condition.message != null">and `message` = #{condition.message}</if>
         </where>
     </select>
 

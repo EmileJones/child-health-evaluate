@@ -46,4 +46,15 @@ public class UploadStatusTable {
     public void setMessage(String message) {
         this.message = message;
     }
+
+    @Override
+    public String toString() {
+        return "UploadStatusTable{" +
+                "inspectId=" + inspectId +
+                ", status=" + status +
+                ", needUpload=" + needUpload +
+                ", message='" + message + '\'' +
+                ", childIdentity='" + childIdentity + '\'' +
+                '}';
+    }
 }

@@ -86,7 +86,10 @@ public class ChildrenMysqlService implements IChildrenDBService {
     public List<ChildInformation> getNeedUploadChildrenInformation(int limit, Long userId) {
         UploadStatusTable condition = new UploadStatusTable();
         condition.setNeedUpload(true);
+        condition.setStatus(0);
         List<UploadStatusTable> select = uploadStatusMapper.select(condition);
+        if (select.isEmpty())
+            return new ArrayList<>();
         if (select.size() > limit)
             select = select.subList(0, limit);
         List<InspectInformationTable> inspectInformationTables = inspectInfoMapper.selectById(select.stream().map(UploadStatusTable::getInspectId).toList());
