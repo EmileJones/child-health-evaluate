@@ -37,7 +37,7 @@ public class PatientsWriter implements SheetWriter<Patient> {
         Sheet originSheet = getTemplate();
         ExcelUtil.copySheet(originSheet, targetSheet, targetWorkbook);
         Patient first = data.iterator().next();
-        writeTitle(targetSheet, DateUtil.getYear(first.getInspectTime()), first.getSchoolName());
+        writeTitle(targetSheet, first.getInspectTime().getYear(), first.getSchoolName());
 
         CellStyle cellStyle = targetWorkbook.createCellStyle();
         cellStyle.setBorderBottom(BorderStyle.THIN);
@@ -63,7 +63,7 @@ public class PatientsWriter implements SheetWriter<Patient> {
             row.createCell(i).setCellStyle(cellStyle);
 
 
-        row.getCell(0).setCellValue(DateUtil.formatDate(patient.getInspectTime()));
+        row.getCell(0).setCellValue(DateUtil.formatDate(patient.getInspectTime().toDate()));
         row.getCell(2).setCellValue(HosipitalUtil.ageToString(patient.getAgeMonth()));
         row.getCell(3).setCellValue(patient.getClassName());
         row.getCell(4).setCellValue(patient.getName());

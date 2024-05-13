@@ -12,6 +12,8 @@ import personal.sun.project.hospital.assess.rule.*;
 import personal.sun.project.hospital.entity.inspect.AssessResult;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.entity.inspect.InspectInformation;
+import personal.sun.project.hospital.entity.inspect.UploadStatus;
+import personal.sun.project.hospital.enumeration.InspectType;
 import personal.sun.project.hospital.exception.CanNotBeResolvedException;
 import personal.sun.project.hospital.service.IAssessFileService;
 import personal.sun.project.hospital.service.IAssessService;
@@ -61,10 +63,35 @@ public class AssessFileService implements IAssessFileService {
         // 评估
         childrenInfo = assessService.assessChildren(childrenInfo, userId);
         // 存入数据库
-        childrenDBService.insertChildren(childrenInfo, userId);
+        insertChildren(childrenInfo, userId);
         // 写入结果
         writeResultToExcel(workbook, childrenInfo);
         return workbook;
+    }
+
+    private void insertChildren(List<ChildInformation> childrenInfos, Long userId) {
+        for (var c : childrenInfos) {
+            List<InspectInformation> inspectInfos = c.getInspectInfos();
+            for (var i : inspectInfos) {
+                // 未参加
+                UploadStatus attr = new UploadStatus();
+                if (i.getOther() != null && i.getOther().contains("未参加体检")) {
+                    attr.setNeedUpload(false);
+                    attr.setStatus(UploadStatus.DO_NOT_ATTEND_INSPECT);
+                    attr.setMessage(null);
+                } else if (i.getInspectType() != InspectType.IN_RANGE) {
+                    attr.setNeedUpload(false);
+                    attr.setStatus(UploadStatus.INIT);
+                    attr.setMessage(null);
+                } else {
+                    attr.setNeedUpload(true);
+                    attr.setStatus(UploadStatus.INIT);
+                    attr.setMessage(null);
+                }
+                i.setUploadStatus(attr);
+            }
+        }
+        childrenDBService.insertChildren(childrenInfos, userId);
     }
 
     private void writeResultToExcel(Workbook workbook, List<ChildInformation> data) {

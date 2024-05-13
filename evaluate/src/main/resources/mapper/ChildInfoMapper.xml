@@ -5,7 +5,7 @@
 
 <mapper namespace="personal.sun.project.hospital.mysqldb.ChildInfoMapper">
 
-    <insert id="insert" parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo"
+    <insert id="insert" parameterType="personal.sun.project.hospital.entity.table.ChildInformationTable"
             useGeneratedKeys="true" keyProperty="id">
         insert into `child_info`(`identity`, `name`, `gender`,`nationality`,`domicile`, `registration`, `father_name`,
         `mother_name`, `home_address`, `phone`)
@@ -17,8 +17,8 @@
         </foreach>
     </insert>
 
-    <select id="select" resultType="personal.sun.project.hospital.mysqldb.entity.ChildInfo"
-            parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+    <select id="select" resultType="personal.sun.project.hospital.entity.table.ChildInformationTable"
+            parameterType="personal.sun.project.hospital.entity.table.ChildInformationTable">
         select * from `child_info`
         <where>
             <if test="id != null">and `id` = #{id}</if>
@@ -36,21 +36,21 @@
 
     </select>
 
-    <select id="selectByChildIdentities" resultType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+    <select id="selectByChildIdentities" resultType="personal.sun.project.hospital.entity.table.ChildInformationTable">
         select * from `child_info` where `identity` in
         <foreach collection="childIdentities" item="identity" separator="," open="(" close=")">
             #{identity}
         </foreach>
     </select>
 
-    <select id="selectByChildIds" resultType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+    <select id="selectByChildIds" resultType="personal.sun.project.hospital.entity.table.ChildInformationTable">
         select * from `child_info` where `id` in
         <foreach collection="childIds" item="id" separator="," open="(" close=")">
             #{id}
         </foreach>
     </select>
 
-    <update id="update" parameterType="personal.sun.project.hospital.mysqldb.entity.ChildInfo">
+    <update id="update" parameterType="personal.sun.project.hospital.entity.table.ChildInformationTable">
         <if test="id != null">
             update `child_info`
             <set>

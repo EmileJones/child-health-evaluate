@@ -2,7 +2,7 @@ package personal.sun.project.hospital.mysqldb;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
-import personal.sun.project.hospital.mysqldb.entity.ChildInfo;
+import personal.sun.project.hospital.entity.table.ChildInformationTable;
 
 import java.util.List;
 
@@ -17,7 +17,7 @@ public interface ChildInfoMapper {
      * @param condition 筛选条件，非null的属性都为条件
      * @return 符合条件的儿童信息
      */
-    List<ChildInfo> select(ChildInfo condition);
+    List<ChildInformationTable> select(ChildInformationTable condition);
 
     /**
      * 根据身份证查找儿童个人信息
@@ -25,7 +25,7 @@ public interface ChildInfoMapper {
      * @param childIdentities 身份证列表
      * @return 符合条件的儿童信息
      */
-    List<ChildInfo> selectByChildIdentities(@Param("childIdentities") List<String> childIdentities);
+    List<ChildInformationTable> selectByChildIdentities(@Param("childIdentities") List<String> childIdentities);
 
     /**
      * 根据id查找儿童个人信息
@@ -33,7 +33,7 @@ public interface ChildInfoMapper {
      * @param childIds id列表
      * @return 符合条件的儿童信息
      */
-    List<ChildInfo> selectByChildIds(@Param("childIds") List<Long> childIds);
+    List<ChildInformationTable> selectByChildIds(@Param("childIds") List<Long> childIds);
 
     /**
      * 插入儿童的个人信息
@@ -41,7 +41,7 @@ public interface ChildInfoMapper {
      * @param children 数据
      * @return 插入的个数
      */
-    int insert(@Param("children") List<ChildInfo> children);
+    int insert(@Param("children") List<ChildInformationTable> children);
 
     /**
      * 修改儿童个人信息数据
@@ -49,5 +49,5 @@ public interface ChildInfoMapper {
      * @param child 需要修改的数据，非null为需要修改的数据，根据id修改，id不能为null
      * @return 修改的数据条数
      */
-    int update(ChildInfo child);
+    int update(ChildInformationTable child);
 }

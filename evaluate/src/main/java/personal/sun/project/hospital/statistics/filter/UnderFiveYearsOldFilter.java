@@ -11,7 +11,7 @@ public class UnderFiveYearsOldFilter implements ClassificationRule {
 
     @Override
     public boolean judge(ChildInformation datum) {
-        DateTime inspectTime = DateTime.parse(DateUtil.getYear(datum.getInspectInfos().get(0).getInspectTime()) + "-08-31");
+        DateTime inspectTime = DateTime.parse(datum.getInspectInfos().get(0).getInspectTime().getYear() + "-08-31");
         DateTime birthday = new DateTime(IdentityUtil.getBirthday(datum.getIdentity()));
         Months months = Months.monthsBetween(birthday, inspectTime);
         return months.getMonths() < FIVE_YEARS_OLD_MONTH;

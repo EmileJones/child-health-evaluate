@@ -64,7 +64,7 @@ public class AssessService implements IAssessService {
     @Override
     public List<ChildInformation> assessChildren(List<ChildInformation> childInfoList, Long userId) {
         if (childInfoList.isEmpty()) return new ArrayList<>();
-        Date nowYear = childInfoList.get(0).getInspectInfos().get(0).getInspectTime();
+        Date nowYear = childInfoList.get(0).getInspectInfos().get(0).getInspectTime().toDate();
         Map<String, ChildInformation> lastYearData = childrenDBService.getAllDataOfChildrenByYear(DateUtil.getYear(nowYear) - 1, userId).stream().collect(Collectors.toMap(ChildInformation::getIdentity, child -> child));
 
         childInfoList.forEach(childInfo -> assess(childInfo, lastYearData.get(childInfo.getIdentity())));

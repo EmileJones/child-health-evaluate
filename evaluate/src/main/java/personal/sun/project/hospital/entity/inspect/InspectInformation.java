@@ -1,8 +1,8 @@
 package personal.sun.project.hospital.entity.inspect;
 
+import org.joda.time.DateTime;
 import personal.sun.project.hospital.enumeration.InspectType;
 
-import java.util.Date;
 import java.util.Collection;
 
 /**
@@ -89,7 +89,7 @@ public class InspectInformation {
     /**
      * 体检时间
      */
-    private Date inspectTime;
+    private DateTime inspectTime;
     /**
      * 体检类型
      */
@@ -106,6 +106,19 @@ public class InspectInformation {
      * 体检结果
      */
     private AssessResult assessResult;
+
+    /**
+     * 录入数据状态
+     */
+    private UploadStatus uploadStatus;
+
+    public UploadStatus getUploadStatus() {
+        return uploadStatus;
+    }
+
+    public void setUploadStatus(UploadStatus uploadStatus) {
+        this.uploadStatus = uploadStatus;
+    }
 
     public Long getId() {
         return id;
@@ -259,11 +272,11 @@ public class InspectInformation {
         this.axisR = axisR;
     }
 
-    public Date getInspectTime() {
+    public DateTime getInspectTime() {
         return inspectTime;
     }
 
-    public void setInspectTime(Date inspectTime) {
+    public void setInspectTime(DateTime inspectTime) {
         this.inspectTime = inspectTime;
     }
 

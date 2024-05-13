@@ -12,7 +12,6 @@ public interface IAssessService {
      * 评估
      *
      * @param childInfoList 儿童体检数据
-     * @return
      */
     List<ChildInformation> assessChildren(List<ChildInformation> childInfoList, Long userId);
 }

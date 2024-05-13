@@ -12,10 +12,12 @@ spring:
       max-file-size: 10MB
 server:
   port: 3010
+  http2:
+    enabled: true
 mybatis:
   mapper-locations: "classpath:mapper/*Mapper.xml"
   configuration:
     map-underscore-to-camel-case: true
 hospital:
-  version: 2.6.4
+  version: 2.7.0
   record-path: "records"

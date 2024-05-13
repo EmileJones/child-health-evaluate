@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.entity.patient;
 
+import org.joda.time.DateTime;
+
 import java.util.Collection;
 import java.util.Date;
 
@@ -7,7 +9,7 @@ public class RefractionPatient {
     /**
      * 体检日期
      */
-    private Date inspectTime;
+    private DateTime inspectTime;
     /**
      * 年龄（月）
      */
@@ -105,11 +107,11 @@ public class RefractionPatient {
      */
     private Collection<String> refraction;
 
-    public Date getInspectTime() {
+    public DateTime getInspectTime() {
         return inspectTime;
     }
 
-    public void setInspectTime(Date inspectTime) {
+    public void setInspectTime(DateTime inspectTime) {
         this.inspectTime = inspectTime;
     }
 
