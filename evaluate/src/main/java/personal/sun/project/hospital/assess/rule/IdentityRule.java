@@ -40,23 +40,23 @@ public class IdentityRule implements ValidRule {
             if (Objects.isNull(cell)) {
                 cell = upRow.createCell(6);
                 repeatedIdentities.add(new InvalidCoordinate(cell, String.format("身份证不能为空")));
-                return;
+                continue;
             }
 
             if (CellType.BLANK.equals(cell.getCellType())) {
                 repeatedIdentities.add(new InvalidCoordinate(cell, String.format("身份证不能为空")));
-                return;
+                continue;
             }
 
             if (!CellType.STRING.equals(cell.getCellType())) {
                 repeatedIdentities.add(new InvalidCoordinate(cell, String.format("身份证必须为文本格式")));
-                return;
+                continue;
             }
 
             String identity = cell.getStringCellValue().strip();
             if (IdentityUtil.nonIdentity(identity)) {
                 repeatedIdentities.add(new InvalidCoordinate(cell, String.format("错误的身份证[ %s ]", identity)));
-                return;
+                continue;
             }
             identity = IdentityUtil.regulate(cell.getStringCellValue());
 
@@ -64,7 +64,7 @@ public class IdentityRule implements ValidRule {
             String gender = ExcelUtil.getString(upRow.getCell(4));
             if (Objects.isNull(gender)) {
                 repeatedIdentities.add(new InvalidCoordinate(upRow, "性别不能为空"));
-                return;
+                continue;
             }
 
             if (!("男".equals(gender) && genderNumber % 2 == 1 || "女".equals(gender) && genderNumber % 2 == 0))
