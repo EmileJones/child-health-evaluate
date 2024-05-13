@@ -35,7 +35,7 @@ public class ChildrenMysqlService implements IChildrenDBService {
         Objects.requireNonNull(identityList, "The identity list must be non null");
         Objects.requireNonNull(userId, "The user id must be non null");
         List<ChildInformationTable> childInformationTables = childInfoMapper.selectByChildIdentities(identityList);
-        if (childInformationTables == null)
+        if (childInformationTables == null || childInformationTables.isEmpty())
             return new ArrayList<>();
         List<Long> childIds = childInformationTables
                 .stream()
