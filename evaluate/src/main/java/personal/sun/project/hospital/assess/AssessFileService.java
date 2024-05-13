@@ -51,6 +51,7 @@ public class AssessFileService implements IAssessFileService {
         }
         // 将上传的文件记录
         ThreadPool.submit(() -> saveFile(workbook));
+        // 得到学生数据
         ExcelReader excelReader = new ExcelReader(workbook);
         excelReader.register(new TitleRule());
         excelReader.register(new DateRule());
@@ -58,7 +59,8 @@ public class AssessFileService implements IAssessFileService {
         excelReader.register(new InspectDataRule());
         excelReader.register(new PhoneRule());
         excelReader.register(new AgeRule());
-        // 得到学生数据
+        excelReader.register(new HeightRule());
+        excelReader.register(new WeightRule());
         List<ChildInformation> childrenInfo = excelReader.getAllChildrenInfo();
         // 评估
         childrenInfo = assessService.assessChildren(childrenInfo, userId);

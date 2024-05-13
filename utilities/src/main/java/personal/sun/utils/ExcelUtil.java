@@ -52,6 +52,19 @@ public class ExcelUtil {
         return null;
     }
 
+    public static Double getDouble(Cell cell) {
+        if (Objects.isNull(cell))
+            return null;
+
+        if (CellType.NUMERIC.equals(cell.getCellType()))
+            return cell.getNumericCellValue();
+
+        if (CellType.STRING.equals(cell.getCellType()) && !Strings.isBlank(cell.getStringCellValue()))
+            return Double.parseDouble(cell.getStringCellValue());
+
+        return null;
+    }
+
     public static Integer getInteger(Cell cell) {
         if (Objects.isNull(cell))
             return null;
