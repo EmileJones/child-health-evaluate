@@ -9,9 +9,12 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import personal.sun.project.hospital.service.IStatisticsFileService;
+import personal.sun.project.hospital.webserver.entity.vo.R;
 import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
+import personal.sun.utils.CompressUtil;
 
 import javax.servlet.http.HttpServletResponse;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Objects;
 
@@ -22,26 +25,26 @@ public class StatisticsController {
     private IStatisticsFileService statisticsService;
 
     @GetMapping("/patients")
-    public void getPatients(Integer year, HttpServletResponse response) throws IOException {
+    public R getPatients(Integer year) throws IOException {
         Long userId = AuthenticateUtil.getUserId();
         Workbook patientBill = statisticsService.getPatientBill(Objects.requireNonNull(year), userId);
-        response.setHeader("Content-Disposition", "attachment;filename=patient.xlsx");
-        response.setHeader("transfer-encoding", "UTF-8");
-        response.setStatus(HttpStatus.OK.value());
-        response.setContentType(MediaType.APPLICATION_OCTET_STREAM.toString());
-        patientBill.write(response.getOutputStream());
-        response.getOutputStream().flush();
+        byte[] base64FileBytes;
+        try(ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+            patientBill.write(byteArrayOutputStream);
+            base64FileBytes = CompressUtil.encoderBase64( byteArrayOutputStream.toByteArray());
+        }
+        return R.success("ok", new String(base64FileBytes));
     }
 
     @GetMapping("/statistics")
-    public void getStatistics(Integer year, HttpServletResponse response) throws IOException {
+    public R getStatistics(Integer year) throws IOException {
         Long userId = AuthenticateUtil.getUserId();
         Workbook patientBill = statisticsService.getStatisticsFile(Objects.requireNonNull(year), userId);
-        response.setHeader("Content-Disposition", "attachment;filename=patient.xlsx");
-        response.setHeader("transfer-encoding", "UTF-8");
-        response.setStatus(HttpStatus.OK.value());
-        response.setContentType(MediaType.APPLICATION_OCTET_STREAM.toString());
-        patientBill.write(response.getOutputStream());
-        response.getOutputStream().flush();
+        byte[] base64FileBytes;
+        try(ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+            patientBill.write(byteArrayOutputStream);
+            base64FileBytes = CompressUtil.encoderBase64( byteArrayOutputStream.toByteArray());
+        }
+        return R.success("ok", new String(base64FileBytes));
     }
 }

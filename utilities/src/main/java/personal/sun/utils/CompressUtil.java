@@ -6,10 +6,28 @@ import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream;
 import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Base64;
+import java.util.Objects;
 import java.util.zip.GZIPOutputStream;
 
 public class CompressUtil {
-    public static ByteArrayOutputStream targz(Path needBeCompressPath) {
+
+    public static byte[] encoderBase64(final byte[] origin){
+        Objects.requireNonNull(origin, "The origin is null");
+        return Base64.getEncoder().encode(origin);
+    }
+
+    public static byte[] decoderBase64(final byte[] base64Bytes){
+        Objects.requireNonNull(base64Bytes, "The base64 b0ytes is null");
+        return Base64.getDecoder().decode(base64Bytes);
+    }
+
+    /**
+     * Compress a fold to a .targz file
+     * @param needBeCompressPath The fold path that need to compress
+     * @return A ByteArrayOutPutStream
+     */
+    public static ByteArrayOutputStream targz(final Path needBeCompressPath) {
         if (!Files.exists(needBeCompressPath) || !Files.isDirectory(needBeCompressPath))
             throw new IllegalArgumentException("Not a dir path");
         ByteArrayOutputStream fileOutputStream = new ByteArrayOutputStream();

@@ -9,7 +9,6 @@ import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.project.hospital.webserver.entity.vo.R;
 import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController()
@@ -24,7 +23,7 @@ public class UpdateController {
         List<ChildInformation> data = db.getAllDataOfChildrenByIdentity(List.of(identity), AuthenticateUtil.getUserId());
         if (!data.isEmpty())
             return R.success(data.get(0));
-        return R.success(new ArrayList<>());
+        return R.success();
     }
 
     @GetMapping("/name/{name}")
