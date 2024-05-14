@@ -16,7 +16,7 @@ import java.util.Objects;
 public class ToothRule implements ValidRule {
     private static final int MIN_TOOTH_NUM = 16;
     private static final int MAX_TOOTH_NUM = 26;
-    private static final int TOOTH_NUM_CELL_INDEX = 16;
+    private static final int TOOTH_NUM_CELL_INDEX = 15;
 
     @Override
     public void isValid(Workbook workbook) {
