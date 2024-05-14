@@ -29,7 +29,7 @@ public class HeightRule implements ValidRule {
         if (errorMessage.isEmpty())
             return;
 
-        throw new IllegalExcelFormatException("体重不正确", errorMessage);
+        throw new IllegalExcelFormatException("身高不正确", errorMessage);
     }
 
     private void checkSheet(Sheet sheet, List<InvalidCoordinate> errorMessage) {

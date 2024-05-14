@@ -49,7 +49,7 @@ public class ToothRule implements ValidRule {
             if (Objects.isNull(toothNum))
                 return;
             if (toothNum < MIN_TOOTH_NUM || toothNum > MAX_TOOTH_NUM)
-                errorMessage.add(new InvalidCoordinate(cell, String.format("体重不在[%dkg]到[%dkg]之间", MIN_TOOTH_NUM, MAX_TOOTH_NUM)));
+                errorMessage.add(new InvalidCoordinate(cell, String.format("牙齿数量不在[%d个]到[%d个]之间", MIN_TOOTH_NUM, MAX_TOOTH_NUM)));
         } catch (NumberFormatException e) {
             errorMessage.add(new InvalidCoordinate(cell, "牙齿不是一个合法的整数"));
         }
