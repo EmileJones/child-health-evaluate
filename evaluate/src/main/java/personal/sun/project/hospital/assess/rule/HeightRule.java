@@ -16,7 +16,7 @@ import java.util.Objects;
 public class HeightRule implements ValidRule {
     private static final double MIN_HEIGHT = 70;
     private static final double MAX_HEIGHT = 150;
-    private static final int WEIGHT_CELL_INDEX = 13;
+    private static final int HEIGHT_CELL_INDEX = 13;
 
     @Override
     public void isValid(Workbook workbook) {
@@ -37,7 +37,7 @@ public class HeightRule implements ValidRule {
             Row upRow = sheet.getRow(i);
             if (!InspectExcelUtil.haveChildIdentity(upRow))
                 continue;
-            checkCell(upRow.getCell(WEIGHT_CELL_INDEX), errorMessage);
+            checkCell(upRow.getCell(HEIGHT_CELL_INDEX), errorMessage);
         }
     }
 
