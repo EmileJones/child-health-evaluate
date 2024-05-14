@@ -136,9 +136,9 @@ public class RefractionPatientsWriter implements SheetWriter<RefractionPatient> 
             upRow.getCell(15).setCellValue(String.format("%.1f", refractionPatient.getNakedEyeVisionR()));
 
         if (Objects.nonNull(refractionPatient.getSphL()))
-            downRow.getCell(16).setCellValue(String.format("%.2f", refractionPatient.getSphL()));
+            downRow.getCell(16).setCellValue(String.format("%+.2f", refractionPatient.getSphL()));
         if (Objects.nonNull(refractionPatient.getSphR()))
-            upRow.getCell(16).setCellValue(String.format("%.2f", refractionPatient.getSphR()));
+            upRow.getCell(16).setCellValue(String.format("%+.2f", refractionPatient.getSphR()));
 
         if (Objects.nonNull(refractionPatient.getCylL()))
             downRow.getCell(17).setCellValue(String.format("%.2f", refractionPatient.getCylL()));
