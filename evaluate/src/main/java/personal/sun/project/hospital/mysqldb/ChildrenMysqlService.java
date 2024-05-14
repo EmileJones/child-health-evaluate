@@ -83,31 +83,6 @@ public class ChildrenMysqlService implements IChildrenDBService {
     }
 
     @Override
-    public List<ChildInformation> getNeedUploadChildrenInformation(int limit, Long userId) {
-        UploadStatusTable condition = new UploadStatusTable();
-        condition.setNeedUpload(true);
-        condition.setStatus(0);
-        List<UploadStatusTable> select = uploadStatusMapper.select(condition);
-        if (select.isEmpty())
-            return new ArrayList<>();
-        if (select.size() > limit)
-            select = select.subList(0, limit);
-        List<InspectInformationTable> inspectInformationTables = inspectInfoMapper.selectById(select.stream().map(UploadStatusTable::getInspectId).toList());
-        Map<Long, InspectInformationTable> idToInspectInfoTable = inspectInformationTables
-                .stream()
-                .collect(Collectors.toMap(InspectInformationTable::getId, i -> i));
-        Map<String, ChildInformationTable> identityToChildInfoTable = childInfoMapper.selectByChildIdentities(inspectInformationTables
-                        .stream().map(InspectInformationTable::getChildIdentity).toList())
-                .stream()
-                .collect(Collectors.toMap(ChildInformationTable::getIdentity, c -> c));
-        return select.stream().map(ust -> {
-            InspectInformationTable inspectInformationTable = idToInspectInfoTable.get(ust.getInspectId());
-            ChildInformationTable childInformationTable = identityToChildInfoTable.get(inspectInformationTable.getChildIdentity());
-            return EntityUtils.assemble(childInformationTable, List.of(inspectInformationTable), List.of(ust));
-        }).toList();
-    }
-
-    @Override
     public void updateChild(ChildInformation childInfo) {
         Objects.requireNonNull(childInfo, "The child info must be non null");
         Triple<ChildInformationTable, List<InspectInformationTable>, List<UploadStatusTable>> triples = EntityUtils.separate(childInfo);
@@ -156,6 +131,26 @@ public class ChildrenMysqlService implements IChildrenDBService {
         Map<String, Long> stringLongMap = saveInspectInfos(inspectInformationTables, userId);
         List<UploadStatusTable> list = triples.stream().map(Triple::getThird).flatMap(Collection::stream).peek(t -> t.setInspectId(stringLongMap.get(t.getChildIdentity()))).toList();
         saveUploadStatusTable(list);
+    }
+
+    @Override
+    public List<ChildInformation> selectChildrenInformationByUploadStatus(UploadStatusTable condition, Long userId) {
+        List<UploadStatusTable> select = uploadStatusMapper.select(condition);
+        if (select.isEmpty())
+            return new ArrayList<>();
+        List<InspectInformationTable> inspectInformationTables = inspectInfoMapper.selectById(select.stream().map(UploadStatusTable::getInspectId).toList());
+        Map<Long, InspectInformationTable> idToInspectInfoTable = inspectInformationTables
+                .stream()
+                .collect(Collectors.toMap(InspectInformationTable::getId, i -> i));
+        Map<String, ChildInformationTable> identityToChildInfoTable = childInfoMapper.selectByChildIdentities(inspectInformationTables
+                        .stream().map(InspectInformationTable::getChildIdentity).toList())
+                .stream()
+                .collect(Collectors.toMap(ChildInformationTable::getIdentity, c -> c));
+        return select.stream().map(ust -> {
+            InspectInformationTable inspectInformationTable = idToInspectInfoTable.get(ust.getInspectId());
+            ChildInformationTable childInformationTable = identityToChildInfoTable.get(inspectInformationTable.getChildIdentity());
+            return EntityUtils.assemble(childInformationTable, List.of(inspectInformationTable), List.of(ust));
+        }).toList();
     }
 
     private void saveUploadStatusTable(List<UploadStatusTable> tables) {
