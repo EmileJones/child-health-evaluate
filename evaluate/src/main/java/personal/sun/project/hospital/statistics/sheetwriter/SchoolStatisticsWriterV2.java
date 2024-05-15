@@ -2,6 +2,7 @@ package personal.sun.project.hospital.statistics.sheetwriter;
 
 import org.apache.poi.ss.usermodel.*;
 import personal.sun.project.hospital.entity.statistics.Statistics;
+import personal.sun.project.hospital.utils.HosipitalUtil;
 import personal.sun.utils.ExcelUtil;
 
 import java.io.IOException;
@@ -47,6 +48,7 @@ public class SchoolStatisticsWriterV2 implements SheetWriter<Statistics> {
         cellStyle.setBorderLeft(BorderStyle.THIN);
         cellStyle.setBorderRight(BorderStyle.THIN);
 
+        data = data.stream().sorted((a,b) -> -HosipitalUtil.compareClassName(a.getClazz(), b.getClazz())).toList();
         int rowIndex = 3;
         for (Statistics e : data) {
             Row row = targetSheet.createRow(rowIndex);
