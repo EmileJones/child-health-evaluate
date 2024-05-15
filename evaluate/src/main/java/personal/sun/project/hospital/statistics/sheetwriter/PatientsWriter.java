@@ -28,19 +28,6 @@ public class PatientsWriter implements SheetWriter<Patient> {
         return template;
     }
 
-    private static Map<String, Integer> getMapClassNameToInt() {
-        if (Objects.nonNull(mapClassNameToInt))
-            return mapClassNameToInt;
-        mapClassNameToInt = new HashMap<>();
-        InputStream classSortRule = PatientsWriter.class.getClassLoader().getResourceAsStream("ClassSortRule");
-        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(classSortRule));
-        List<String> lines = bufferedReader.lines().collect(Collectors.toList());
-        int nowValue = lines.size();
-        for (String line : lines)
-            mapClassNameToInt.put(line, nowValue--);
-        return mapClassNameToInt;
-    }
-
     @Override
     public void write(Collection<Patient> data, Sheet targetSheet, Workbook targetWorkbook) {
         Objects.requireNonNull(data);
@@ -59,7 +46,7 @@ public class PatientsWriter implements SheetWriter<Patient> {
         cellStyle.setBorderLeft(BorderStyle.THIN);
         cellStyle.setBorderRight(BorderStyle.THIN);
 
-        data = sortByClassName(data);
+        data = data.stream().sorted((a, b) -> -HosipitalUtil.compareClassName(a.getClassName(), b.getClassName())).toList();
         int line = 3;
         for (Patient p : data) {
             Row row = targetSheet.createRow(line);
@@ -71,21 +58,6 @@ public class PatientsWriter implements SheetWriter<Patient> {
     private void writeTitle(Sheet target, Integer year, String schoolName) {
         Cell titleCell = target.getRow(0).getCell(3);
         titleCell.setCellValue(String.format(titleCell.getStringCellValue(), year, schoolName));
-    }
-
-    private Collection<Patient> sortByClassName(Collection<Patient> data) {
-        return data.stream().sorted((a, b) -> {
-            String aClassName = a.getClassName();
-            String bClassName = b.getClassName();
-            int aValue = getMapClassNameToInt().getOrDefault(aClassName, 0);
-            int bValue = getMapClassNameToInt().getOrDefault(bClassName, 0);
-            int compare = 0;
-            if (aValue == 0 && bValue == 0)
-                compare = aClassName.compareTo(bClassName);
-            compare = aValue - bValue;
-            compare = -compare;
-            return compare;
-        }).collect(Collectors.toList());
     }
 
     private void writeDatumInRow(Row row, Patient patient, CellStyle cellStyle) {
