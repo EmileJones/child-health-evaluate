@@ -2,11 +2,9 @@ package personal.sun.utils;
 
 import org.joda.time.DateTime;
 import org.joda.time.format.DateTimeFormat;
+import org.joda.time.format.DateTimeFormatter;
 
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class DateUtil {
@@ -46,11 +44,15 @@ public class DateUtil {
         if (Objects.isNull(dateStr))
             return false;
         String[] split = dateStr.split("[,|.|\\-|/|:|\\s]");
-        if (split.length < 3)
+        if (split.length != 3)
             return false;
         try {
-            Arrays.stream(split).map(Integer::parseInt).collect(Collectors.toList());
-        } catch (NumberFormatException e) {
+            StringJoiner stringJoiner = new StringJoiner("/");
+            stringJoiner.add(split[0]);
+            stringJoiner.add(split[1]);
+            stringJoiner.add(split[2]);
+            DateTime.parse(stringJoiner.toString(), DateTimeFormat.forPattern("yyyy/MM/dd"));
+        } catch (IllegalArgumentException e) {
             return false;
         }
         return true;
