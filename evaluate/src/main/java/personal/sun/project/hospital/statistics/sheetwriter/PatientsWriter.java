@@ -6,13 +6,13 @@ import personal.sun.project.hospital.utils.HosipitalUtil;
 import personal.sun.utils.DateUtil;
 import personal.sun.utils.ExcelUtil;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Collection;
-import java.util.Objects;
+import java.io.*;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class PatientsWriter implements SheetWriter<Patient> {
     private static Sheet template;
+    private static Map<String, Integer> mapClassNameToInt;
 
     private static Sheet getTemplate() {
         if (Objects.nonNull(template))
@@ -28,11 +28,25 @@ public class PatientsWriter implements SheetWriter<Patient> {
         return template;
     }
 
+    private static Map<String, Integer> getMapClassNameToInt() {
+        if (Objects.nonNull(mapClassNameToInt))
+            return mapClassNameToInt;
+        mapClassNameToInt = new HashMap<>();
+        InputStream classSortRule = PatientsWriter.class.getClassLoader().getResourceAsStream("ClassSortRule");
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(classSortRule));
+        List<String> lines = bufferedReader.lines().collect(Collectors.toList());
+        int nowValue = lines.size();
+        for (String line : lines)
+            mapClassNameToInt.put(line, nowValue--);
+        return mapClassNameToInt;
+    }
+
     @Override
     public void write(Collection<Patient> data, Sheet targetSheet, Workbook targetWorkbook) {
         Objects.requireNonNull(data);
         Objects.requireNonNull(targetSheet);
         Objects.requireNonNull(targetWorkbook);
+
 
         Sheet originSheet = getTemplate();
         ExcelUtil.copySheet(originSheet, targetSheet, targetWorkbook);
@@ -45,6 +59,7 @@ public class PatientsWriter implements SheetWriter<Patient> {
         cellStyle.setBorderLeft(BorderStyle.THIN);
         cellStyle.setBorderRight(BorderStyle.THIN);
 
+        data = sortByClassName(data);
         int line = 3;
         for (Patient p : data) {
             Row row = targetSheet.createRow(line);
@@ -58,11 +73,24 @@ public class PatientsWriter implements SheetWriter<Patient> {
         titleCell.setCellValue(String.format(titleCell.getStringCellValue(), year, schoolName));
     }
 
+    private Collection<Patient> sortByClassName(Collection<Patient> data) {
+        return data.stream().sorted((a, b) -> {
+            String aClassName = a.getClassName();
+            String bClassName = b.getClassName();
+            int aValue = getMapClassNameToInt().getOrDefault(aClassName, 0);
+            int bValue = getMapClassNameToInt().getOrDefault(bClassName, 0);
+            int compare = 0;
+            if (aValue == 0 && bValue == 0)
+                compare = aClassName.compareTo(bClassName);
+            compare = aValue - bValue;
+            compare = -compare;
+            return compare;
+        }).collect(Collectors.toList());
+    }
+
     private void writeDatumInRow(Row row, Patient patient, CellStyle cellStyle) {
         for (int i = 0; i <= 25; i++)
             row.createCell(i).setCellStyle(cellStyle);
-
-
         row.getCell(0).setCellValue(DateUtil.formatDate(patient.getInspectTime().toDate()));
         row.getCell(2).setCellValue(HosipitalUtil.ageToString(patient.getAgeMonth()));
         row.getCell(3).setCellValue(patient.getClassName());
