@@ -1,15 +1,34 @@
 package personal.sun.project.hospital.utils;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Scanner;
+import personal.sun.project.hospital.statistics.sheetwriter.PatientsWriter;
+
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * @author sunhongfei
  */
 public class HosipitalUtil {
+    private static Map<String, Integer> mapClassNameToInt;
+
+    private static Map<String, Integer> getMapClassNameToInt() {
+        if (Objects.nonNull(mapClassNameToInt))
+            return mapClassNameToInt;
+        mapClassNameToInt = new HashMap<>();
+        InputStream classSortRule = PatientsWriter.class.getClassLoader().getResourceAsStream("ClassSortRule");
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(classSortRule));
+        List<String> lines = bufferedReader.lines().collect(Collectors.toList());
+        int nowValue = lines.size();
+        for (String line : lines)
+            mapClassNameToInt.put(line, nowValue--);
+        return mapClassNameToInt;
+    }
+
     public static String ageToString(Integer month) {
         if (Objects.isNull(month))
             return null;
@@ -70,5 +89,14 @@ public class HosipitalUtil {
         int yearInt = Integer.parseInt(year);
         int mouthInt = Integer.parseInt(mouth);
         return yearInt * 12 + mouthInt;
+    }
+
+    public static int compareClassName(String aClassName, String bClassName) {
+        int aValue = getMapClassNameToInt().getOrDefault(aClassName, 0);
+        int bValue = getMapClassNameToInt().getOrDefault(bClassName, 0);
+        int compare = aValue - bValue;;
+        if (aValue == 0 && bValue == 0)
+            compare = aClassName.compareTo(bClassName);
+        return compare;
     }
 }

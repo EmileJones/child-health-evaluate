@@ -56,6 +56,7 @@ public class RefractionPatientsWriter implements SheetWriter<RefractionPatient> 
         aCellStyle.setBorderRight(BorderStyle.THIN);
         aCellStyle.setBorderTop(BorderStyle.THIN);
 
+        data = data.stream().sorted((a, b) -> -HosipitalUtil.compareClassName(a.getClassName(), b.getClassName())).toList();
         int line = 3;
         for (RefractionPatient p : data) {
             Row upRow = targetSheet.createRow(line);
