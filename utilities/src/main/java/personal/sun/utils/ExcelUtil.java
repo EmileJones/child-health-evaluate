@@ -4,9 +4,6 @@ import org.apache.logging.log4j.util.Strings;
 import org.apache.poi.ss.usermodel.*;
 import personal.sun.utils.exception.NotAIntegerStr;
 
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.util.Date;
 import java.util.Objects;
 
@@ -47,7 +44,7 @@ public class ExcelUtil {
             return (float) cell.getNumericCellValue();
 
         if (CellType.STRING.equals(cell.getCellType()) && !Strings.isBlank(cell.getStringCellValue()))
-            return Float.parseFloat(cell.getStringCellValue());
+            return Float.parseFloat(cell.getStringCellValue().strip());
 
         return null;
     }
@@ -70,7 +67,7 @@ public class ExcelUtil {
             return null;
 
         if (CellType.STRING.equals(cell.getCellType()) && !Strings.isBlank(cell.getStringCellValue()))
-            return Integer.parseInt(cell.getStringCellValue());
+            return Integer.parseInt(cell.getStringCellValue().strip());
 
         if (CellType.NUMERIC.equals(cell.getCellType()))
             return (int) cell.getNumericCellValue();
@@ -83,7 +80,7 @@ public class ExcelUtil {
             return null;
 
         if (CellType.STRING.equals(cell.getCellType()) && !Strings.isBlank(cell.getStringCellValue()))
-            return DateUtil.parse(cell.getStringCellValue());
+            return DateUtil.parse(cell.getStringCellValue().strip());
 
         if (CellType.NUMERIC.equals(cell.getCellType()))
             return cell.getDateCellValue();
