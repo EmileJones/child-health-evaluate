@@ -37,15 +37,6 @@ public interface IChildrenDBService {
     List<ChildInformation> getAllDataOfChildrenByYear(int year, Long userId);
 
     /**
-     * 获取需要被录入数据的儿童信息
-     *
-     * @param limit  需要几个数据
-     * @param userId 用户id
-     * @return 需要录入数据的儿童信息
-     */
-    List<ChildInformation> getNeedUploadChildrenInformation(int limit, Long userId);
-
-    /**
      * 根据id，更新儿童数据
      *
      * @param childInfo 需要更改的儿童数据（非null数据为需要修改的数据）
@@ -56,14 +47,15 @@ public interface IChildrenDBService {
      * 根据inspectId修改状态
      *
      * @param uploadStatusTableList 需要更改的内容
-     * @param userId 用户id
+     * @param userId                用户id
      */
     void updateUploadStatus(List<UploadStatusTable> uploadStatusTableList, Long userId);
 
     /**
      * 通过 inspectId 查找更新状态
+     *
      * @param inspectIds id列表
-     * @param userId 用户id
+     * @param userId     用户id
      * @return UploadStatusTable 列表
      */
     List<UploadStatusTable> selectUploadStatusByInspectId(List<Long> inspectIds, Long userId);
@@ -75,4 +67,12 @@ public interface IChildrenDBService {
      * @param userId       用户id
      */
     void insertChildren(List<ChildInformation> childrenList, Long userId);
+
+    /**
+     * 根据录入条件查找符合查询条件的所有儿童信息
+     * @param condition  查询条件
+     * @param userId 用户id
+     * @return 查询结果
+     */
+    List<ChildInformation> selectChildrenInformationByUploadStatus(UploadStatusTable condition, Long userId);
 }
