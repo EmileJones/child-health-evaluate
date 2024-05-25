@@ -1,4 +1,4 @@
-package personal.sun.project.hospital.assess.rule;
+package personal.sun.project.hospital.assess.input.rule;
 
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
@@ -6,6 +6,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.joda.time.DateTime;
 import org.joda.time.Months;
+import personal.sun.project.hospital.assess.input.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;

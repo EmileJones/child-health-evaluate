@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import personal.sun.project.hospital.assess.input.ExcelReader;
-import personal.sun.project.hospital.assess.rule.*;
+import personal.sun.project.hospital.assess.input.rule.*;
 import personal.sun.project.hospital.entity.inspect.AssessResult;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.entity.inspect.InspectInformation;
@@ -62,6 +62,7 @@ public class AssessFileService implements IAssessFileService {
         excelReader.register(new HeightRule());
         excelReader.register(new WeightRule());
         excelReader.register(new ToothRule());
+        excelReader.register(new HbRule());
         List<ChildInformation> childrenInfo = excelReader.getAllChildrenInfo();
         // 评估
         childrenInfo = assessService.assessChildren(childrenInfo, userId);

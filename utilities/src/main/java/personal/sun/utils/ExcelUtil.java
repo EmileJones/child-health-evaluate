@@ -57,7 +57,7 @@ public class ExcelUtil {
             return cell.getNumericCellValue();
 
         if (CellType.STRING.equals(cell.getCellType()) && !Strings.isBlank(cell.getStringCellValue()))
-            return Double.parseDouble(cell.getStringCellValue());
+            return Double.parseDouble(cell.getStringCellValue().strip());
 
         return null;
     }
