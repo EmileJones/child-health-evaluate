@@ -1,9 +1,10 @@
-package personal.sun.project.hospital.assess.rule;
+package personal.sun.project.hospital.assess.input.rule;
 
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
+import personal.sun.project.hospital.assess.input.ValidRule;
 import personal.sun.project.hospital.assess.util.InspectExcelUtil;
 import personal.sun.project.hospital.exception.IllegalExcelFormatException;
 import personal.sun.project.hospital.exception.entity.InvalidCoordinate;
@@ -13,10 +14,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-public class HeightRule implements ValidRule {
-    private static final double MIN_HEIGHT = 70;
-    private static final double MAX_HEIGHT = 150;
-    private static final int HEIGHT_CELL_INDEX = 13;
+public class ToothRule implements ValidRule {
+    private static final int MIN_TOOTH_NUM = 16;
+    private static final int MAX_TOOTH_NUM = 26;
+    private static final int TOOTH_NUM_CELL_INDEX = 15;
 
     @Override
     public void isValid(Workbook workbook) {
@@ -29,7 +30,7 @@ public class HeightRule implements ValidRule {
         if (errorMessage.isEmpty())
             return;
 
-        throw new IllegalExcelFormatException("身高不正确", errorMessage);
+        throw new IllegalExcelFormatException("牙齿数量不正确", errorMessage);
     }
 
     private void checkSheet(Sheet sheet, List<InvalidCoordinate> errorMessage) {
@@ -37,7 +38,7 @@ public class HeightRule implements ValidRule {
             Row upRow = sheet.getRow(i);
             if (!InspectExcelUtil.haveChildIdentity(upRow))
                 continue;
-            checkCell(upRow.getCell(HEIGHT_CELL_INDEX), errorMessage);
+            checkCell(upRow.getCell(TOOTH_NUM_CELL_INDEX), errorMessage);
         }
     }
 
@@ -45,13 +46,13 @@ public class HeightRule implements ValidRule {
         if (ExcelUtil.isEmptyCell(cell))
             return;
         try {
-            Double height = ExcelUtil.getDouble(cell);
-            if (Objects.isNull(height))
+            Integer toothNum = ExcelUtil.getInteger(cell);
+            if (Objects.isNull(toothNum))
                 return;
-            if (height < MIN_HEIGHT || height > MAX_HEIGHT)
-                errorMessage.add(new InvalidCoordinate(cell, String.format("身高不在[%.0fcm]到[%.0fcm]之间", MIN_HEIGHT, MAX_HEIGHT)));
+            if (toothNum < MIN_TOOTH_NUM || toothNum > MAX_TOOTH_NUM)
+                errorMessage.add(new InvalidCoordinate(cell, String.format("牙齿数量不在[%d个]到[%d个]之间", MIN_TOOTH_NUM, MAX_TOOTH_NUM)));
         } catch (NumberFormatException e) {
-            errorMessage.add(new InvalidCoordinate(cell, "身高不是一个合法的数字"));
+            errorMessage.add(new InvalidCoordinate(cell, "牙齿不是一个合法的整数"));
         }
     }
 }

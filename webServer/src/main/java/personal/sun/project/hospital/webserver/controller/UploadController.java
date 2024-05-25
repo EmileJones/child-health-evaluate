@@ -43,7 +43,9 @@ public class UploadController {
     public R getUploadInformationByCondition() {
         List<ChildInformation> haveException = service.getUploadExceptionChildInformation(0, Integer.MAX_VALUE, AuthenticateUtil.getUserId());
         List<ChildInformation> haveNotArchive = service.getHaveNotArchiveChildInformation(0, Integer.MAX_VALUE, AuthenticateUtil.getUserId());
-        haveNotArchive.addAll(haveException);
-        return R.success(haveNotArchive);
+        ArrayList<ChildInformation> childInformations = new ArrayList<>();
+        childInformations.addAll(haveException);
+        childInformations.addAll(haveNotArchive);
+        return R.success(childInformations);
     }
 }
