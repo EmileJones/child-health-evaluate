@@ -62,6 +62,7 @@ public class AssessFileService implements IAssessFileService {
         excelReader.register(new HeightRule());
         excelReader.register(new WeightRule());
         excelReader.register(new ToothRule());
+        excelReader.register(new HbRule());
         List<ChildInformation> childrenInfo = excelReader.getAllChildrenInfo();
         // 评估
         childrenInfo = assessService.assessChildren(childrenInfo, userId);
