@@ -126,7 +126,7 @@
             <if test="hbEvaluate != null">`hb_evaluate` = #{hbEvaluate},</if>
             <if test="eyesight != null">`eyesight` = #{eyesight},</if>
             <if test="refraction != null">`refraction` = #{refraction},</if>
-            <if test="eyeSightIlls != null">and `eye_sight_ills` = #{eyeSightIlls},</if>
+            <if test="eyeSightIlls != null">`eye_sight_ills` = #{eyeSightIlls},</if>
         </set>
         where `id` = #{id}
     </update>
