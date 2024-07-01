@@ -42,6 +42,8 @@ public class DateRule implements ValidRule {
     }
 
     private boolean requireEmpty(Row row, List<InvalidCoordinate> invalidCells) {
+        if (Objects.isNull(row))
+            return true;
         Cell cell = row.getCell(0);
         if (Objects.isNull(cell) || CellType.BLANK.equals(cell.getCellType()))
             return true;
