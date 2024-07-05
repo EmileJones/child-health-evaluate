@@ -1,6 +1,6 @@
 package personal.sun.project.hospital.exception;
 
-public class AuthenticateException extends RuntimeException{
+public class AuthenticateException extends CanBeResolvedException{
     public AuthenticateException() {
     }
 

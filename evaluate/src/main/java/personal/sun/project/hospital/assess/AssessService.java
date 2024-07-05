@@ -11,6 +11,7 @@ import personal.sun.project.hospital.entity.inspect.AssessResult;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
 import personal.sun.project.hospital.entity.vo.BasicPhysicalAssessResult;
 import personal.sun.project.hospital.entity.vo.BasicPhysicalInfo;
+import personal.sun.project.hospital.exception.NegativeAgeException;
 import personal.sun.project.hospital.service.IAssessService;
 import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.utils.DateUtil;
@@ -87,6 +88,9 @@ public class AssessService implements IAssessService {
         DateTime birthday = new DateTime(DateUtil.parse(basicPhysicalInfo.getBirthday()));
         DateTime inspectTime = new DateTime(DateUtil.parse(basicPhysicalInfo.getInspectDate()));
         int age = Months.monthsBetween(birthday, inspectTime).getMonths();
+        if (age < 0)
+            throw new NegativeAgeException("年龄不能为负数");
+
         basicPhysicalAssessResult.setAge(age);
         if (basicPhysicalInfo.getMale()) {
             basicPhysicalAssessResult.setAgeAndHeight(assessMath.heightAssess(age, basicPhysicalInfo.getHeight(), maleHeightHashMap));
