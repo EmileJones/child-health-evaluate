@@ -12,7 +12,7 @@ import java.util.*;
 public class WeightAssessStandardFileReader implements IStandardFileReader {
     @Override
     public Object read(Sheet sheet) {
-        Map<Integer, List<Float>> heightHashMap = new HashMap<>();
+        Map<Integer, List<Float>> weightHashMap = new HashMap<>();
 
         for (Row row : sheet) {
             for (Cell cell : row) {
@@ -23,20 +23,20 @@ public class WeightAssessStandardFileReader implements IStandardFileReader {
         String mouth = null;
         for (int i = 3; i < sheet.getLastRowNum(); i++) {
             Row row = sheet.getRow(i);
-            List<Float> heightFloats = new ArrayList<>();
+            List<Float> weightFloats;
             String value = row.getCell(0).getStringCellValue();
             if (!value.isEmpty()) year = value;
             mouth = row.getCell(1).getStringCellValue();
 
-            heightFloats = Arrays.asList(Float.parseFloat(row.getCell(9).getStringCellValue()),
+            weightFloats = Arrays.asList(Float.parseFloat(row.getCell(9).getStringCellValue()),
                     Float.parseFloat(row.getCell(10).getStringCellValue()),
                     Float.parseFloat(row.getCell(11).getStringCellValue()),
                     Float.parseFloat(row.getCell(12).getStringCellValue()),
                     Float.parseFloat(row.getCell(13).getStringCellValue()),
                     Float.parseFloat(row.getCell(14).getStringCellValue()),
                     Float.parseFloat(row.getCell(15).getStringCellValue()));
-            heightHashMap.put(HosipitalUtil.getMouth(year, mouth), heightFloats);
+            weightHashMap.put(HosipitalUtil.getMouth(year, mouth), weightFloats);
         }
-        return heightHashMap;
+        return weightHashMap;
     }
 }

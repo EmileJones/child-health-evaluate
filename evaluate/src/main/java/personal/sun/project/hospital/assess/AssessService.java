@@ -31,6 +31,8 @@ public class AssessService implements IAssessService {
     @Autowired
     private IChildrenDBService childrenDBService;
 
+    private HashMap<Integer, List<Float>> maleHeadCircumferenceHashMap;
+    private HashMap<Integer, List<Float>> femaleHeadCircumferenceHashMap;
     private HashMap<Integer, List<Float>> maleHeightHashMap;
     private HashMap<Integer, List<Float>> femaleHeightHashMap;
     private HashMap<Integer, List<Float>> maleWeightHashMap;
@@ -43,6 +45,8 @@ public class AssessService implements IAssessService {
 
     @PostConstruct
     public void register() {
+        standardDataDBInCache.register("头围男1", "男1", new HeadCircumferenceAssessStandardFileReader());
+        standardDataDBInCache.register("头围女1", "女1", new HeadCircumferenceAssessStandardFileReader());
         standardDataDBInCache.register("身高男1", "男1", new HeightAssessStandardFileReader());
         standardDataDBInCache.register("身高女1", "女1", new HeightAssessStandardFileReader());
         standardDataDBInCache.register("体重男1", "男1", new WeightAssessStandardFileReader());
@@ -54,6 +58,8 @@ public class AssessService implements IAssessService {
         standardDataDBInCache.register("Hb", "Hb", new HbAssessStandardFileReader());
         standardDataDBInCache.register("eyeSight", "视力", new EyeSightAssessStandardFileReader());
 
+        maleHeadCircumferenceHashMap = standardDataDBInCache.get("头围男1", HashMap.class);
+        femaleHeadCircumferenceHashMap = standardDataDBInCache.get("头围女1", HashMap.class);
         maleHeightHashMap = standardDataDBInCache.get("身高男1", HashMap.class);
         femaleHeightHashMap = standardDataDBInCache.get("身高女1", HashMap.class);
         maleWeightHashMap = standardDataDBInCache.get("体重男1", HashMap.class);
@@ -85,6 +91,7 @@ public class AssessService implements IAssessService {
         if (basicPhysicalInfo.getMale()) {
             basicPhysicalAssessResult.setAgeAndHeight(assessMath.heightAssess(age, basicPhysicalInfo.getHeight(), maleHeightHashMap));
             basicPhysicalAssessResult.setAgeAndWeight(assessMath.weightAssess(age, basicPhysicalInfo.getWeight(), maleWeightHashMap));
+            basicPhysicalAssessResult.setAgeAndHeadCircumference(assessMath.headCircumferenceAssess(age,basicPhysicalInfo.getHeadCircumference(), maleHeadCircumferenceHashMap));
             if (age < 24)
                 basicPhysicalAssessResult.setHeightAndWeight(assessMath.bmiAssess(basicPhysicalInfo.getHeight(), basicPhysicalInfo.getWeight(), maleUniformityHashMap));
             else
@@ -92,6 +99,7 @@ public class AssessService implements IAssessService {
         } else {
             basicPhysicalAssessResult.setAgeAndHeight(assessMath.heightAssess(age, basicPhysicalInfo.getHeight(), femaleHeightHashMap));
             basicPhysicalAssessResult.setAgeAndWeight(assessMath.weightAssess(age, basicPhysicalInfo.getWeight(), femaleWeightHashMap));
+            basicPhysicalAssessResult.setAgeAndHeadCircumference(assessMath.headCircumferenceAssess(age,basicPhysicalInfo.getHeadCircumference(), femaleHeadCircumferenceHashMap));
             if (age < 24)
                 basicPhysicalAssessResult.setHeightAndWeight(assessMath.bmiAssess(basicPhysicalInfo.getHeight(), basicPhysicalInfo.getWeight(), femaleUniformityHashMap));
             else

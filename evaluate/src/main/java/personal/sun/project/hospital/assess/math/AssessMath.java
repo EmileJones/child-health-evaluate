@@ -17,6 +17,26 @@ public class AssessMath {
         return "心理发育偏异";
     }
 
+    public String headCircumferenceAssess(Integer age, Float headCircumference, Map<Integer, List<Float>> headCircumferenceAssessStandardData) {
+        if (Objects.isNull(headCircumference) || Objects.isNull(age))
+            return null;
+
+        List<Float> headCircumferenceList = null;
+        while (Objects.isNull(headCircumferenceList)) {
+            headCircumferenceList = headCircumferenceAssessStandardData.get(age);
+            age--;
+        }
+
+        if (headCircumference < headCircumferenceList.get(0)) return "超下";
+        if (headCircumference >= headCircumferenceList.get(0) && headCircumference < headCircumferenceList.get(1)) return "下";
+        if (headCircumference >= headCircumferenceList.get(1) && headCircumference < headCircumferenceList.get(2)) return "中下";
+        if (headCircumference >= headCircumferenceList.get(2) && headCircumference < headCircumferenceList.get(4)) return "中";
+        if (headCircumference >= headCircumferenceList.get(4) && headCircumference < headCircumferenceList.get(5)) return "中上";
+        if (headCircumference >= headCircumferenceList.get(5) && headCircumference < headCircumferenceList.get(6)) return "上";
+        if (headCircumference >= headCircumferenceList.get(6)) return "超上";
+        return null;
+    }
+
     public String heightAssess(Integer age, Float height,
                                Map<Integer, List<Float>> heightAssessStandardData) {
         if (Objects.isNull(height) || Objects.isNull(age))
