@@ -17,6 +17,26 @@ public class AssessMath {
         return "心理发育偏异";
     }
 
+    public String heightAssess(Integer age, Float height,
+                               Map<Integer, List<Float>> heightAssessStandardData) {
+        if (Objects.isNull(height) || Objects.isNull(age))
+            return null;
+
+        List<Float> heightList = null;
+        while (Objects.isNull(heightList)) {
+            heightList = heightAssessStandardData.get(age);
+            age--;
+        }
+        Objects.requireNonNull(heightList);
+        if (height < heightList.get(0)) return "重度生长迟缓";
+        if (height >= heightList.get(0) && height < heightList.get(1)) return "生长迟缓";
+        if (height >= heightList.get(1) && height < heightList.get(2)) return "中下";
+        if (height >= heightList.get(2) && height < heightList.get(4)) return "中";
+        if (height >= heightList.get(4) && height < heightList.get(5)) return "中上";
+        if (height >= heightList.get(5) && height < heightList.get(6)) return "上";
+        if (height >= heightList.get(6)) return "超上";
+        return null;
+    }
 
     public String heightAssess(Integer age, Float height, Float lastYearHeight,
                                Map<Integer, List<Float>> heightAssessStandardData) {
@@ -62,6 +82,9 @@ public class AssessMath {
         return null;
     }
 
+    /**
+     * 小于两岁使用这个方法评估bmi
+     */
     public String bmiAssess(Float height, Float weight,
                             Map<Float, List<Float>> bmiAssessStandardData) {
         if (Objects.isNull(height) || Objects.isNull(weight))
@@ -75,6 +98,9 @@ public class AssessMath {
         return bmiAssess(weight, Objects.requireNonNull(weightList));
     }
 
+    /**
+     * 大于等于两岁使用这个方法评估bmi
+     */
     public String bmiAssess(Integer age, Float height, Float weight,
                             Map<Integer, List<Float>> bmiAssessStandardData) {
         if (Objects.isNull(height) || Objects.isNull(weight) || Objects.isNull(age))

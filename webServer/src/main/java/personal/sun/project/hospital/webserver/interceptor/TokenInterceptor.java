@@ -29,6 +29,7 @@ public class TokenInterceptor implements HandlerInterceptor {
         String token = request.getHeader("token");
         User user;
         if (Objects.isNull(token)) {
+            System.err.println(request.getRequestURL());
             response.setStatus(jakarta.servlet.http.HttpServletResponse.SC_UNAUTHORIZED);
             response.getOutputStream().write(JsonUtil.toJson(R.nonAuthenticate("未登录")).getBytes(StandardCharsets.UTF_8));
             return false;
