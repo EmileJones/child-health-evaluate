@@ -12,7 +12,8 @@ public class InterceptorConfigure implements WebMvcConfigurer {
         registry.addInterceptor(new TokenInterceptor())
                 .addPathPatterns("/**")
                 .excludePathPatterns("/login")
-                .excludePathPatterns("/error");
+                .excludePathPatterns("/error")
+                .excludePathPatterns("/free/**");
         WebMvcConfigurer.super.addInterceptors(registry);
     }
 }

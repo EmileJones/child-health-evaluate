@@ -16,7 +16,19 @@ public class DateUtil {
     public static Date parse(String dateStr) {
         if (Objects.isNull(dateStr))
             return null;
-        String[] split = dateStr.split("[,|.|\\-|/|:|\\s]");
+        String[] split = dateStr.strip().split("[,|.|\\-|/|:|\\s]");
+        if (split.length == 1){
+            try {
+                return DateTimeFormat.forPattern("yyyyMMdd").parseDateTime(split[0]).toDate();
+            }catch (IllegalArgumentException e){
+                // do nothing
+            }
+            try {
+                return DateTimeFormat.forPattern("yyMMdd").parseDateTime(split[0]).toDate();
+            }catch (IllegalArgumentException e){
+                // do nothing
+            }
+        }
         if (split.length < 3)
             throw new IllegalArgumentException("dateStr is not a date format");
         List<Integer> integers = Arrays.stream(split).map(Integer::parseInt).toList();

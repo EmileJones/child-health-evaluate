@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.assess;
 
+import org.joda.time.DateTime;
+import org.joda.time.Months;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import personal.sun.project.hospital.assess.math.AssessMath;
@@ -7,6 +9,8 @@ import personal.sun.project.hospital.assess.standarddata.*;
 import personal.sun.project.hospital.assess.standarddata.reader.*;
 import personal.sun.project.hospital.entity.inspect.AssessResult;
 import personal.sun.project.hospital.entity.inspect.ChildInformation;
+import personal.sun.project.hospital.entity.vo.BasicPhysicalAssessResult;
+import personal.sun.project.hospital.entity.vo.BasicPhysicalInfo;
 import personal.sun.project.hospital.service.IAssessService;
 import personal.sun.project.hospital.service.IChildrenDBService;
 import personal.sun.utils.DateUtil;
@@ -69,6 +73,32 @@ public class AssessService implements IAssessService {
 
         childInfoList.forEach(childInfo -> assess(childInfo, lastYearData.get(childInfo.getIdentity())));
         return childInfoList;
+    }
+
+    @Override
+    public BasicPhysicalAssessResult assessBasicPhysicalStatus(BasicPhysicalInfo basicPhysicalInfo) {
+        BasicPhysicalAssessResult basicPhysicalAssessResult = new BasicPhysicalAssessResult();
+        DateTime birthday = new DateTime(DateUtil.parse(basicPhysicalInfo.getBirthday()));
+        DateTime inspectTime = new DateTime(DateUtil.parse(basicPhysicalInfo.getInspectDate()));
+        int age = Months.monthsBetween(birthday, inspectTime).getMonths();
+        basicPhysicalAssessResult.setAge(age);
+        if (basicPhysicalInfo.getMale()) {
+            basicPhysicalAssessResult.setAgeAndHeight(assessMath.heightAssess(age, basicPhysicalInfo.getHeight(), maleHeightHashMap));
+            basicPhysicalAssessResult.setAgeAndWeight(assessMath.weightAssess(age, basicPhysicalInfo.getWeight(), maleWeightHashMap));
+            if (age < 24)
+                basicPhysicalAssessResult.setHeightAndWeight(assessMath.bmiAssess(basicPhysicalInfo.getHeight(), basicPhysicalInfo.getWeight(), maleUniformityHashMap));
+            else
+                basicPhysicalAssessResult.setHeightAndWeight(assessMath.bmiAssess(age, basicPhysicalInfo.getHeight(), basicPhysicalInfo.getWeight(), maleBMIUniformityHashMap));
+        } else {
+            basicPhysicalAssessResult.setAgeAndHeight(assessMath.heightAssess(age, basicPhysicalInfo.getHeight(), femaleHeightHashMap));
+            basicPhysicalAssessResult.setAgeAndWeight(assessMath.weightAssess(age, basicPhysicalInfo.getWeight(), femaleWeightHashMap));
+            if (age < 24)
+                basicPhysicalAssessResult.setHeightAndWeight(assessMath.bmiAssess(basicPhysicalInfo.getHeight(), basicPhysicalInfo.getWeight(), femaleUniformityHashMap));
+            else
+                basicPhysicalAssessResult.setHeightAndWeight(assessMath.bmiAssess(age, basicPhysicalInfo.getHeight(), basicPhysicalInfo.getWeight(), femaleBMIUniformityHashMap));
+        }
+
+        return basicPhysicalAssessResult;
     }
 
     private void assess(ChildInformation now, ChildInformation lastYear) {
