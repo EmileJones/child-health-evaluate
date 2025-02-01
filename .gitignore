@@ -46,5 +46,9 @@ logs/
 # record file
 records/
 
+# docker file
+nginx/
+mysql/
+
 # mac
 .DS_Store
