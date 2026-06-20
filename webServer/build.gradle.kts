@@ -9,6 +9,8 @@ dependencies {
     implementation(project(":evaluate"))
     implementation(project(":utilities"))
 
+    implementation("org.springdoc:springdoc-openapi-ui:1.7.0")
+
     // Aop
     implementation("org.springframework.boot:spring-boot-starter-aop:2.7.18")
 

@@ -13,7 +13,12 @@ public class InterceptorConfigure implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 .excludePathPatterns("/login")
                 .excludePathPatterns("/error")
-                .excludePathPatterns("/free/**");
+                .excludePathPatterns("/free/**")
+                .excludePathPatterns("/open-api/**")
+                .excludePathPatterns("/swagger-ui/**")
+                .excludePathPatterns("/swagger-ui.html")
+                .excludePathPatterns("/v3/api-docs/**")
+                .excludePathPatterns("/webjars/**");
         WebMvcConfigurer.super.addInterceptors(registry);
     }
 }

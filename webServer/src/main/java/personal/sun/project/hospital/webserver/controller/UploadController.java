@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.webserver.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,9 +15,9 @@ import personal.sun.project.hospital.webserver.utilities.AuthenticateUtil;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 
+@Tag(name = "上传")
 @RestController
 public class UploadController {
     private static final Logger logger = LoggerFactory.getLogger(UploadController.class);
@@ -23,6 +25,7 @@ public class UploadController {
     @Autowired
     private UploadService service;
 
+    @Operation(summary = "获取待上传数据", description = "提交上传状态并获取下一批需要上传的儿童信息。")
     @PostMapping("/upload")
     public R getShouldUploadInformation(@RequestBody UploadData uploadData) {
         Integer limit = uploadData.getLimit();
@@ -39,6 +42,7 @@ public class UploadController {
         return R.success(allDataOfChildrenByYear);
     }
 
+    @Operation(summary = "查询上传异常数据", description = "查询当前用户需要处理的上传异常或未建档儿童信息。")
     @GetMapping("/upload")
     public R getUploadInformationByCondition() {
         List<ChildInformation> haveException = service.getUploadExceptionChildInformation(0, Integer.MAX_VALUE, AuthenticateUtil.getUserId());

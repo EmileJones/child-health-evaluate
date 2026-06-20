@@ -1,5 +1,7 @@
 package personal.sun.project.hospital.webserver.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,12 +20,14 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Objects;
 
+@Tag(name = "统计")
 @RestController
 public class StatisticsController {
     private final static Logger logger = LoggerFactory.getLogger(StatisticsController.class);
     @Autowired
     private IStatisticsFileService statisticsService;
 
+    @Operation(summary = "导出患者台账", description = "按年份导出患者台账，返回 base64 编码文件。")
     @GetMapping("/patients")
     public R getPatients(Integer year) throws IOException {
         Long userId = AuthenticateUtil.getUserId();
@@ -36,6 +40,7 @@ public class StatisticsController {
         return R.success("ok", new String(base64FileBytes));
     }
 
+    @Operation(summary = "导出统计报表", description = "按年份导出统计报表，返回 base64 编码文件。")
     @GetMapping("/statistics")
     public R getStatistics(Integer year) throws IOException {
         Long userId = AuthenticateUtil.getUserId();

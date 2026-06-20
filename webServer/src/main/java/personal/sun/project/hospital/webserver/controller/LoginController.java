@@ -1,5 +1,8 @@
 package personal.sun.project.hospital.webserver.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,12 +16,15 @@ import personal.sun.project.hospital.webserver.entity.vo.R;
 import java.util.Map;
 import java.util.Objects;
 
+@Tag(name = "认证")
 @RestController
 public class LoginController {
     private final static Logger logger = LoggerFactory.getLogger(LoginController.class);
     @Autowired
     private LoginService loginService;
 
+    @SecurityRequirements
+    @Operation(summary = "登录", description = "使用用户名和密码登录，返回 token。")
     @PostMapping("/login")
     public R login(String userName, String password) {
         if (Objects.isNull(userName) || Objects.isNull(password)) {

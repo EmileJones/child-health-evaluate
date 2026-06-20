@@ -19,5 +19,12 @@ mybatis:
   configuration:
     map-underscore-to-camel-case: true
 hospital:
-  version: 3.3.0
+  version: 3.3.1
   record-path: "records"
+
+springdoc:
+  api-docs:
+    path: /open-api/json
+  swagger-ui:
+    path: /open-api/html
+    url: /open-api/json
